@@ -2,6 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { animalSheet } from './animals.ts';
+import { busPicture } from './bus.ts';
 import { portraitSheet } from './portraits.ts';
 import { spriteSheet } from './sprites.ts';
 import { tileSheet } from './tiles.ts';
@@ -17,6 +18,7 @@ export function buildAssets(outDir: string): void {
   for (const [file, { sheet }] of Object.entries({ tiles, sprites, portraits, ui, animals })) {
     writeFileSync(join(outDir, `${file}.png`), sheet.toPNG());
   }
+  writeFileSync(join(outDir, 'bus.png'), busPicture().toPNG());
   const atlas = { tiles: tiles.index, sprites: sprites.index, portraits: portraits.index, ui: ui.index, animals: animals.index };
   writeFileSync(join(outDir, 'atlas.json'), JSON.stringify(atlas, null, 2) + '\n');
 }

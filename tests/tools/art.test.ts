@@ -6,11 +6,12 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { buildAssets } from '../../tools/art/build.ts';
 import { PALETTE } from '../../tools/art/palette.ts';
 
-const PNGS = ['tiles.png', 'sprites.png', 'portraits.png', 'ui.png', 'animals.png'];
+const PNGS = ['tiles.png', 'sprites.png', 'portraits.png', 'ui.png', 'animals.png', 'bus.png'];
 const GENERATED = [...PNGS, 'atlas.json'];
 const PEOPLE = [
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `townsperson0${n}`),
-  ...[0, 1, 2, 3].map((n) => `player${n}`),
+  ...Array.from({ length: 14 }, (_, n) => `townsperson${n + 10}`),
+  ...[0, 1, 2, 3, 4, 5, 6, 7].map((n) => `player${n}`),
 ];
 const ASSETS = join(import.meta.dirname, '../../public/assets');
 
@@ -107,7 +108,7 @@ describe('tiles', () => {
 });
 
 describe('people', () => {
-  test('atlas lists exactly the thirteen characters for sprites and portraits', () => {
+  test('atlas lists exactly the thirty-one characters for sprites and portraits', () => {
     expect(Object.keys(atlas.sprites).sort()).toEqual([...PEOPLE].sort());
     expect(Object.keys(atlas.portraits).sort()).toEqual([...PEOPLE].sort());
   });
@@ -139,6 +140,13 @@ describe('people', () => {
     });
     expect(new Set(sprites).size).toBe(PEOPLE.length);
     expect(new Set(portraits).size).toBe(PEOPLE.length);
+  });
+});
+
+describe('bus ride', () => {
+  test('is a fully painted 240x96 picture', () => {
+    expect([image('bus.png').width, image('bus.png').height]).toEqual([240, 96]);
+    expect(painted(crop(image('bus.png'), 0, 0, 240, 96))).toBe(240 * 96);
   });
 });
 

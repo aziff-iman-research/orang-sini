@@ -41,6 +41,21 @@ function behind(p: Person, g: Geometry): Canvas {
     c.line(Math.round(CX + rx + 1), cy, Math.round(CX + rx + 3), cy + 12, p.hairShine);
   }
   if (p.hair === 'bob') c.ellipse(CX, cy + 1, rx + 4.5, 15, p.hairColour);
+  if (p.hair === 'capPony') {
+    c.ellipse(CX + rx + 2, cy + 6, 4.5, 10, p.hairColour);
+    c.ellipse(CX + rx + 4, cy + 14, 3, 5, p.hairColour);
+    c.line(Math.round(CX + rx + 2), cy, Math.round(CX + rx + 4), cy + 11, p.hairShine);
+  }
+  if (p.hair === 'braid') c.ellipse(CX, cy + 1, rx + 2.5, 12, p.hairColour);
+  if (p.hair === 'waves') {
+    c.ellipse(CX, cy, rx + 3.5, 13, p.hairColour);
+    c.poly([[CX - rx - 3, cy], [CX + rx + 3, cy], [CX + rx + 4, cy + 17], [CX - rx - 4, cy + 17]], p.hairColour);
+    for (const side of [-1, 1]) {
+      for (const [dx, dy, r] of [[2.5, 3, 4], [1.5, 8, 4.5], [3.5, 12, 4], [1, 15, 4]] as const) c.ellipse(CX + side * (rx + dx), cy + dy, r, r, p.hairColour);
+      c.line(Math.round(CX + side * (rx + 3)), cy + 2, Math.round(CX + side * (rx + 1)), cy + 7, p.hairShine);
+      c.line(Math.round(CX + side * (rx + 1)), cy + 9, Math.round(CX + side * (rx + 4)), cy + 13, p.hairShine);
+    }
+  }
   if (p.hair === 'bun') {
     c.ellipse(CX + 3, cy - 14, 6.5, 5, p.hairColour);
     c.ellipse(CX + 1, cy - 16, 2.5, 1.5, p.hairShine);
@@ -113,6 +128,11 @@ function body(p: Person, g: Geometry): Canvas {
       c.rect(CX + 3, 41, 1, 5, trim);
       break;
   }
+  if (p.apron) {
+    c.line(CX - 8, 36, CX - 7, 41, p.apron);
+    c.line(CX + 7, 36, CX + 6, 41, p.apron);
+    c.box(CX - 9, 40, 18, 9, p.apron);
+  }
   if (p.badge) {
     c.box(CX + 6, 42, 8, 5, 'white');
     c.rect(CX + 8, 44, 4, 1, 'navy');
@@ -165,6 +185,17 @@ function head(p: Person, g: Geometry): Canvas {
     const beard = (x: number, y: number) => shape(x, y) && y > cy + 5 && !inEllipse(CX, cy + 7, 6, 4)(x, y);
     out.where(beard, p.hairColour);
     out.rect(CX - 4, cy + 7, 8, 1, p.hairColour);
+  }
+  if (p.moustache) {
+    out.rect(CX - 4, cy + 7, 8, 1, p.hairColour);
+    out.rect(CX - 3, cy + 6, 2, 1, p.hairColour);
+    out.rect(CX + 1, cy + 6, 2, 1, p.hairColour);
+  }
+  if (p.older) {
+    // a crease under each eye and beside the mouth
+    for (const x of [CX - 7, CX + 4]) out.rect(x, eyeY + 4, 3, 1, shade);
+    out.set(CX - 5, cy + 7, shade);
+    out.set(CX + 4, cy + 7, shade);
   }
   return out;
 }
@@ -227,10 +258,52 @@ function front(p: Person, g: Geometry): Canvas {
       cap(1.2, 1, (dx) => crown + 6 + Math.abs(dx) * 0.28, cy + 1);
       shine([[16, crown + 1], [19, crown], [15, crown + 3]]);
       break;
+    case 'braid':
+      cap(1.4, 1, (dx) => crown + 5 + Math.abs(dx - 2) * 0.4, cy + 3);
+      shine([[16, crown + 1], [19, crown], [15, crown + 3]]);
+      // the plait, brought forward over one shoulder
+      for (let i = 0; i < 7; i++) {
+        const x = CX + rx + 1 - i * 0.7;
+        const y = cy + 5 + i * 3.4;
+        c.ellipse(x, y, 3.4 - i * 0.2, 2.6, p.hairColour);
+        c.line(Math.round(x - 2), Math.round(y - 1), Math.round(x + 1), Math.round(y + 1), p.hairShine);
+      }
+      c.rect(Math.round(CX + rx - 5), 45, 4, 1, p.earrings ?? p.trim);
+      break;
+    case 'waves':
+      cap(2, 2.5, (dx) => crown + 5 + Math.abs(dx + 4) * 0.45 + (Math.floor((dx + 24) / 4) % 2), cy + 6);
+      shine([[15, crown + 2], [28, crown], [14, crown + 5], [30, crown + 4]]);
+      c.line(CX - 4, crown + 4, CX - 1, crown - 1, p.hairShine);
+      break;
+    case 'pixie':
+      cap(1.7, 2, (dx) => crown + 6 + Math.max(0, dx + 2) * 0.3 + (dx < -7 ? 2 : 0), cy + 5);
+      shine([[24, crown], [28, crown + 2], [18, crown + 1], [15, crown + 4]]);
+      c.line(CX + 8, crown + 6, CX - 2, crown + 2, p.hairShine);
+      break;
+    case 'scarf':
+      cap(1.4, 1, () => crown + 9, cy + 4);
+      c.where((x, y) => inEllipse(CX, cy - 3, rx + 2, ry)(x, y) && y < crown + 6 + (Math.abs(x - CX) / rx) ** 2 * 6, cloth);
+      c.line(CX - 6, crown + 2, CX + 5, crown + 1, clothShade);
+      c.line(CX - 9, crown + 6, CX - 4, crown + 3, clothShade);
+      for (const [x, y] of [[17, crown], [24, crown + 3], [30, crown + 1], [14, crown + 4]] as const) c.rect(x, y, 2, 1, p.trim);
+      // knotted at the side, the two ends hanging
+      c.poly([[CX + rx, cy - 3], [CX + rx + 6, cy + 6], [CX + rx + 3, cy + 7]], clothShade);
+      c.poly([[CX + rx, cy - 3], [CX + rx + 7, cy], [CX + rx + 5, cy + 3]], cloth);
+      c.ellipse(CX + rx + 1, cy - 3.5, 2.5, 2.5, cloth);
+      break;
+    case 'thinning':
+      c.where((x, y) => {
+        const dx = Math.abs(x - CX);
+        return inEllipse(CX, cy - 2, rx + 1.4, ry)(x, y) && dx > rx - 3 && y > crown + 4 && y < cy + 2;
+      }, p.hairColour);
+      for (const [x, y] of [[19, crown + 2], [23, crown + 1], [27, crown + 2]] as const) c.rect(x, y, 3, 1, p.hairColour);
+      shine([[14, cy - 3], [32, cy - 4]]);
+      break;
+    case 'capPony':
     case 'cap': {
       c.where((x, y) => inEllipse(CX, crown + 6, rx + 2, 9)(x, y) && y < crown + 7, cloth);
       c.rect(CX - 2, crown, 4, 5, clothShade);
-      c.box(CX - 3, crown + 1, 6, 4, 'orange');
+      if (!p.apron) c.box(CX - 3, crown + 1, 6, 4, 'orange');
       c.poly([[CX - rx - 3, crown + 6], [CX + rx + 3, crown + 6], [CX + rx + 1, crown + 9], [CX - rx - 1, crown + 9]], clothShade);
       c.rect(CX - rx - 2, crown + 6, Math.round(2 * rx + 4), 1, 'slate');
       for (const side of [-1, 1]) c.rect(Math.round(CX + side * (rx - 0.5)) - 1, crown + 9, 2, 7, p.hairColour);
@@ -287,6 +360,19 @@ function accessories(p: Person, g: Geometry): Canvas {
     }
     c.outline();
   }
+  if (p.apron && p.hair === 'tudung') c.box(CX - 8, 44, 16, 5, p.apron);
+  if (p.tote) {
+    c.poly([[CX + s - 8, 37], [CX + s - 5, 38], [CX + s - 5, 44], [CX + s - 8, 44]], p.tote);
+    c.box(CX + s - 12, 42, 11, 7, p.tote);
+    c.outline();
+  }
+  if (p.shoppingBag) {
+    c.ellipse(CX - s + 3, 40, 3, 3, 'grass');
+    c.ellipse(CX - s + 6, 41, 2.5, 2.5, 'lime');
+    c.box(CX - s, 42, 11, 7, p.shoppingBag);
+    c.rect(CX - s + 2, 44, 2, 2, 'white');
+    c.outline();
+  }
   if (p.satchel) {
     c.poly([[CX + s - 9, 37], [CX + s - 5, 38], [CX - s + 7, 48], [CX - s + 2, 48]], p.satchel);
     c.outline();
@@ -306,6 +392,12 @@ export function drawPortrait(p: Person): Canvas {
   c.blit(head(p, g));
   c.blit(front(p, g));
   c.blit(accessories(p, g));
+  if (p.earrings && p.hair !== 'tudung') {
+    for (const side of [-1, 1]) {
+      const x = Math.floor(CX + side * (g.rx + 0.5) - (side < 0 ? 0 : 1));
+      c.box(x - 1, g.cy + 5, 4, 4, p.earrings);
+    }
+  }
   if (p.glasses) glasses(c, g);
   return c;
 }

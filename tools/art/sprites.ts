@@ -43,6 +43,23 @@ const SHORT_BACK = mirror([
   '..ohhhhh', '..ohhhhh', '..oshhhh', '...oshhh', '....osss',
 ]);
 
+/** Lays one character grid over another; '.' lets the lower one show. */
+const over = (base: string[], top: string[]) =>
+  Array.from({ length: Math.max(base.length, top.length) }, (_, y) => {
+    const b = base[y] ?? '................';
+    const t = top[y] ?? '................';
+    return [...b].map((ch, x) => (t[x] === '.' ? ch : t[x]!)).join('');
+  });
+
+const CAP: HairArt = {
+  down: mirror(['........', '.....ooo', '...ooccc', '..oCcccc', '.oCCCCCC', '..oooooo', '..oh....', '..o.....']),
+  up: mirror(['........', '.....ooo', '...ooccc', '..occccc', '..oCcccc', '..oCCCCC', '..ohhhCC', '..ohhhhh', '..oshhhh', '...oshhh', '....osss']),
+  left: [
+    '................', '......oooo......', '....ooccccoo....', '...occccccccco..', '.oooCCCCCccccco.', '.oCCCCooooCCCo..',
+    '..ooo...ohhhho..', '.........hhhho..', '............ho..', '...........oo...',
+  ],
+};
+
 const HAIR: Record<Hair, HairArt> = {
   short: {
     down: mirror(['........', '.....ooo', '...oohhh', '..ohhHHh', '..ohhhhh', '..ohh...', '..oh....', '..o.....']),
@@ -73,14 +90,7 @@ const HAIR: Record<Hair, HairArt> = {
       '........hhhhhho.', '.........h.hhho.', '..........ohhho.', '...........ooo..',
     ],
   },
-  cap: {
-    down: mirror(['........', '.....ooo', '...ooccc', '..oCcccc', '.oCCCCCC', '..oooooo', '..oh....', '..o.....']),
-    up: mirror(['........', '.....ooo', '...ooccc', '..occccc', '..oCcccc', '..oCCCCC', '..ohhhCC', '..ohhhhh', '..oshhhh', '...oshhh', '....osss']),
-    left: [
-      '................', '......oooo......', '....ooccccoo....', '...occccccccco..', '.oooCCCCCccccco.', '.oCCCCooooCCCo..',
-      '..ooo...ohhhho..', '.........hhhho..', '............ho..', '...........oo...',
-    ],
-  },
+  cap: CAP,
   tudung: {
     down: mirror([
       '.....ooo', '...ooccc', '..occccc', '.occcccc', '.occcooo', '.occo...', '.oco....', '.oco....',
@@ -138,6 +148,75 @@ const HAIR: Record<Hair, HairArt> = {
     left: [
       '................', '......oooo......', '....oohhhhoooo..', '...ohhHHhhhohho.', '...ohhhhhhohHhho', '...oh...hhohhhho',
       '........hhhoooo.', '.........h.hho..', '............ho..', '...........oo...',
+    ],
+  },
+  braid: {
+    down: [
+      '................', '.....oooooo.....', '...oohhhhhhoo...', '..ohhhhHHhhhho..', '..ohhhhhhhhhho..', '..ohhh....hhhho.',
+      '..oh........hho.', '..oh........ohho', '..oh........ohho', '..oo.......ohHo.', '...........ohho.', '...........oHho.',
+      '...........ohho.', '...........oHho.', '............oo..',
+    ],
+    up: mirror([
+      '........', '.....ooo', '...oohhh', '..ohhHHh', '..ohhhhh', '..ohhhhh', '..ohhhhh', '..ohhhhh',
+      '..oohhhh', '...ooohH', '.....ohh', '.....oHh', '.....ohH', '.....oHh', '.....ohh', '......oo',
+    ]),
+    left: [
+      '................', '......oooo......', '....oohhhhoo....', '...ohhHHhhhho...', '...ohhhhhhhhhho.', '...oh...hhhhhho.',
+      '........hhhhhho.', '.........h.hhho.', '..........ohhho.', '...........ohHo.', '...........oHho.', '...........ohHo.',
+      '...........oHho.', '...........ohho.', '............oo..',
+    ],
+  },
+  waves: {
+    down: mirror([
+      '........', '.....ooo', '...oohhh', '..ohhHHh', '..ohhhhh', '.ohhhh..', '.ohh....', 'ohh.....',
+      'ohh.....', '.ohh....', '.ohhh...', 'ohhho...', '.ooo....',
+    ]),
+    up: mirror([
+      '........', '.....ooo', '...oohhh', '..ohhHHh', '..ohhhhh', '.ohhhhhh', '.ohHhhhh', 'ohhhHhhh',
+      'ohhhhhhh', '.ohhhhHh', '.ohHhhhh', 'ohhhhhhh', '.ooooooo',
+    ]),
+    left: [
+      '................', '......oooo......', '....oohhhhoo....', '...ohhHHhhhho...', '..ohhhhhhhhhho..', '..ohhh..hhhhhho.',
+      '...oo...hhhHhho.', '........hhhhhhho', '.......ohhhhhhho', '.......ohhhHhho.', '........ohhhhho.', '.......ohhhhhhho',
+      '........oooooooo',
+    ],
+  },
+  pixie: {
+    down: [
+      '................', '.....oooooo.....', '...oohhhhhhoo...', '..ohhhhhHHHhho..', '..ohhhhhhhhhho..', '..ohh..hhhhhho..',
+      '..oh.......hho..', '..oh........ho..', '..oo........oo..',
+    ],
+    up: mirror(['........', '.....ooo', '...oohhh', '..ohhHHh', '..ohhhhh', '..ohhhhh', '..ohhhhh', '..ohhhhh', '..ohhhhh', '...oohhh', '....osss']),
+    left: [
+      '................', '......oooo......', '....oohhhhoo....', '...ohhHHhhhho...', '..ohhhhhhhhhhho.', '..ohhh..hhhhhho.',
+      '...oo....hhhhho.', '........hhhhhho.', '.........ohhho..', '..........ooo...',
+    ],
+  },
+  scarf: {
+    down: mirror(['........', '.....ooo', '...ooccc', '..occccc', '..oCCCCC', '..ohh...', '..oh....', '..oh....', '..oo....']),
+    up: mirror(['........', '.....ooo', '...ooccc', '..occccc', '..occccc', '..occccc', '..oCCccc', '..ohhCCc', '..oshhoc', '...oshoC', '....osoo']),
+    left: [
+      '................', '......oooo......', '....ooccccoo....', '...occccccccco..', '...occccccccco..', '...oCCCCCcccccoo',
+      '........hhhCCcco', '.........h.hooCo', '............ho.o', '...........oo...',
+    ],
+  },
+  capPony: {
+    down: over(CAP.down, [
+      '', '', '', '', '', '', '.............oo.', '............ohho', '............ohho', '............ohho', '............ohHo',
+      '............ohho', '.............oo.',
+    ].map((r) => r || '................')),
+    up: over(CAP.up, mirror(['........', '........', '........', '........', '........', '........', '......oh', '.....ohh', '.....ohH', '.....ohh', '.....ohh', '.....ohh', '......oo'])),
+    left: over(CAP.left, [
+      '................', '................', '................', '................', '................', '................',
+      '............ooo.', '............ohho', '............ohHo', '............ohho', '............ohho', '.............oo.',
+    ]),
+  },
+  thinning: {
+    down: mirror(['........', '........', '........', '........', '..oh....', '..ohh...', '..oh....', '..oh....']),
+    up: mirror(['........', '........', '........', '........', '..oh....', '..ohhsss', '..ohhhhh', '..ohhhhh', '..oshhhh', '...oshhh', '....osss']),
+    left: [
+      '................', '................', '................', '................', '................', '........hhhhho..',
+      '........hhhhho..', '.........h.hho..', '............ho..', '...........oo...',
     ],
   },
 };
@@ -252,6 +331,7 @@ function torso(p: Person, dir: 'down' | 'up' | 'left', frame: number): string[] 
 function details(c: Canvas, p: Person, dir: 'down' | 'up' | 'left', dy: number): void {
   const dot = (x: number, y: number, col: Parameters<Canvas['set']>[2]) => c.set(x, y + dy, col);
   const trim = p.trim;
+  if (p.apron) apron(dot, p, p.apron, dir);
   if (dir === 'down') {
     if (p.garment === 'tee') { dot(7, 13, p.skin.shade); dot(8, 13, p.skin.shade); }
     if (p.garment === 'kurung') { dot(7, 17, trim); dot(7, 18, trim); }
@@ -282,12 +362,22 @@ function details(c: Canvas, p: Person, dir: 'down' | 'up' | 'left', dy: number):
       dot(11, 13, p.satchel); dot(10, 14, p.satchel); dot(9, 14, p.satchel); dot(8, 15, p.satchel); dot(7, 15, p.satchel); dot(6, 16, p.satchel);
       c.blit(bag(p.satchel, 5, 4), 1, 15 + dy);
     }
+    if (p.tote) {
+      for (const y of [13, 14, 15]) dot(11, y, p.tote);
+      c.blit(bag(p.tote, 5, 6), 10, 16 + dy);
+    }
+    if (p.shoppingBag) shopper(c, p.shoppingBag, 1, dy);
   } else if (dir === 'up') {
     if (p.garment === 'hoodie') c.blit(bag(p.top[1], 6, 4), 5, 12 + dy);
     if (p.satchel) {
       dot(4, 13, p.satchel); dot(5, 14, p.satchel); dot(6, 14, p.satchel); dot(7, 15, p.satchel); dot(8, 15, p.satchel); dot(9, 16, p.satchel);
       c.blit(bag(p.satchel, 5, 4), 10, 15 + dy);
     }
+    if (p.tote) {
+      for (const y of [13, 14, 15]) dot(4, y, p.tote);
+      c.blit(bag(p.tote, 5, 6), 1, 16 + dy);
+    }
+    if (p.shoppingBag) shopper(c, p.shoppingBag, 11, dy);
     if (p.backpack) {
       c.blit(bag(p.backpack, 8, 6), 4, 13 + dy);
       for (let x = 6; x <= 9; x++) dot(x, 16, 'amberDark');
@@ -300,7 +390,38 @@ function details(c: Canvas, p: Person, dir: 'down' | 'up' | 'left', dy: number):
     if (p.lanyard) { dot(6, 13, p.lanyard); dot(6, 14, p.lanyard); dot(5, 15, 'white'); dot(6, 15, 'white'); }
     if (p.backpack) c.blit(bag(p.backpack, 4, 6), 10, 13 + dy);
     if (p.satchel) { dot(7, 13, p.satchel); dot(8, 14, p.satchel); c.blit(bag(p.satchel, 5, 4), 8, 15 + dy); }
+    if (p.tote) { for (const y of [13, 14, 15]) dot(8, y, p.tote); c.blit(bag(p.tote, 5, 6), 7, 16 + dy); }
+    if (p.shoppingBag) shopper(c, p.shoppingBag, 4, dy);
   }
+}
+
+type Dot = (x: number, y: number, col: Parameters<Canvas['set']>[2]) => void;
+
+/** Bib and skirt of an apron; under a tudung only the part below the hem shows. */
+function apron(dot: Dot, p: Person, colour: Parameters<Canvas['set']>[2], dir: 'down' | 'up' | 'left'): void {
+  const covered = p.hair === 'tudung';
+  if (dir === 'down') {
+    if (!covered) {
+      dot(6, 13, colour); dot(9, 13, colour);
+      for (const y of [14, 15, 16]) for (let x = 6; x <= 9; x++) dot(x, y, colour);
+    }
+    for (const y of [17, 18, 19, 20]) for (let x = 5; x <= 10; x++) dot(x, y, y === 17 && !covered ? 'ink' : colour);
+  } else if (dir === 'up') {
+    if (!covered) for (let x = 4; x <= 11; x++) dot(x, 16, colour);
+    dot(7, 17, colour); dot(8, 17, colour); dot(6, 18, colour); dot(9, 18, colour);
+  } else {
+    if (!covered) { dot(7, 13, colour); dot(6, 14, colour); dot(6, 15, colour); dot(6, 16, colour); }
+    for (const y of [17, 18, 19, 20]) { dot(5, y, colour); dot(6, y, colour); dot(7, y, colour); }
+  }
+}
+
+/** A carrier bag hanging from the hand, with greens showing at the top. */
+function shopper(c: Canvas, colour: Parameters<Canvas['set']>[2], x: number, dy: number): void {
+  c.set(x + 1, 16 + dy, 'ink');
+  c.set(x + 2, 16 + dy, 'grass');
+  c.set(x + 3, 16 + dy, 'lime');
+  c.blit(bag(colour, 5, 5), x, 17 + dy);
+  c.set(x + 1, 18 + dy, 'white');
 }
 
 function bag(colour: Parameters<Canvas['set']>[2], w: number, h: number): Canvas {
@@ -321,12 +442,14 @@ function face(c: Canvas, p: Person, dir: 'down' | 'left', dy: number): void {
     if (p.glasses) {
       for (const x of [4, 7, 8, 11]) dot(x, 8, 'slate');
     }
+    if (p.moustache) for (let x = 6; x <= 9; x++) dot(x, 10, p.hairColour);
   } else {
     dot(6, 8, p.skin.light);
     dot(5, 7, 'ink'); dot(5, 8, 'ink');
     dot(4, 10, p.skin.shade);
     if (p.beard) for (const [x, y] of [[5, 11], [6, 11], [7, 11], [7, 10], [4, 10]] as const) dot(x, y, p.hairColour);
     if (p.glasses) for (const x of [4, 7, 8]) dot(x, 8, 'slate');
+    if (p.moustache) { dot(4, 10, p.hairColour); dot(5, 10, p.hairColour); }
   }
 }
 
@@ -347,6 +470,8 @@ export function drawFrame(p: Person, direction: Direction, frame: number): Canva
     c.stamp(HEAD_FRONT, colours, 0, 1 + dy);
   }
   c.stamp(hair[direction], colours, 0, 1 + dy);
+  if (p.earrings && direction === 'down') for (const x of [3, 12]) c.set(x, 10 + dy, p.earrings);
+  if (p.earrings && direction === 'left') c.set(8, 10 + dy, p.earrings);
   details(c, p, direction, dy);
   return c;
 }

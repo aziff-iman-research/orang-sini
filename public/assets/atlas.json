@@ -280,6 +280,60 @@
     },
     "player3": {
       "row": 12
+    },
+    "player4": {
+      "row": 13
+    },
+    "player5": {
+      "row": 14
+    },
+    "player6": {
+      "row": 15
+    },
+    "player7": {
+      "row": 16
+    },
+    "townsperson10": {
+      "row": 17
+    },
+    "townsperson11": {
+      "row": 18
+    },
+    "townsperson12": {
+      "row": 19
+    },
+    "townsperson13": {
+      "row": 20
+    },
+    "townsperson14": {
+      "row": 21
+    },
+    "townsperson15": {
+      "row": 22
+    },
+    "townsperson16": {
+      "row": 23
+    },
+    "townsperson17": {
+      "row": 24
+    },
+    "townsperson18": {
+      "row": 25
+    },
+    "townsperson19": {
+      "row": 26
+    },
+    "townsperson20": {
+      "row": 27
+    },
+    "townsperson21": {
+      "row": 28
+    },
+    "townsperson22": {
+      "row": 29
+    },
+    "townsperson23": {
+      "row": 30
     }
   },
   "portraits": {
@@ -295,7 +349,25 @@
     "player0": 9,
     "player1": 10,
     "player2": 11,
-    "player3": 12
+    "player3": 12,
+    "player4": 13,
+    "player5": 14,
+    "player6": 15,
+    "player7": 16,
+    "townsperson10": 17,
+    "townsperson11": 18,
+    "townsperson12": 19,
+    "townsperson13": 20,
+    "townsperson14": 21,
+    "townsperson15": 22,
+    "townsperson16": 23,
+    "townsperson17": 24,
+    "townsperson18": 25,
+    "townsperson19": 26,
+    "townsperson20": 27,
+    "townsperson21": 28,
+    "townsperson22": 29,
+    "townsperson23": 30
   },
   "ui": {
     "textbox": {
