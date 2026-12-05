@@ -44,10 +44,16 @@ const greeted = async (page: Page) => {
   await expect(page.locator('.dialog')).toHaveCount(0);
 };
 
+/** The game asks for a name before it starts. */
+const enterName = async (page: Page) => {
+  await page.fill('input[name="fieldworker"]', 'Aina');
+  await page.click('button.start');
+};
+
 async function start(page: Page, lang: 'en' | 'ms' = 'en') {
   await page.goto('./');
   await page.click(`button[data-lang="${lang}"]`);
-  await page.click('button.start');
+  await enterName(page);
   await readOpening(page);
   await greeted(page);
   await expect(page.locator('.notebook-button')).toBeVisible();
@@ -394,6 +400,9 @@ test.describe('arrival', () => {
     page.on('request', (r) => { if (!r.url().startsWith('data:')) requests.push(r.url()); });
     await page.click('button[data-lang="ms"]');
     await page.click('button.start');
+    await expect(page.locator('.name-needed')).toBeVisible();
+    await fits(page);
+    await enterName(page);
     const screen = page.locator('.briefing');
     for (let i = 0; i < 20 && (await screen.count()); i++) {
       await fits(page);

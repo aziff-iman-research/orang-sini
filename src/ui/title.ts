@@ -1,7 +1,7 @@
 // The first screen: language, your fieldworker's name and look, or carrying on where you left off.
 import type { Lang } from '../content/types.ts';
 import { getLang, onLangChange, setLang } from '../i18n/i18n.ts';
-import { clear, load, newSave, sanitiseName, type SaveData } from '../state/save.ts';
+import { cleanName, clear, load, newSave, sanitiseName, type SaveData } from '../state/save.ts';
 import { withSprite } from './art.ts';
 import { button, h } from './dom.ts';
 import { REPORT_TITLES } from './reports.ts';
@@ -19,6 +19,8 @@ export function showTitle(root: HTMLElement, { storage, begin }: TitleOptions): 
   let typed = '';
   let look = 0;
   let confirming = false;
+  /** Start was pressed with no name yet. */
+  let wanting = false;
 
   const el = h('main', { class: 'title', tabindex: '-1' });
 
@@ -37,8 +39,16 @@ export function showTitle(root: HTMLElement, { storage, begin }: TitleOptions): 
     const preview = h('p', { class: 'name-preview' });
     const input = h('input', { name: 'fieldworker', type: 'text', maxlength: '40', autocomplete: 'off', spellcheck: 'false' });
     input.value = typed;
-    const show = () => { preview.textContent = sanitiseName(input.value, getLang()); };
-    input.addEventListener('input', () => { typed = input.value; show(); });
+    const needed = () => h('p', { class: 'warning name-needed', role: 'alert' }, say('title.nameNeeded'));
+    const show = () => { preview.textContent = cleanName(input.value); };
+    input.addEventListener('input', () => {
+      typed = input.value;
+      show();
+      if (cleanName(typed)) {
+        wanting = false;
+        el.querySelector('.name-needed')?.remove();
+      }
+    });
     show();
     const looks = LOOKS.map((n, i) => {
       const choice = button('', 'look', () => {
@@ -50,10 +60,20 @@ export function showTitle(root: HTMLElement, { storage, begin }: TitleOptions): 
     });
     return [
       h('label', {}, h('span', {}, say('title.name')), input),
+      h('p', { class: 'name-note' }, say('title.nameNote')),
       preview,
+      ...(wanting ? [needed()] : []),
       h('fieldset', {}, h('legend', {}, say('title.look')), h('div', { class: 'choices looks' }, ...looks)),
-      button(say('title.start'), 'start primary', () =>
-        leave({ ...newSave(getLang()), name: sanitiseName(typed, getLang()), look })),
+      button(say('title.start'), 'start primary', () => {
+        const name = cleanName(typed);
+        if (name) {
+          leave({ ...newSave(getLang()), name, look });
+          return;
+        }
+        wanting = true;
+        if (!el.querySelector('.name-needed')) preview.after(needed());
+        input.focus();
+      }),
     ];
   };
 

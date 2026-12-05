@@ -73,10 +73,14 @@ export function clear(storage: Storage): void {
   }
 }
 
-/** Plain text of at most 12 characters. Callers must still render it as text, never as markup. */
-export function sanitiseName(raw: string, lang: Lang): string {
+/** What was typed, as plain text of at most 12 characters; empty when there is nothing to see in it. */
+export function cleanName(raw: string): string {
   const plain = raw.replace(/[<>]/g, '').replace(/\p{Cc}+/gu, ' ').trim();
   const name = Array.from(plain).slice(0, NAME_LENGTH).join('').trim();
-  const visible = name.replace(/[\p{Cf}\s]/gu, '') !== '';
-  return visible ? name : DEFAULT_NAME[lang];
+  return name.replace(/[\p{Cf}\s]/gu, '') !== '' ? name : '';
+}
+
+/** A name to show, even for a save without a usable one. Callers must still render it as text, never as markup. */
+export function sanitiseName(raw: string, lang: Lang): string {
+  return cleanName(raw) || DEFAULT_NAME[lang];
 }

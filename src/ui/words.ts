@@ -41,6 +41,8 @@ const EXTRA = {
   'still.night': { en: 'Night has fallen on Seri Singgah. The hostel stairs now go up to the roof.', ms: 'Malam sudah tiba di Seri Singgah. Tangga asrama kini boleh dinaiki hingga ke bumbung.' },
   'still.cat': { en: 'Pat all {total} animals and the orange cat comes along. So far: {n} of {total}.', ms: 'Usap kesemua {total} haiwan dan kucing oren akan ikut anda. Setakat ini: {n} daripada {total}.' },
   'still.friend': { en: 'You patted all {total} animals. The orange cat is coming with you.', ms: 'Anda sudah usap kesemua {total} haiwan. Kucing oren akan ikut anda.' },
+  'title.nameNote': { en: 'A nickname is fine. It stays on this device.', ms: 'Nama samaran pun boleh. Ia kekal dalam peranti ini.' },
+  'title.nameNeeded': { en: 'Type a name to start.', ms: 'Taip nama untuk mula.' },
   'goal.meet': { en: 'Meet your contact at the bus station.', ms: 'Jumpa kenalan tempatan anda di stesen bas.' },
   'goal.write': { en: 'Enough heard. Write up with your contact.', ms: 'Sudah cukup. Tulis laporan bersama kenalan anda.' },
   'goal.walk': { en: 'Report written. The town is still yours.', ms: 'Laporan siap. Pekan ini masih milik anda.' },

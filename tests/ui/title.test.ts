@@ -42,12 +42,31 @@ describe('first visit', () => {
     expect(began[0]!.name).toBe('img src=x');
   });
 
-  test('a long or empty name is trimmed or replaced', () => {
+  test('a long name is trimmed, and a blank one shows nothing', () => {
     open();
     type('Abdullah bin Ahmad');
     expect(text(root, '.name-preview')).toBe('Abdullah bin');
     type('   ');
-    expect(text(root, '.name-preview')).toBe('Fieldworker');
+    expect(text(root, '.name-preview')).toBe('');
+  });
+
+  test('the game does not start without a name, and says why', () => {
+    open();
+    expect(text(root, '.name-note')).toContain('nickname');
+    expect(root.querySelector('.name-needed')).toBeNull();
+    for (const blank of ['', '   ', '<>', '\u200b']) {
+      type(blank);
+      choose(root, 'button.start');
+      expect(began).toEqual([]);
+      expect(text(root, '.name-needed[role="alert"]')).toBe('Type a name to start.');
+      expect(document.activeElement).toBe($(root, 'input[name="fieldworker"]'));
+    }
+    choose(root, 'button[data-lang="ms"]');
+    expect(text(root, '.name-needed')).toBe('Taip nama untuk mula.');
+    type('Mei');
+    expect(root.querySelector('.name-needed')).toBeNull();
+    choose(root, 'button.start');
+    expect(began[0]!.name).toBe('Mei');
   });
 
   test('choosing a language relabels the screen and keeps what was typed', () => {
@@ -64,8 +83,9 @@ describe('first visit', () => {
     choose(root, 'button[data-lang="ms"]');
     choose(root, 'button[data-look="2"]');
     expect($(root, 'button[data-look="2"]').getAttribute('aria-pressed')).toBe('true');
+    type('Aina');
     choose(root, 'button.start');
-    expect(began).toEqual([{ ...newSave('ms'), look: 2 }]);
+    expect(began).toEqual([{ ...newSave('ms'), name: 'Aina', look: 2 }]);
     expect(root.querySelector('.title')).toBeNull();
   });
 
