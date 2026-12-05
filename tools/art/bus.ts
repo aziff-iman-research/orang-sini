@@ -65,7 +65,7 @@ function ground(c: Canvas): void {
 }
 
 /** One shophouse: pitched roof, a lit upper floor and a warm open front. */
-function house(c: Canvas, x: number, base: number, w: number, h: number, wall: ColourName, roof: ColourName): void {
+export function house(c: Canvas, x: number, base: number, w: number, h: number, wall: ColourName, roof: ColourName): void {
   const top = base - h;
   const r = Math.max(3, Math.round(h / 4));
   c.rect(x, top, w, h, wall);
@@ -90,7 +90,7 @@ function town(c: Canvas): void {
 }
 
 /** A palm in silhouette: a leaning trunk and drooping, tapered fronds. */
-function palm(c: Canvas, x: number, base: number, h: number): void {
+export function palm(c: Canvas, x: number, base: number, h: number): void {
   const top = base - h;
   c.poly([[x - 1, base], [x + 2, base], [x + 4, top], [x + 2, top]], 'ink');
   const r = h / 2.6;

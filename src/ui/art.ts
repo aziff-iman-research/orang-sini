@@ -7,8 +7,10 @@ export interface Atlas {
   portraits: Record<string, number>;
   ui: Record<string, Rect>;
 }
-export interface Sheets { ui: CanvasImageSource; portraits: CanvasImageSource; people: CanvasImageSource; bus: CanvasImageSource }
-const BUS = { x: 0, y: 0, w: 240, h: 96 };
+export const PICTURES = ['bus', 'desk', 'postcard', 'rooftop'] as const;
+type Picture = (typeof PICTURES)[number];
+export type Sheets = Record<'ui' | 'portraits' | 'people' | Picture, CanvasImageSource>;
+const SIZE: Record<Picture, [number, number]> = { bus: [240, 96], desk: [240, 96], postcard: [240, 144], rooftop: [240, 144] };
 
 const PORTRAIT = 48, PORTRAIT_COLUMNS = 4;
 const portraits = new Map<string, string>();
@@ -24,7 +26,10 @@ function cut(sheet: CanvasImageSource, r: Rect): string {
 
 /** Each interface piece becomes a CSS variable, --art-<name>. */
 export function cutArt(sheets: Sheets, atlas: Atlas): void {
-  document.documentElement.style.setProperty('--art-bus', `url("${cut(sheets.bus, BUS)}")`);
+  for (const name of PICTURES) {
+    const [w, h] = SIZE[name];
+    document.documentElement.style.setProperty(`--art-${name}`, `url("${cut(sheets[name], { x: 0, y: 0, w, h })}")`);
+  }
   for (const [name, rect] of Object.entries(atlas.ui)) {
     document.documentElement.style.setProperty(`--art-${name.replaceAll('_', '-')}`, `url("${cut(sheets.ui, rect)}")`);
   }

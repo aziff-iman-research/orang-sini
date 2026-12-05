@@ -1,5 +1,5 @@
 // The controls bar: notebook, language, sound, and on touch screens a pad and a talk button.
-import { WRITE_UP_AT, type Story, type Voice } from '../content/types.ts';
+import { WRITE_UP_AT, type L10n, type Story, type Voice } from '../content/types.ts';
 import { isLocked, lock, press, pressAction, release, unlock } from '../game/control.ts';
 import type { Dir } from '../game/grid.ts';
 import { onLangChange, t } from '../i18n/i18n.ts';
@@ -19,6 +19,9 @@ export interface HudOptions {
   /** Shows the arrival briefing again. */
   brief?: () => void;
   story?: Story;
+  /** Opens the end screen; offered once the report is in. */
+  end?: () => void;
+  farewell?: L10n;
 }
 
 function padButton(dir: Dir, arrow: string): HTMLButtonElement {
@@ -38,18 +41,18 @@ function padButton(dir: Dir, arrow: string): HTMLButtonElement {
 }
 
 /** Where to go next, as the story stands. */
-function goal(story: Story | undefined, voices: Voice[]): string {
-  if (!story) return '';
+function goal(story: Story | undefined, voices: Voice[], farewell?: L10n): string {
   const { met, finished } = current();
+  if (finished) return farewell ? t(farewell) : say('goal.walk');
+  if (!story) return '';
   const held = current().held.filter((id) => voices.some((v) => v.id === id));
-  if (finished) return say('goal.walk');
   if (held.length >= WRITE_UP_AT) return say('goal.write');
   if (!met && held.length === 0) return say('goal.meet');
   const next = nextHint(story, held);
   return next ? t(story.hints[next]!) : '';
 }
 
-export function mountHud(root: HTMLElement, { voices, touch, brief, story }: HudOptions): () => void {
+export function mountHud(root: HTMLElement, { voices, touch, brief, story, end, farewell }: HudOptions): () => void {
   const held = () => current().held.filter((id) => voices.some((v) => v.id === id));
 
   const label = h('span', { class: 'label' });
@@ -73,12 +76,16 @@ export function mountHud(root: HTMLElement, { voices, touch, brief, story }: Hud
   const reread = button('?', 'read-briefing', () => {
     if (!isLocked()) brief?.();
   });
+  // Once the story is over this takes the place of the briefing, which has served.
+  const over = button('', 'end-game primary', () => {
+    if (!isLocked()) end?.();
+  });
   const arrows = ARROWS.map(([dir, arrow]) => padButton(dir, arrow));
   const act = button('', 'act primary', pressAction);
   const controls = touch ? [h('div', { class: 'pad' }, ...arrows), act] : [];
 
   const bar = h('nav', { id: 'hud', class: touch ? 'touch' : 'keys' },
-    h('div', { class: 'toolbar' }, notebook, brief ? reread : null, lang, sound), hint, ...controls);
+    h('div', { class: 'toolbar' }, notebook, brief ? reread : null, end ? over : null, lang, sound), hint, ...controls);
   // A pointer click should not leave the button holding Enter and Space.
   bar.addEventListener('click', (e) => {
     if (e.detail > 0) (e.target as Element).closest('button')?.blur();
@@ -91,7 +98,11 @@ export function mountHud(root: HTMLElement, { voices, touch, brief, story }: Hud
     sound.setAttribute('aria-label', say('hud.sound'));
     sound.title = say('hud.sound');
     markLang(lang);
-    hint.textContent = goal(story, voices);
+    hint.textContent = goal(story, voices, farewell);
+    const finished = current().finished === true;
+    over.hidden = !finished;
+    reread.hidden = finished && end !== undefined;
+    over.textContent = say('hud.end');
     reread.setAttribute('aria-label', say('briefing.read'));
     reread.title = say('briefing.read');
     act.textContent = say('ui.talk');

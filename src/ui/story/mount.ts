@@ -1,6 +1,6 @@
 // The story while the town is being walked: the contact at the bus station, the team lead's messages, and the
 // way into the write-up.
-import { CONTACT_ID, WRITE_UP_AT, type Story, type Voice } from '../../content/types.ts';
+import { CONTACT_ID, WRITE_UP_AT, type Extras, type Story, type Voice } from '../../content/types.ts';
 import { lock, unlock } from '../../game/control.ts';
 import { t } from '../../i18n/i18n.ts';
 import { current, update } from '../../state/store.ts';
@@ -9,6 +9,7 @@ import { openDialog } from '../dialog.ts';
 import { button, h } from '../dom.ts';
 import { reveal, sourceList } from '../source.ts';
 import { say } from '../words.ts';
+import { openEnd } from './end.ts';
 import { openReport } from './report.ts';
 import { openWriteup } from './writeup.ts';
 
@@ -16,16 +17,17 @@ import { openWriteup } from './writeup.ts';
 export const nextHint = (story: Story, held: string[]): string | undefined =>
   Object.keys(story.hints).find((id) => !held.includes(id));
 
-export interface StoryOptions { story: Story; voices: Voice[]; toTitle: () => void }
+export interface StoryOptions { story: Story; voices: Voice[]; extras: Extras; toTitle: () => void }
 
-export function mountStory(root: HTMLElement, { story, voices, toTitle }: StoryOptions): () => void {
+export function mountStory(root: HTMLElement, { story, voices, extras, toTitle }: StoryOptions): () => void {
   let busy = false;
   const heard = () => current().held.flatMap((id) => voices.find((v) => v.id === id) ?? []);
   const done = () => {
     busy = false;
     window.dispatchEvent(new CustomEvent('os:interview-closed'));
   };
-  const report = () => openReport(root, story, heard(), voices, { town: done, title: toTitle });
+  const finish = () => openEnd(root, story, extras, { town: done, title: toTitle });
+  const report = () => openReport(root, story, heard(), voices, { town: done, finish });
 
   const meetContact = () => {
     const first = !current().met;

@@ -6,7 +6,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { buildAssets } from '../../tools/art/build.ts';
 import { PALETTE } from '../../tools/art/palette.ts';
 
-const PNGS = ['tiles.png', 'sprites.png', 'portraits.png', 'ui.png', 'animals.png', 'bus.png'];
+const PNGS = ['tiles.png', 'sprites.png', 'portraits.png', 'ui.png', 'animals.png', 'bus.png', 'desk.png', 'postcard.png', 'rooftop.png'];
 const GENERATED = [...PNGS, 'atlas.json'];
 const PEOPLE = [
   ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `townsperson0${n}`),
@@ -148,6 +148,16 @@ describe('bus ride', () => {
     expect([image('bus.png').width, image('bus.png').height]).toEqual([240, 96]);
     expect(painted(crop(image('bus.png'), 0, 0, 240, 96))).toBe(240 * 96);
   });
+});
+
+describe('story pictures', () => {
+  test.each([['desk.png', 240, 96], ['postcard.png', 240, 144], ['rooftop.png', 240, 144]] as const)(
+    '%s is a fully painted %ix%i picture',
+    (file, w, h) => {
+      expect([image(file).width, image(file).height]).toEqual([w, h]);
+      expect(painted(crop(image(file), 0, 0, w, h))).toBe(w * h);
+    },
+  );
 });
 
 describe('animals', () => {

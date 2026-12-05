@@ -1,4 +1,4 @@
-// How the fieldworker gets to town: the advert, the hiring chat, the briefing and the bus. All of it can be skipped.
+// How the fieldworker gets to town: the advert, the hiring chat, the briefing and the bus. It is short, and read through.
 import type { Briefing, L10n, Screen, Story } from '../../content/types.ts';
 import { t } from '../../i18n/i18n.ts';
 import { withPortrait } from '../art.ts';
@@ -15,13 +15,11 @@ export const paragraphs = (screen: Screen): Node[] => [
 ];
 
 export function showPrologue(root: HTMLElement, story: Story, briefing: Briefing, onDone: () => void): void {
-  const skip = (close: () => void) => button(say('story.skip'), 'skip', () => { close(); onDone(); });
-
   const advert = () => {
     const sheet = openSheet(root, 'advert', () => ({
       title: t(story.advert.title),
       body: paragraphs(story.advert),
-      buttons: [button(t(story.advert.apply), 'next primary', () => { sheet.close(); hiring(); }), skip(() => sheet.close())],
+      buttons: [button(t(story.advert.apply), 'next primary', () => { sheet.close(); hiring(); })],
     }));
   };
 
@@ -49,19 +47,18 @@ export function showPrologue(root: HTMLElement, story: Story, briefing: Briefing
         body: [withPortrait(h('span', { class: 'portrait', 'aria-hidden': 'true' }), story.lead.portrait), chat],
         buttons: [
           ...(replies ?? [button(say('briefing.next'), 'next primary', () => { sheet.close(); brief(); })]),
-          skip(() => sheet.close()),
         ],
       };
     });
   };
 
-  const brief = () => showBriefing(root, briefing, (skipped) => (skipped ? onDone() : bus()), 'story.skip');
+  const brief = () => showBriefing(root, briefing, bus, false);
 
   const bus = () => {
     const sheet = openSheet(root, 'bus', () => ({
       title: t(story.bus.title),
       body: [h('div', { class: 'bus-window', 'aria-hidden': 'true' }), ...paragraphs(story.bus)],
-      buttons: [button(say('story.arrive'), 'next primary', () => { sheet.close(); onDone(); }), skip(() => sheet.close())],
+      buttons: [button(say('story.arrive'), 'next primary', () => { sheet.close(); onDone(); })],
     }));
   };
 

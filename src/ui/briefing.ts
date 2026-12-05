@@ -5,11 +5,10 @@ import { onLangChange, t } from '../i18n/i18n.ts';
 import { langToggle, markLang, onSpace } from './dialog.ts';
 import { button, h } from './dom.ts';
 import { reveal, sourceList } from './source.ts';
-import { say, type Word } from './words.ts';
+import { say } from './words.ts';
 
-export function showBriefing(
-  root: HTMLElement, briefing: Briefing, onDone: (skipped: boolean) => void, skipWord: Word = 'briefing.skip',
-): void {
+/** The first time through, the briefing is read to its end; read again later it can be left from any page. */
+export function showBriefing(root: HTMLElement, briefing: Briefing, onDone: () => void, skippable = true): void {
   let at = 0;
   const lang = langToggle();
   const count = h('p', { class: 'page-count' });
@@ -19,12 +18,12 @@ export function showBriefing(
   const el = h('section', { class: 'briefing', role: 'dialog', 'aria-modal': 'true', tabindex: '-1' },
     h('div', { class: 'briefing-sheet frame' }, h('header', {}, count, lang), title, body, nav));
 
-  const finish = (skipped = false) => {
+  const finish = () => {
     if (!el.isConnected) return;
     stop();
     stopSpace();
     el.remove();
-    onDone(skipped);
+    onDone();
   };
   const turn = (by: number) => {
     at += by;
@@ -44,15 +43,15 @@ export function showBriefing(
     const back = button(say('briefing.back'), 'back', () => turn(-1));
     back.disabled = at === 0;
     const next = last
-      ? button(say('briefing.begin'), 'begin primary', () => finish())
+      ? button(say('briefing.begin'), 'begin primary', finish)
       : button(say('briefing.next'), 'next primary', () => turn(1));
-    nav.replaceChildren(back, button(say(skipWord), 'skip', () => finish(true)), next);
+    nav.replaceChildren(back, ...(skippable ? [button(say('briefing.skip'), 'skip', finish)] : []), next);
     if (hadFocus) next.focus();
     markLang(lang);
   };
 
   const stop = onLangChange(draw);
-  el.addEventListener('keydown', (e) => { if (e.key === 'Escape') finish(true); });
+  el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && skippable) finish(); });
   const stopSpace = onSpace(el, () => body, () => nav.querySelector<HTMLButtonElement>('.next, .begin')?.click());
   draw();
   root.append(el);

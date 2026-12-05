@@ -10,7 +10,7 @@ import { say } from '../words.ts';
 import { openSheet } from './sheet.ts';
 import { themesOf } from './writeup.ts';
 
-export interface ReportActions { town: () => void; title: () => void }
+export interface ReportActions { town: () => void; finish: () => void }
 
 export function openReport(root: HTMLElement, story: Story, held: Voice[], voices: Voice[], actions: ReportActions): void {
   const ids = held.map((v) => v.id);
@@ -49,8 +49,8 @@ export function openReport(root: HTMLElement, story: Story, held: Voice[], voice
         h('div', {}, h('span', { class: 'speaker' }, t(story.lead.name)), ...story.ending.lines.map((l) => h('p', {}, t(l))))),
     ],
     buttons: [
-      button(say('story.toTitle'), 'to-title', () => { sheet.close(); actions.title(); }),
-      button(say('story.keepWalking'), 'keep primary', () => { sheet.close(); actions.town(); }),
+      button(say('story.keepWalking'), 'keep', () => { sheet.close(); actions.town(); }),
+      button(say('story.end'), 'finish-story primary', () => { sheet.close(); actions.finish(); }),
     ],
   }));
 }

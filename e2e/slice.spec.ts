@@ -28,12 +28,21 @@ const ASSOCIATION = 'ch-association-not-die', MARKET = 'ok-okay-on-the-surface',
 
 const readSave = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('orang-sini-save') ?? 'null'));
 
+/** The opening cannot be skipped: it is read through, answering the lead as it goes. */
+async function readOpening(page: Page) {
+  const screen = page.locator('.briefing');
+  await expect(screen.first()).toBeVisible();
+  for (let i = 0; i < 20 && (await screen.count()); i++) {
+    await screen.locator('footer button.reply, footer button.next, footer button.begin').first().click();
+  }
+  await expect(screen).toHaveCount(0);
+}
+
 async function start(page: Page, lang: 'en' | 'ms' = 'en') {
   await page.goto('./');
   await page.click(`button[data-lang="${lang}"]`);
   await page.click('button.start');
-  await page.click('.story button.skip');
-  await expect(page.locator('.briefing')).toHaveCount(0);
+  await readOpening(page);
   await expect(page.locator('.notebook-button')).toBeVisible();
   await expect.poll(async () => (await readSave(page))?.pos.map).toBe('slice');
 }
@@ -133,7 +142,7 @@ for (const { width, height, touch } of SIZES) {
       await start(page, 'ms');
       await fits(page);
       await wholeScale(page);
-      for (const b of await page.locator('#hud button').all()) await expect(b).toBeInViewport({ ratio: 1 });
+      for (const b of await page.locator('#hud button:visible').all()) await expect(b).toBeInViewport({ ratio: 1 });
       await meet(page, HUI_MIN, 'right');
       await expect(page.locator('.interview')).toBeVisible();
       await expect(page.locator('.wipe'), 'the town is uncovered once the interview is open').toHaveCount(0);
@@ -302,7 +311,42 @@ for (const lang of ['en', 'ms'] as const) {
     await expect(page.locator('.field-report [data-voice-id]')).toHaveCount(6);
     await fits(page);
     for (const b of await page.locator('.field-report footer button').all()) await expect(b).toBeInViewport({ ratio: 1 });
-    await page.click('.field-report button.keep');
+    await page.click('.field-report button.finish-story');
+    await expect(page.locator('.the-end .shelf li')).toHaveCount(3);
+    await fits(page);
+    for (const b of await page.locator('.the-end footer button').all()) await expect(b).toBeInViewport({ ratio: 1 });
+    await page.click('.the-end button.keep');
+    // the new friend, if the patting is done, then life after the report
+    await expect(page.locator('button.end-game')).toBeVisible();
+    await visit(page, world.thoughts!.find((s) => s.id === 'o-bus-sign')!);
+    await expect(page.locator('.chatter.thought')).toBeVisible();
+    await closeSheet(page);
+    await goThrough(page, 'slice', 'hostel');
+    await visit(page, world.thoughts!.find((s) => s.id === 'o-stairs')!);
+    await expect(page.locator('.rooftop .picture')).toBeVisible();
+    await fits(page);
+    await page.click('.rooftop button.down');
+    await goThrough(page, 'hostel', 'slice');
+    await page.click('button.end-game');
+    await page.click('.the-end button.keep');
+    const satay = world.people.find((p) => p.id === 'v-stall-1')!;
+    // a holder stands behind the counter and is spoken to from the front
+    await walkTo(page, { x: satay.x, y: satay.y + 1 });
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('Space');
+    await page.click('.errand button.accept');
+    await expect(page.locator('.errand')).toHaveCount(0);
+    for (const id of ['v-stall-4', 'v-stall-5', 'p-dancer']) {
+      const taker = world.people.find((p) => p.id === id)!;
+      if (taker.behind) {
+        await walkTo(page, { x: taker.x, y: taker.y + 1 });
+        await page.keyboard.press('ArrowUp');
+        await page.keyboard.press('Space');
+      } else await visit(page, taker);
+      await expect(page.locator('.errand')).toBeVisible();
+      await closeSheet(page);
+    }
+    expect((await readSave(page)).errand).toHaveLength(3);
 
     await page.click('.notebook-button');
     await expect(page.locator('.notebook .pair')).toHaveCount(1);
@@ -398,6 +442,7 @@ async function visit(page: Page, spot: Point & { map: string }) {
   await walkTo(page, beside.at);
   const toward = { x: spot.x - beside.at.x, y: spot.y - beside.at.y };
   await page.keyboard.press(KEY[`${toward.x},${toward.y}` as keyof typeof KEY]); // turns to it
+  await page.waitForTimeout(100); // the turn is taken before the talk key, as it is by hand
   await page.keyboard.press('Space');
 }
 

@@ -4,9 +4,11 @@ import '../ui/styles.css';
 import { getLang, onLangChange, setLang } from '../i18n/i18n.ts';
 import type { SaveData } from '../state/save.ts';
 import { current, replace, storage, update } from '../state/store.ts';
-import { cutArt, type Atlas } from '../ui/art.ts';
+import { cutArt, PICTURES, type Atlas, type Sheets } from '../ui/art.ts';
 import { mountChatter } from '../ui/chatter.ts';
 import { showBriefing } from '../ui/briefing.ts';
+import { openEnd } from '../ui/story/end.ts';
+import { mountExtras } from '../ui/story/extras.ts';
 import { mountStory } from '../ui/story/mount.ts';
 import { showPrologue } from '../ui/story/prologue.ts';
 import { mountHud } from '../ui/hud.ts';
@@ -15,7 +17,7 @@ import { publishStage, stageView } from '../ui/layout.ts';
 import { play } from '../ui/sound.ts';
 import { showTitle } from '../ui/title.ts';
 import { BootScene } from './BootScene.ts';
-import { BRIEFING, CITATIONS, COACH, SCRIPTS, STORY, TOWNSFOLK, VOICES } from './content.ts';
+import { BRIEFING, CITATIONS, COACH, EXTRAS, SCRIPTS, STORY, TOWNSFOLK, VOICES, WORLD } from './content.ts';
 import { listenToKeyboard, lock, unlock } from './control.ts';
 import { TownScene } from './TownScene.ts';
 
@@ -31,9 +33,19 @@ function begin(boot: Phaser.Scene, data: SaveData): void {
   replace(data);
   setLang(data.lang);
   onLangChange((lang) => update({ lang }));
-  mountInterviews(overlay, { voices: VOICES, scripts: SCRIPTS, coach: COACH });
-  mountChatter(overlay, { townsfolk: TOWNSFOLK, citations: CITATIONS });
-  mountStory(overlay, { story: STORY, voices: VOICES, toTitle: () => location.reload() });
+  mountInterviews(overlay, { voices: VOICES, scripts: SCRIPTS, coach: COACH, goodbyes: EXTRAS.goodbyes });
+  // Before the town talk, so that it can take what has become part of life after the report.
+  mountExtras(overlay, { extras: EXTRAS, townsfolk: TOWNSFOLK, animals: WORLD.animals.map((a) => a.id) });
+  mountChatter(overlay, { townsfolk: TOWNSFOLK, citations: CITATIONS, thoughts: EXTRAS.thoughts });
+  const ending = { extras: EXTRAS, toTitle: () => location.reload() };
+  mountStory(overlay, { story: STORY, voices: VOICES, ...ending });
+  const end = () => {
+    lock('end');
+    openEnd(overlay, STORY, EXTRAS, {
+      title: ending.toTitle,
+      town: () => { unlock('end'); window.dispatchEvent(new CustomEvent('os:interview-closed')); },
+    });
+  };
   const arrived = () => {
     unlock('briefing');
     update({ briefed: true });
@@ -42,7 +54,7 @@ function begin(boot: Phaser.Scene, data: SaveData): void {
     lock('briefing');
     showBriefing(overlay, BRIEFING, arrived);
   };
-  mountHud(overlay, { voices: VOICES, touch: hasTouch(), brief, story: STORY });
+  mountHud(overlay, { voices: VOICES, touch: hasTouch(), brief, story: STORY, end, farewell: EXTRAS.farewell });
   window.addEventListener('os:meet', () => play('meet'));
   window.addEventListener('os:voice', () => play('voice'));
   boot.scene.start('Town');
@@ -58,7 +70,8 @@ function begin(boot: Phaser.Scene, data: SaveData): void {
 
 function ready(boot: Phaser.Scene): void {
   const sheet = (key: string) => boot.textures.get(key).getSourceImage() as HTMLImageElement;
-  cutArt({ ui: sheet('ui'), portraits: sheet('portraits'), people: sheet('people'), bus: sheet('bus') }, boot.cache.json.get('atlas') as Atlas);
+  const names = ['ui', 'portraits', 'people', ...PICTURES] as const;
+  cutArt(Object.fromEntries(names.map((n) => [n, sheet(n)])) as Sheets, boot.cache.json.get('atlas') as Atlas);
   showTitle(overlay, { storage, begin: (data) => begin(boot, data) });
 }
 

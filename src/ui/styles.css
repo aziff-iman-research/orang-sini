@@ -202,7 +202,7 @@ button.lang span:not(.on) { opacity: .65; }
 /* ---------------------------------------------------------------- arrival briefing */
 
 .briefing { position: fixed; inset: 20px 0 0; z-index: 30; display: flex; padding: 8px; background: var(--ink); }
-.briefing:focus { outline: none; }
+.briefing:focus { outline: none; box-shadow: none; }
 .briefing-sheet { width: min(100%, 560px); max-height: 100%; margin: auto; display: flex; flex-direction: column; gap: 10px; padding: 6px 8px; }
 .briefing header { display: flex; justify-content: space-between; align-items: center; }
 .page-count { font: 700 12px var(--pixel); }
@@ -218,7 +218,22 @@ button.lang span:not(.on) { opacity: .65; }
 .story .briefing-sheet { width: min(100%, 620px); }
 .story.hiring footer button.reply { flex-basis: 100%; }
 .story .briefing-body > .portrait { justify-self: center; }
-.bus-window { width: 100%; max-width: 480px; aspect-ratio: 240 / 96; justify-self: center; background: var(--art-bus) center / contain no-repeat; image-rendering: pixelated; border: 3px solid var(--ink); border-radius: 6px; }
+.bus-window, .picture { width: 100%; max-width: 480px; justify-self: center; background: center / contain no-repeat; image-rendering: pixelated; border: 3px solid var(--ink); border-radius: 6px; }
+.bus-window { aspect-ratio: 240 / 96; background-image: var(--art-bus); }
+.picture.desk { aspect-ratio: 240 / 96; background-image: var(--art-desk); }
+.picture.view { aspect-ratio: 240 / 144; background-image: var(--art-postcard); }
+.picture.roof { aspect-ratio: 240 / 144; background-image: var(--art-rooftop); }
+.postcard { display: grid; gap: 6px; padding: 8px; background: #fff; border: 2px solid var(--ink); border-radius: 6px; font-size: 14px; line-height: 1.45; }
+.postcard > p:last-child { justify-self: end; font: 700 12px var(--pixel); }
+.the-end h3 { font-size: 13px; text-transform: uppercase; color: var(--teal-dark); }
+.shelf { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.45; }
+.safe { font-weight: 700; text-align: center; }
+.thinking { font-style: italic; }
+.chatter.thought { border-style: dashed; }
+.goodbye { margin-bottom: 10px; font-size: 15px; line-height: 1.5; }
+.errand .dialog-body p + p { margin-top: 8px; }
+.errand .accept { display: block; margin: 8px auto 0; }
+.errand .dialog-body, .friend .dialog-body { flex: 0 1 auto; }
 .heard { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: start; }
 .heard blockquote { margin: 0; padding-left: 8px; border-left: 5px solid var(--amber); font-size: 15px; }
 .heard-gloss { font-size: 13px; color: var(--slate); }

@@ -10,6 +10,9 @@ There are no third-party files in this folder. Nothing was downloaded.
 | `ui.png` | drawn as pixel data in `tools/art/ui.ts` |
 | `animals.png` | drawn as pixel data in `tools/art/animals.ts` |
 | `bus.png` | drawn as pixel data in `tools/art/bus.ts` |
+| `desk.png` | drawn as pixel data in `tools/art/desk.ts` |
+| `postcard.png` | drawn as pixel data in `tools/art/postcard.ts` |
+| `rooftop.png` | drawn as pixel data in `tools/art/rooftop.ts` |
 | `atlas.json` | written by `tools/art/build.ts` |
 
 All art is original to this project. Rebuild with `npm run art`; do not edit these files by hand.

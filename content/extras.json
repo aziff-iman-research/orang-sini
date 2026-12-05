@@ -1,0 +1,247 @@
+{
+  "thoughts": {
+    "o-bus": {
+      "en": "The engine's still ticking as it cools. I know that sound. It got me here.",
+      "ms": "Enjin masih berdetik-detik tengah sejuk. Saya kenal bunyi tu. Dialah yang bawa saya ke sini."
+    },
+    "o-bench": {
+      "en": "Warm from whoever sat here last. A bus station bench is never really empty.",
+      "ms": "Masih suam, entah siapa yang duduk tadi. Bangku stesen bas tak pernah betul-betul kosong."
+    },
+    "o-ticket": {
+      "en": "The ticket window has a little speaking hole. I always bend down too far for those.",
+      "ms": "Kaunter tiket ada lubang kecil untuk bercakap. Saya selalu tunduk terlebih bila guna benda ni."
+    },
+    "o-bus-sign": {
+      "en": "The sign leans a little, like it's looking down the road for the bus too.",
+      "ms": "Papan tanda ni senget sikit, macam dia pun tengah jenguk jalan tunggu bas."
+    },
+    "o-bin": {
+      "en": "A bin. Somebody has lined it up very neatly with nothing at all.",
+      "ms": "Tong sampah. Ada orang susun dia elok-elok, dengan langsung tak ada apa-apa dalamnya."
+    },
+    "o-shutter": {
+      "en": "Shutters down. Someone has chalked tomorrow's opening time on it, then changed their mind twice.",
+      "ms": "Pintu besi dah tutup. Ada orang tulis waktu buka esok dengan kapur, lepas tu tukar fikiran dua kali."
+    },
+    "o-lamp": {
+      "en": "The moths have found the lamp already. They do this every night and never get tired of it.",
+      "ms": "Kelkatu dah jumpa lampu ni. Tiap-tiap malam diorang buat benda sama, tak pernah jemu."
+    },
+    "o-motorbike": {
+      "en": "The seat has a rain cover made from a rice sack. Sensible. I respect it.",
+      "ms": "Tempat duduk dia bersarung guni beras untuk hujan. Bijak. Saya hormat."
+    },
+    "o-plastic-table": {
+      "en": "One leg is shorter than the others. There's a folded bit of cardboard under it, doing its best.",
+      "ms": "Satu kaki meja ni pendek sikit. Ada kadbod berlipat kat bawahnya, tengah buat yang terbaik."
+    },
+    "o-bicycle": {
+      "en": "No lock, just a basket with a raincoat in it. I'd like to live somewhere I could do that.",
+      "ms": "Tak berkunci, cuma ada bakul dengan baju hujan dalamnya. Teringin saya duduk tempat yang boleh buat macam tu."
+    },
+    "o-campus-bench": {
+      "en": "A good bench under a good tree. I could sit here a while. I won't. But I could.",
+      "ms": "Bangku yang bagus bawah pokok yang bagus. Boleh je saya duduk sini lama sikit. Tak, saya takkan. Tapi boleh."
+    },
+    "o-ball": {
+      "en": "A football, a bit soft. I could give it one kick. I am a professional. One small kick.",
+      "ms": "Bola sepak, kempis sikit. Boleh je saya sepak sekali. Saya seorang profesional. Satu sepak kecil je."
+    },
+    "o-campus-sign": {
+      "en": "The campus map says YOU ARE HERE. Nice of it to check.",
+      "ms": "Peta kampus tulis ANDA DI SINI. Baik hati dia tolong pastikan."
+    },
+    "o-counter": {
+      "en": "Glasses stacked in towers, a kettle that never stops. I'd trust this counter with my life.",
+      "ms": "Gelas bersusun macam menara, cerek yang tak pernah berhenti. Kaunter ni saya sanggup percaya dengan nyawa saya."
+    },
+    "o-clock": {
+      "en": "The clock runs five minutes fast. I'd guess everyone here knows, and nobody fixes it.",
+      "ms": "Jam ni laju lima minit. Rasanya semua orang sini tahu, dan tak ada siapa betulkan."
+    },
+    "o-menu": {
+      "en": "Hand-painted, with the prices redone in marker pen. I want the toast. I always want the toast.",
+      "ms": "Cat tangan, harga dibetulkan dengan pen marker. Saya nak roti bakar. Saya memang selalu nak roti bakar."
+    },
+    "o-food": {
+      "en": "Half-boiled eggs and kaya toast, not mine. I'm only looking. Looking is free.",
+      "ms": "Telur separuh masak dan roti kaya, bukan saya punya. Tengok je. Tengok percuma."
+    },
+    "o-cooler": {
+      "en": "Cold drinks humming to themselves. The bottom shelf is all soya. Somebody here has a favourite.",
+      "ms": "Air sejuk berdengung sendiri. Rak bawah semuanya air soya. Mesti ada orang sini yang suka sangat."
+    },
+    "o-sofa": {
+      "en": "This sofa has held a lot of afternoon naps. If I sit down, I'm not getting up again.",
+      "ms": "Sofa ni dah tampung banyak tidur petang. Kalau saya duduk, memang tak bangun dah."
+    },
+    "o-snacks": {
+      "en": "Row three, prawn crackers. I have no coins. This is probably for the best.",
+      "ms": "Baris tiga, keropok udang. Saya tak ada syiling. Mungkin itu yang terbaik."
+    },
+    "o-canteen": {
+      "en": "Long tables, long benches. Somebody left a tray. Somebody always leaves a tray.",
+      "ms": "Meja panjang, bangku panjang. Ada orang tinggal dulang. Selalu ada orang tinggal dulang."
+    },
+    "o-stairs": {
+      "en": "Stairs up to the rooms, and the roof beyond. Not yet. Work first, then the view.",
+      "ms": "Tangga naik ke bilik, dan bumbung lepas tu. Belum lagi. Kerja dulu, baru pemandangan."
+    },
+    "o-queue": {
+      "en": "Plastic chairs in a row. I can feel myself waiting already, and I'm not even in the queue.",
+      "ms": "Kerusi plastik sebaris. Saya dah rasa macam tengah menunggu, padahal tak beratur pun."
+    },
+    "o-number": {
+      "en": "Press for a number. I'm not here for anything, so I leave it. It looks a bit disappointed.",
+      "ms": "Tekan untuk nombor. Saya bukan datang nak urus apa-apa, jadi saya biarkan. Dia nampak macam kecewa sikit."
+    },
+    "o-plant": {
+      "en": "A pot plant doing well in an office. Someone waters it on the quiet.",
+      "ms": "Pokok pasu yang subur dalam pejabat. Ada orang siram dia diam-diam."
+    }
+  },
+  "goodbyes": {
+    "ch-wrong-logo": {
+      "en": "Oh, you're still in town! My bus came early for once, so naturally I missed it. Never mind. I've got a book and half a curry puff.",
+      "ms": "Eh, awak masih kat pekan! Bas saya sampai awal pulak kali ni, jadi mestilah saya terlepas. Tak apa lah. Saya ada buku dengan separuh karipap."
+    },
+    "ok-ptptn-debt": {
+      "en": "Engine's off, phone's on silent. Tonight I'm the one sitting down to eat, and I'm having it hot for once.",
+      "ms": "Enjin dah off, phone dah silent. Malam ni aku pulak yang duduk makan, dan kali ni makan panas-panas."
+    },
+    "in-matriculation-quota": {
+      "en": "I've got badminton at the court later. I'm terrible at it, but I'm very loud, and that counts for something.",
+      "ms": "Nanti saya main badminton kat gelanggang. Saya teruk main, tapi suara saya kuat sangat, dan itu dikira juga."
+    },
+    "ok-okay-on-the-surface": {
+      "en": "My batch is nearly ready, I can smell it. Tomorrow I'm sleeping in, and nobody is to phone me before ten.",
+      "ms": "Batch saya dah nak siap, saya boleh bau. Esok saya nak bangun lambat, jangan siapa-siapa call saya sebelum pukul sepuluh."
+    },
+    "ch-association-not-die": {
+      "en": "I'm finishing this tea, then going home to water my orchids. They sulk if I'm late.",
+      "ms": "Saya habiskan teh ni, lepas tu balik siram orkid. Dia merajuk kalau saya lambat."
+    },
+    "in-happy-and-sad": {
+      "en": "Bus is ten minutes away, they say. Then a shower, rice, and my feet up on the good chair. See you around, boss.",
+      "ms": "Bas lagi sepuluh minit, katanya. Lepas tu mandi, makan nasi, dan angkat kaki atas kerusi yang best. Jumpa lagi, boss."
+    }
+  },
+  "end": {
+    "title": {
+      "en": "That's the story",
+      "ms": "Itulah ceritanya"
+    },
+    "safe": {
+      "en": "Your report is in and the story is done. It's safe to close this tab.",
+      "ms": "Laporan anda sudah dihantar dan cerita ini sudah tamat. Anda boleh menutup tab ini dengan selamat."
+    },
+    "postcard": [
+      {
+        "en": "Greetings from Seri Singgah, or so the front of this card says. You'd know better than me now.",
+        "ms": "Salam dari Seri Singgah, atau begitulah kata depan kad ni. Awak lebih tahu daripada saya sekarang."
+      },
+      {
+        "en": "Thank you for the walking, and the waiting.",
+        "ms": "Terima kasih sebab berjalan, dan menunggu."
+      },
+      {
+        "en": "Rest first. Then come and tell me which stall I should try.",
+        "ms": "Rehat dulu. Lepas tu datang beritahu saya gerai mana patut saya cuba."
+      },
+      {
+        "en": "Your team lead",
+        "ms": "Ketua pasukan awak"
+      }
+    ],
+    "shelf": {
+      "en": "Three reports to read next",
+      "ms": "Tiga laporan untuk dibaca seterusnya"
+    }
+  },
+  "errand": {
+    "giver": "v-stall-1",
+    "ask": [
+      {
+        "en": "Eh, the fieldworker! Finished work already? Good, good. Then you have free hands.",
+        "ms": "Eh, penyelidik! Dah habis kerja? Bagus, bagus. Jadi tangan awak kosong lah."
+      },
+      {
+        "en": "Three orders ready and I cannot leave the fire. One for the kuih stall, one for the clothes stall, one for the girl who dances.",
+        "ms": "Tiga order dah siap dan saya tak boleh tinggal api. Satu untuk gerai kuih, satu untuk gerai baju, satu untuk budak perempuan yang menari tu."
+      },
+      {
+        "en": "Can you carry them over for me? I'll keep a few sticks aside for you.",
+        "ms": "Boleh tolong hantarkan? Saya simpan sikit cucuk untuk awak."
+      }
+    ],
+    "accept": {
+      "en": "I'll take them",
+      "ms": "Saya hantarkan"
+    },
+    "takers": {
+      "v-stall-4": {
+        "en": "My satay! You came at the right time, I've been eating my own kuih for dinner. Here, take an onde-onde for the road.",
+        "ms": "Satay saya! Tepat pada masanya, dari tadi saya makan kuih sendiri buat makan malam. Nah, ambil onde-onde buat bekal jalan."
+      },
+      "v-stall-5": {
+        "en": "Aiyo, special delivery! Put it here, away from the white blouses. Thank you, dear.",
+        "ms": "Aiyo, special delivery! Letak sini, jauh sikit dari blaus putih tu. Terima kasih, dik."
+      },
+      "p-dancer": {
+        "en": "For me? Perfect, class just ended and my legs are finished. Tell him I'll walk it off tomorrow.",
+        "ms": "Untuk saya? Ngam, kelas baru habis dan kaki saya dah longlai. Cakap kat dia esok saya bakar balik."
+      }
+    },
+    "waiting": {
+      "en": "Still got some in your hands, I can see. Go, go, before it gets cold. Cold satay is a sad thing.",
+      "ms": "Masih ada kat tangan awak, saya nampak. Pergi, pergi, sebelum sejuk. Satay sejuk tu benda yang menyedihkan."
+    },
+    "thanks": [
+      {
+        "en": "All three? And nobody complained? You're faster than my nephew, and he has a motorbike.",
+        "ms": "Tiga-tiga? Dan tak ada siapa komplen? Awak lagi laju dari anak saudara saya, padahal dia ada motor."
+      },
+      {
+        "en": "Here, ten sticks, extra sauce. Don't say five. You know my feelings about five.",
+        "ms": "Nah, sepuluh cucuk, kuah lebih. Jangan cakap lima. Awak tahu perasaan saya pasal lima."
+      }
+    ],
+    "after": {
+      "en": "Next time you're in town, come and eat. Sitting down, this time.",
+      "ms": "Lain kali datang pekan ni, datang makan. Kali ni duduk betul-betul."
+    }
+  },
+  "friend": {
+    "en": "The orange cat has now met everyone worth meeting, and it seems you passed. It falls in behind you, tail up.",
+    "ms": "Kucing oren tu dah jumpa semua yang patut dijumpa, dan nampaknya anda lulus. Ia berjalan di belakang anda, ekor tegak."
+  },
+  "rooftop": {
+    "title": {
+      "en": "The hostel roof, evening",
+      "ms": "Bumbung asrama, waktu senja"
+    },
+    "body": [
+      {
+        "en": "Somebody's washing is still on the line up here, long dry. The floor keeps the warmth of the day.",
+        "ms": "Ada kain basuhan orang masih tersidai di sini, dah lama kering. Lantainya masih menyimpan panas siang."
+      },
+      {
+        "en": "Below, the night market is a string of yellow bulbs. A bus pulls out of the station and takes its time about it.",
+        "ms": "Di bawah, pasar malam jadi seutas mentol kuning. Sebuah bas keluar dari stesen, tak tergesa-gesa langsung."
+      },
+      {
+        "en": "Smoke from the satay fire, a radio somewhere, a motorbike going home.",
+        "ms": "Asap dari bara satay, radio entah di mana, sebuah motosikal pulang ke rumah."
+      },
+      {
+        "en": "You stay until the breeze turns cool. Nobody needs you to write any of it down.",
+        "ms": "Anda tunggu sampai angin bertukar sejuk. Tak ada siapa perlukan anda tulis semua ini."
+      }
+    ]
+  },
+  "farewell": {
+    "en": "The market's up late tonight. Wander, and say goodbye.",
+    "ms": "Pasar buka lewat malam ni. Jalan-jalan, dan ucap selamat tinggal."
+  }
+}

@@ -39,7 +39,7 @@ export function openWriteup(root: HTMLElement, story: Story, held: Voice[], done
     if (!voice) {
       return {
         title: t(story.writeup.title),
-        body: paragraphs(story.writeup),
+        body: [h('div', { class: 'picture desk', 'aria-hidden': 'true' }), ...paragraphs(story.writeup)],
         buttons: [later(), button(say('briefing.next'), 'next primary', () => go(0), { 'data-key': 'next' })],
       };
     }

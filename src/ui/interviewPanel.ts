@@ -1,5 +1,5 @@
 // The interview: two bars and a patience count, the character's last line with its tell, and five moves.
-import type { Coach, InterviewScript, Move, Voice } from '../content/types.ts';
+import type { Coach, InterviewScript, L10n, Move, Voice } from '../content/types.ts';
 import { onLangChange, t } from '../i18n/i18n.ts';
 import { applyMove, BAR_MAX, startInterview } from '../interview/engine.ts';
 import { addVoice, isResting } from '../state/progress.ts';
@@ -221,17 +221,23 @@ export function openInterview(
   });
 }
 
-export interface InterviewContent { voices: Voice[]; scripts: InterviewScript[]; coach?: Coach }
+export interface InterviewContent { voices: Voice[]; scripts: InterviewScript[]; coach?: Coach; goodbyes?: Record<string, L10n> }
 
 /** Answers `os:meet`: an interview, a card already collected, or a polite brush-off. Returns a function that stops. */
 export function mountInterviews(root: HTMLElement, content: InterviewContent): () => void {
   let busy = false;
   const known = (held: string[]) => held.filter((id) => content.voices.some((v) => v.id === id));
 
-  const showCard = (voice: Voice, title: () => string) => new Promise<void>((done) => {
+  /** What they say on parting, once the report is in. */
+  const parting = (voice: Voice): Node[] => {
+    const line = current().finished ? content.goodbyes?.[voice.id] : undefined;
+    return line ? [h('p', { class: 'goodbye' }, t(line))] : [];
+  };
+
+  const showCard = (voice: Voice, title: () => string, again = false) => new Promise<void>((done) => {
     openDialog(root, {
       className: 'card-sheet', title, onClose: done,
-      body: () => [renderEntry(voice, known(current().held), content.voices)],
+      body: () => [...(again ? parting(voice) : []), renderEntry(voice, known(current().held), content.voices)],
     });
   });
 
@@ -247,7 +253,7 @@ export function mountInterviews(root: HTMLElement, content: InterviewContent): (
     const script = content.scripts.find((s) => s.voiceId === voiceId);
     if (!voice || !script) return;
     const held = known(current().held);
-    if (held.includes(voiceId)) return showCard(voice, () => voice.character.name);
+    if (held.includes(voiceId)) return showCard(voice, () => voice.character.name, true);
     if (isResting(voiceId, held, current().attempted, content.voices.map((v) => v.id))) return showBrushOff(voice);
     const heard = held.filter((id) => id !== voiceId).length;
     const options = { coach: content.coach, ...coaching(current(), heard) };

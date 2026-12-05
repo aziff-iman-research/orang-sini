@@ -9,6 +9,7 @@ import { mountChatter } from '../../src/ui/chatter.ts';
 import { mountStory } from '../../src/ui/story/mount.ts';
 import { showPrologue } from '../../src/ui/story/prologue.ts';
 import { $, choose, flush, text } from './dom.ts';
+import { extras } from './extrasFixture.ts';
 import { voices } from './fixtures.ts';
 
 const l = (s: string) => ({ en: s, ms: `${s} ms` });
@@ -69,30 +70,24 @@ describe('the way to town', () => {
     }
   });
 
-  test('can be skipped from the advert', () => {
+  test('cannot be skipped: no way past but through, and Escape does nothing', () => {
     const done = begin();
-    choose(root, '.story .skip');
-    expect(done()).toBe(1);
-    expect(root.querySelector('.briefing')).toBeNull();
-  });
-
-  test.each([['the hiring chat', 0], ['the briefing', 1]])('can be skipped from %s', (_, stage) => {
-    const done = begin();
+    expect(root.querySelector('.skip')).toBeNull();
     choose(root, '.story .next');
-    if (stage === 1) {
-      for (const __ of [1, 2]) choose(root, '.story .reply');
-      choose(root, '.story .next');
-    }
-    choose(root, '.briefing .skip');
-    expect(done()).toBe(1);
-    expect(root.querySelector('.briefing')).toBeNull();
+    expect(root.querySelector('.skip')).toBeNull();
+    for (const __ of [1, 2]) choose(root, '.story .reply');
+    choose(root, '.story .next');
+    expect(root.querySelector('.briefing .skip')).toBeNull();
+    $(root, '.briefing').dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    expect(text(root, '.briefing h2')).toBe('brief');
+    expect(done()).toBe(0);
   });
 });
 
 describe('in town', () => {
   const mount = () => {
     stops.push(mountChatter(root, { townsfolk: { people: {}, things: {}, animals: {} }, citations: [] }));
-    stops.push(mountStory(root, { story, voices, toTitle: () => {} }));
+    stops.push(mountStory(root, { story, voices, extras, toTitle: () => {} }));
   };
   const meet = () => window.dispatchEvent(new CustomEvent('os:look', { detail: { kind: 'person', id: 'p-contact' } }));
   const back = () => window.dispatchEvent(new CustomEvent('os:interview-closed'));
@@ -130,7 +125,7 @@ describe('in town', () => {
   test('write-up files each voice, keeps the picks, and the report reads them back', () => {
     const five = ['solo', 'first', 'second', 'd', 'e'];
     const many = [...voices, ...['d', 'e'].map((id) => ({ ...voices[0]!, id, character: { ...voices[0]!.character, name: `Name ${id}` } }))];
-    stops.push(mountStory(root, { story, voices: many, toTitle: () => {} }));
+    stops.push(mountStory(root, { story, voices: many, extras, toTitle: () => {} }));
     update({ met: true, held: five, read: 5 });
     meet();
     choose(root, '.write-now');
@@ -164,7 +159,11 @@ describe('in town', () => {
     expect(text(root, '.field-report .apart')).not.toContain('work');
     expect(root.querySelector('.field-report .pair [data-voice-id="second"]')).not.toBeNull();
     expect(root.querySelectorAll('.field-report [data-voice-id]')).toHaveLength(5);
-    choose(root, '.field-report .keep');
+    choose(root, '.field-report .finish-story');
+    expect(text(root, '.the-end')).toContain('card line');
+    expect(root.querySelectorAll('.the-end .shelf li')).toHaveLength(3);
+    expect(text(root, '.the-end .safe')).toBe('safe to close');
+    choose(root, '.the-end .keep');
     meet();
     expect(root.querySelector('.read-report')).not.toBeNull();
   });

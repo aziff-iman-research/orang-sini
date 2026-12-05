@@ -3,6 +3,8 @@ import Phaser from 'phaser';
 import { current, update } from '../state/store.ts';
 import { isLocked, lock, takeAction, takeDir, unlock } from './control.ts';
 import { WORLD } from './content.ts';
+import { festival } from './festival.ts';
+import { isFriend } from '../ui/story/extras.ts';
 import type { Atlas } from '../ui/art.ts';
 import { canEnter, DIRS, dirTo, SCREEN, step, type Dir, type Point } from './grid.ts';
 import { solidGrid, spawnOf, type TiledMap } from './map.ts';
@@ -16,6 +18,8 @@ const T = SCREEN.tile;
 const FACING_COLUMN: Record<Dir, number> = { down: 0, left: 3, right: 6, up: 9 };
 const OVERHEAD = 10_000;
 const BEHIND = { rise: 6, shown: 18 };
+/** The animal that comes along once all of them have been patted. */
+const FRIEND = 'a-cat-stall';
 /** The satay and drinks counters. */
 const STEAMING = [{ x: 16, y: 20 }, { x: 22, y: 20 }, { x: 29, y: 25 }];
 
@@ -44,6 +48,11 @@ export class TownScene extends Phaser.Scene {
   private doors: Door[] = [];
   /** People and things: they hold their tile. */
   private standing: Target[] = [];
+  /** Everyday things already in the way, which can be wondered at. */
+  private thoughts: Target[] = [];
+  private festive = false;
+  private friend: Phaser.GameObjects.Sprite | null = null;
+  private friendRow = 0;
   private people: Standing[] = [];
   private animals: Animal[] = [];
   private player!: Person;
@@ -72,6 +81,9 @@ export class TownScene extends Phaser.Scene {
     this.path = [];
     this.wanted = null;
     this.walking = false;
+    this.festive = false;
+    this.friend = null;
+    this.thoughts = (WORLD.thoughts ?? []).filter((s) => s.map === this.map).map((s): Target => ({ kind: 'thought', id: s.id, x: s.x, y: s.y }));
 
     const data = this.cache.tilemap.get(this.map).data as TiledMap;
     this.size = { w: data.width * T, h: data.height * T };
@@ -137,6 +149,7 @@ export class TownScene extends Phaser.Scene {
   }
 
   override update(time: number): void {
+    this.afterwards(time);
     this.stir(time);
     if (this.walking || isLocked()) return;
     if (takeAction()) {
@@ -163,8 +176,37 @@ export class TownScene extends Phaser.Scene {
     }
   }
 
+  /** What changes once the report is in: the market stays up late, and a patted-enough cat comes along. */
+  private afterwards(time: number): void {
+    if (!current().finished) return;
+    if (!this.festive) {
+      this.festive = true;
+      if (this.map === 'slice') festival(this, OVERHEAD);
+    }
+    if (!this.friend && isFriend(current().petted, WORLD.animals.map((a) => a.id))) {
+      // The cat leaves its post by the stalls for good.
+      const posted = this.animals.findIndex((a) => a.id === FRIEND);
+      if (posted >= 0) this.animals.splice(posted, 1)[0]!.body.destroy();
+      const atlas = this.cache.json.get('atlas') as Atlas;
+      this.friendRow = atlas.animals.cat_orange?.row ?? 0;
+      this.friend = this.add.sprite(this.pos.x * T + T / 2, (this.pos.y + 1) * T, 'animals', this.friendRow * 4)
+        .setOrigin(0.5, 1).setDepth((this.pos.y + 1) * T - 2);
+    }
+    this.friend?.setFrame(this.friendRow * 4 + (this.walking ? 2 : 0) + (Math.floor(time / (this.walking ? 85 : 600)) % 2));
+  }
+
+  /** It walks where the player has just been. */
+  private follow(to: Point, dir: Dir): void {
+    if (!this.friend) return;
+    if (dir === 'left' || dir === 'right') this.friend.setFlipX(dir === 'right');
+    this.tweens.add({
+      targets: this.friend, x: to.x * T + T / 2, y: (to.y + 1) * T, duration: STEP_MS,
+      onUpdate: () => this.friend?.setDepth(this.friend.y - 2),
+    });
+  }
+
   private targets(): Target[] {
-    return [...this.standing, ...this.animals.filter((a) => a.roam > 0 && !a.busy)];
+    return [...this.standing, ...this.animals.filter((a) => a.roam > 0 && !a.busy), ...this.thoughts];
   }
 
   /** An animal underfoot gets out of the way: to any free tile near, or past the player if cornered. */
@@ -291,6 +333,7 @@ export class TownScene extends Phaser.Scene {
       return;
     }
     this.walking = true;
+    this.follow(this.pos, dir);
     this.shoo(this.pos, next);
     this.pos = next;
     this.remember();

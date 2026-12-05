@@ -6,7 +6,7 @@ export const MAPS = ['slice', 'kopitiam', 'hostel', 'admissions'] as const;
 export type MapId = (typeof MAPS)[number];
 export const isMap = (id: string): id is MapId => (MAPS as readonly string[]).includes(id);
 
-export type Kind = 'meet' | 'person' | 'thing' | 'animal';
+export type Kind = 'meet' | 'person' | 'thing' | 'animal' | 'thought';
 export interface Target extends Point { kind: Kind; id: string }
 export type Door = World['doors'][number];
 
@@ -22,7 +22,7 @@ export function route(solid: boolean[][], blockers: Point[], doors: Door[], from
  * things. Animals move about by themselves, so one only counts when nobody and nothing else is near.
  */
 export function targetBeside(targets: Target[], at: Point, facing: Dir): Target | undefined {
-  const rank: Kind[] = ['meet', 'person', 'thing', 'animal'];
+  const rank: Kind[] = ['meet', 'person', 'thing', 'animal', 'thought'];
   const on = (p: Point) => targets.filter((t) => t.x === p.x && t.y === p.y)
     .sort((a, b) => rank.indexOf(a.kind) - rank.indexOf(b.kind))[0];
   const ahead = on(step(at, facing));
