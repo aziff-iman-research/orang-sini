@@ -1,37 +1,19 @@
 {
   "pages": [
     {
-      "id": "who",
-      "title": {
-        "en": "Welcome to Seri Singgah",
-        "ms": "Selamat datang ke Seri Singgah"
-      },
-      "body": [
-        {
-          "en": "You are a fieldworker, newly arrived in Seri Singgah. You are here on an IMAN Research study of young people: how they see the country and where they feel they belong in it.",
-          "ms": "Anda seorang penyelidik lapangan yang baru tiba di Seri Singgah, untuk kajian IMAN Research tentang orang muda: bagaimana mereka melihat negara ini, dan di mana mereka rasa tempat mereka di dalamnya."
-        },
-        {
-          "en": "The town and the people in it are invented. What they carry comes from three published studies, and every voice you collect shows its report and page.",
-          "ms": "Pekan dan penduduknya rekaan. Apa yang mereka bawa datang daripada tiga kajian yang diterbitkan, dan setiap suara yang anda kumpul menunjukkan laporan dan halamannya."
-        }
-      ],
-      "sources": []
-    },
-    {
       "id": "goal",
       "title": {
-        "en": "Your job here",
-        "ms": "Tugas anda di sini"
+        "en": "Your part in the study",
+        "ms": "Peranan anda dalam kajian"
       },
       "body": [
         {
-          "en": "Listen to three people in town. Each has something they have not quite said aloud. If they come to trust you, they will tell it properly, and it goes into your notebook as a voice.",
-          "ms": "Dengar tiga orang di pekan ini. Setiap seorang ada sesuatu yang belum benar-benar diluahkan. Jika mereka percayakan anda, mereka akan menceritakannya, dan ia masuk ke buku nota anda sebagai satu suara."
+          "en": "In Seri Singgah there are six people I hope will talk to you. When one of them trusts you with what they really think, it goes into your notebook as a voice.",
+          "ms": "Di Seri Singgah ada enam orang yang saya harap akan bercakap dengan anda. Apabila seorang daripada mereka mempercayai anda dengan apa yang mereka benar-benar fikir, ia masuk ke buku nota anda sebagai satu suara."
         },
         {
-          "en": "If a conversation does not open up, nothing is lost. Thank them, hear someone else, and come back later. Sometimes what one person told you helps another to speak.",
-          "ms": "Jika perbualan tidak terbuka, tiada apa yang hilang. Ucap terima kasih, dengar orang lain, dan datang semula nanti. Kadangkala cerita seseorang membantu orang lain untuk bercakap."
+          "en": "Each voice carries a quote printed in one of three published studies of Malay, Chinese and Indian youths, with its report and page.",
+          "ms": "Setiap suara membawa petikan yang dicetak dalam salah satu daripada tiga kajian terbitan tentang belia Melayu, Cina dan India, bersama laporan dan halamannya."
         }
       ],
       "sources": []
@@ -50,6 +32,10 @@
         {
           "en": "The Chinese youth study and Orang Kita also describe easing in: rapport and simpler questions first, harder ones later. All three let the conversation lead, with follow-up questions where something mattered.",
           "ms": "Kajian belia Cina dan Orang Kita juga menyebut cara beransur: hubungan dan soalan mudah dulu, yang sukar kemudian. Ketiga-tiganya biarkan perbualan memimpin, dengan soalan susulan bila sesuatu itu penting."
+        },
+        {
+          "en": "So you do the same: explain, ask, and take no for an answer.",
+          "ms": "Jadi anda buat perkara yang sama: terangkan, minta izin, dan terima jawapan tidak."
         }
       ],
       "sources": [
@@ -94,6 +80,10 @@
         {
           "en": "In a conversation you choose how to respond. The bars and moves are a game's simplification of interviewing. The real studies did not score anyone this way.",
           "ms": "Dalam perbualan, anda memilih cara untuk membalas. Bar dan langkah ialah penyederhanaan kerja temu bual dalam permainan ini. Kajian sebenar tidak menilai sesiapa dengan cara ini."
+        },
+        {
+          "en": "A local contact meets you at the bus station. I'll message you as you go.",
+          "ms": "Seorang kenalan tempatan akan menyambut anda di stesen bas. Saya akan menghantar mesej sepanjang perjalanan anda."
         }
       ],
       "sources": []

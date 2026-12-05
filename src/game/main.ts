@@ -7,13 +7,15 @@ import { current, replace, storage, update } from '../state/store.ts';
 import { cutArt, type Atlas } from '../ui/art.ts';
 import { mountChatter } from '../ui/chatter.ts';
 import { showBriefing } from '../ui/briefing.ts';
+import { mountStory } from '../ui/story/mount.ts';
+import { showPrologue } from '../ui/story/prologue.ts';
 import { mountHud } from '../ui/hud.ts';
 import { mountInterviews } from '../ui/interviewPanel.ts';
 import { publishStage, stageView } from '../ui/layout.ts';
 import { play } from '../ui/sound.ts';
 import { showTitle } from '../ui/title.ts';
 import { BootScene } from './BootScene.ts';
-import { BRIEFING, CITATIONS, COACH, SCRIPTS, TOWNSFOLK, VOICES } from './content.ts';
+import { BRIEFING, CITATIONS, COACH, SCRIPTS, STORY, TOWNSFOLK, VOICES } from './content.ts';
 import { listenToKeyboard, lock, unlock } from './control.ts';
 import { TownScene } from './TownScene.ts';
 
@@ -31,23 +33,32 @@ function begin(boot: Phaser.Scene, data: SaveData): void {
   onLangChange((lang) => update({ lang }));
   mountInterviews(overlay, { voices: VOICES, scripts: SCRIPTS, coach: COACH });
   mountChatter(overlay, { townsfolk: TOWNSFOLK, citations: CITATIONS });
+  mountStory(overlay, { story: STORY, voices: VOICES, toTitle: () => location.reload() });
+  const arrived = () => {
+    unlock('briefing');
+    update({ briefed: true });
+  };
   const brief = () => {
     lock('briefing');
-    showBriefing(overlay, BRIEFING, () => {
-      unlock('briefing');
-      update({ briefed: true });
-    });
+    showBriefing(overlay, BRIEFING, arrived);
   };
-  mountHud(overlay, { voices: VOICES, touch: hasTouch(), brief });
+  mountHud(overlay, { voices: VOICES, touch: hasTouch(), brief, story: STORY });
   window.addEventListener('os:meet', () => play('meet'));
   window.addEventListener('os:voice', () => play('voice'));
   boot.scene.start('Town');
-  if (!current().briefed) brief();
+  // Someone already carrying voices is not sent back to answer the advert.
+  if (!current().briefed) {
+    if (current().held.length) brief();
+    else {
+      lock('briefing');
+      showPrologue(overlay, STORY, BRIEFING, arrived);
+    }
+  }
 }
 
 function ready(boot: Phaser.Scene): void {
   const sheet = (key: string) => boot.textures.get(key).getSourceImage() as HTMLImageElement;
-  cutArt({ ui: sheet('ui'), portraits: sheet('portraits'), people: sheet('people') }, boot.cache.json.get('atlas') as Atlas);
+  cutArt({ ui: sheet('ui'), portraits: sheet('portraits'), people: sheet('people'), bus: sheet('bus') }, boot.cache.json.get('atlas') as Atlas);
   showTitle(overlay, { storage, begin: (data) => begin(boot, data) });
 }
 

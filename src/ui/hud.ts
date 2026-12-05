@@ -1,14 +1,15 @@
 // The controls bar: notebook, language, sound, and on touch screens a pad and a talk button.
-import type { Voice } from '../content/types.ts';
+import { WRITE_UP_AT, type Story, type Voice } from '../content/types.ts';
 import { isLocked, lock, press, pressAction, release, unlock } from '../game/control.ts';
 import type { Dir } from '../game/grid.ts';
-import { onLangChange } from '../i18n/i18n.ts';
+import { onLangChange, t } from '../i18n/i18n.ts';
 import { current, update } from '../state/store.ts';
 import { langToggle, markLang } from './dialog.ts';
 import { button, h } from './dom.ts';
 import { openNotebook } from './notebook.ts';
 import { play } from './sound.ts';
 import { say } from './words.ts';
+import { nextHint } from './story/mount.ts';
 
 const ARROWS: [Dir, string][] = [['up', '▲'], ['left', '◀'], ['right', '▶'], ['down', '▼']];
 
@@ -17,6 +18,7 @@ export interface HudOptions {
   touch: boolean;
   /** Shows the arrival briefing again. */
   brief?: () => void;
+  story?: Story;
 }
 
 function padButton(dir: Dir, arrow: string): HTMLButtonElement {
@@ -35,13 +37,19 @@ function padButton(dir: Dir, arrow: string): HTMLButtonElement {
   return el;
 }
 
-/** Where to go next, given what has been heard. The first voice in the list waits beside the arrival point. */
-function goal(held: string[], voices: Voice[]): 'goal.start' | 'goal.campus' | 'goal.done' {
-  if (held.length >= voices.length) return 'goal.done';
-  return held.includes(voices[0]!.id) ? 'goal.campus' : 'goal.start';
+/** Where to go next, as the story stands. */
+function goal(story: Story | undefined, voices: Voice[]): string {
+  if (!story) return '';
+  const { met, finished } = current();
+  const held = current().held.filter((id) => voices.some((v) => v.id === id));
+  if (finished) return say('goal.walk');
+  if (held.length >= WRITE_UP_AT) return say('goal.write');
+  if (!met && held.length === 0) return say('goal.meet');
+  const next = nextHint(story, held);
+  return next ? t(story.hints[next]!) : '';
 }
 
-export function mountHud(root: HTMLElement, { voices, touch, brief }: HudOptions): () => void {
+export function mountHud(root: HTMLElement, { voices, touch, brief, story }: HudOptions): () => void {
   const held = () => current().held.filter((id) => voices.some((v) => v.id === id));
 
   const label = h('span', { class: 'label' });
@@ -83,7 +91,7 @@ export function mountHud(root: HTMLElement, { voices, touch, brief }: HudOptions
     sound.setAttribute('aria-label', say('hud.sound'));
     sound.title = say('hud.sound');
     markLang(lang);
-    hint.textContent = say(goal(held(), voices));
+    hint.textContent = goal(story, voices);
     reread.setAttribute('aria-label', say('briefing.read'));
     reread.title = say('briefing.read');
     act.textContent = say('ui.talk');

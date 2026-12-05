@@ -31,5 +31,38 @@
     "framing": "The report describes the 90:10 matriculation quota as institutional discrimination that falls hardest on poorer youths, and argues for places based on need, noting that supporting disadvantaged youths does not take away from Bumiputera admissions.",
     "hard": true,
     "about": "orang-kita"
+  },
+  {
+    "id": "ok-okay-on-the-surface",
+    "report": "orang-kita",
+    "section": "Section 5: Belonging and Multiculturalism — How developmental policies (or lack of them) contribute to dissatisfaction",
+    "pdfPage": 53,
+    "printedPage": 52,
+    "quote": "Masyarakat Melayu dan bukan-Melayu okay tapi hanya pada surface. Sebenarnya, tak ada real bonding sebab kita tak bercampur. Muhibbah tak ditekankan dan tak ada orang yang nak initiate kerana orang rasa tak penting.",
+    "framing": "Some participants pointed to a lack of interaction between Malays and non-Malays, which makes stereotypes easier to form. This participant saw Malaysia's multicultural image as superficial.",
+    "hard": false,
+    "about": null
+  },
+  {
+    "id": "ch-association-not-die",
+    "report": "kosj-chinese",
+    "section": "Chapter 3: Chinese Pragmatism — 3.3 What Community Institutions Provide Now",
+    "pdfPage": 38,
+    "printedPage": 38,
+    "quote": "My goal is not to let this association die in my hands. That’s it.",
+    "framing": "A young committee member of a Hokkien association joined because too few women and young people were involved. The report sees genuine commitment, and an organisation recruiting to preserve itself without a clear account of its work.",
+    "hard": false,
+    "about": null
+  },
+  {
+    "id": "in-happy-and-sad",
+    "report": "kosj-indian",
+    "section": "Chapter 3: Identity and belonging — 3.5 National and regional identity",
+    "pdfPage": 46,
+    "printedPage": 46,
+    "quote": "As a Malaysian, I'm happy. But as an Indian, I’m so sad.",
+    "framing": "The report says this captures the anxiety around being Malaysian: a wish to be embraced, with stereotypes and hurdles standing in the way of full acceptance.",
+    "hard": false,
+    "about": null
   }
 ]

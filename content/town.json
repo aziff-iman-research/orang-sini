@@ -24,6 +24,27 @@
       "x": 14,
       "y": 7,
       "facing": "down"
+    },
+    {
+      "voiceId": "ch-association-not-die",
+      "map": "kopitiam",
+      "x": 4,
+      "y": 5,
+      "facing": "down"
+    },
+    {
+      "voiceId": "ok-okay-on-the-surface",
+      "map": "slice",
+      "x": 20,
+      "y": 22,
+      "facing": "down"
+    },
+    {
+      "voiceId": "in-happy-and-sad",
+      "map": "slice",
+      "x": 11,
+      "y": 27,
+      "facing": "up"
     }
   ]
 }

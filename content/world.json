@@ -12,6 +12,16 @@
     {"map": "admissions", "x": 7, "y": 11, "to": {"map": "slice", "x": 13, "y": 7, "facing": "down"}}
   ],
   "people": [
+    {"id": "p-contact", "map": "slice", "x": 11, "y": 22, "facing": "down", "sprite": "townsperson13"},
+    {"id": "v-stall-1", "map": "slice", "x": 17, "y": 20, "facing": "down", "sprite": "townsperson15", "behind": true},
+    {"id": "v-stall-2", "map": "slice", "x": 23, "y": 20, "facing": "down", "sprite": "townsperson16", "behind": true},
+    {"id": "v-stall-3", "map": "slice", "x": 28, "y": 20, "facing": "down", "sprite": "townsperson17", "behind": true},
+    {"id": "v-stall-4", "map": "slice", "x": 34, "y": 20, "facing": "down", "sprite": "townsperson18", "behind": true},
+    {"id": "v-stall-5", "map": "slice", "x": 18, "y": 25, "facing": "down", "sprite": "townsperson19", "behind": true},
+    {"id": "v-stall-6", "map": "slice", "x": 23, "y": 25, "facing": "down", "sprite": "townsperson20", "behind": true},
+    {"id": "v-stall-7", "map": "slice", "x": 28, "y": 25, "facing": "down", "sprite": "townsperson21", "behind": true},
+    {"id": "v-shopper-1", "map": "slice", "x": 28, "y": 27, "facing": "up", "sprite": "townsperson22"},
+    {"id": "v-shopper-2", "map": "slice", "x": 20, "y": 26, "facing": "right", "sprite": "townsperson23"},
     {"id": "p-job-seeker", "map": "slice", "x": 2, "y": 23, "facing": "down", "sprite": "townsperson09"},
     {"id": "p-bus-traveller", "map": "slice", "x": 3, "y": 25, "facing": "down", "sprite": "townsperson07"},
     {"id": "p-kopitiam-regular", "map": "kopitiam", "x": 8, "y": 5, "facing": "down", "sprite": "townsperson06"},

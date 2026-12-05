@@ -1,0 +1,255 @@
+{
+  "voiceId": "in-happy-and-sad",
+  "guard": 7,
+  "patience": 8,
+  "opening": {
+    "en": "Evening. If you're waiting for the 6.45, don't believe the board. Sit, there's room, just move the toolbag. You're the one with the notebook, right? News travels faster than the bus here.",
+    "ms": "Petang. Kalau tunggu bas 6.45, jangan percaya papan tu. Duduk, ada tempat, alih je beg perkakas tu. Awak yang bawa buku nota tu, kan? Kat sini berita lagi laju dari bas."
+  },
+  "consent": {
+    "ask": {
+      "en": "I'm a fieldworker with IMAN Research. We're hearing from young people about how they see the country and where they feel they stand in it. It's up to you, your name stays out, I record only if you say yes, and you can stop any time. Would you talk with me for a bit?",
+      "ms": "Saya penyelidik lapangan dari IMAN Research. Kami dengar pandangan orang muda tentang negara ni dan di mana mereka rasa kedudukan mereka. Terpulang pada awak, nama awak tak disebut, saya rakam kalau awak setuju je, dan boleh berhenti bila-bila. Boleh borak dengan saya sekejap?"
+    },
+    "answer": {
+      "en": "Research, is it. Hm. Okay. The bus is late anyway. Record, can. No name, no photo. And if I say stop, we talk about football.",
+      "ms": "Research, ya. Hm. Okay. Bas pun lambat. Rakam, boleh. Tak ada nama, tak ada gambar. Dan kalau saya cakap stop, kita cakap pasal bola."
+    }
+  },
+  "beats": [
+    {
+      "line": {
+        "en": "One thing first. I'm not a complaining man. I like this town. I like my work. If I tell you one true thing, I don't want to read later that I hate the place. You understand?",
+        "ms": "Satu benda dulu. Saya bukan jenis suka merungut. Saya suka pekan ni. Saya suka kerja saya. Kalau saya cerita satu benda yang betul, saya tak nak nanti baca yang saya benci tempat ni. Faham?"
+      },
+      "fits": "reassure",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "You nod, but I can't tell what the nod means. I'd feel better hearing it said.",
+          "ms": "Awak angguk, tapi saya tak tahu angguk tu maksudnya apa. Saya lagi senang hati kalau dengar awak cakap."
+        },
+        "probe": {
+          "en": "Slowly, slowly. I haven't decided to say it yet. Tell me first it won't come out sounding like a complaint.",
+          "ms": "Slow-slow. Saya belum decide nak cakap lagi. Cakap dulu yang nanti bunyi dia takkan jadi macam merungut."
+        },
+        "share": {
+          "en": "Then you know. But it's my words going in that book. I'd like to hear how you'll treat them.",
+          "ms": "Jadi awak tahu. Tapi ni kata-kata saya yang masuk buku tu. Saya nak dengar macam mana awak nak layan."
+        },
+        "reassure": {
+          "en": "Good. That's exactly it. Okay. We can talk.",
+          "ms": "Bagus. Itulah dia. Okay. Kita boleh borak."
+        },
+        "voice": {
+          "en": "After, maybe. Right now I'm still deciding whether to say mine. Tell me first how you'll write it.",
+          "ms": "Lepas ni, mungkin. Sekarang saya masih fikir nak cerita ke tak. Cakap dulu macam mana awak nak tulis."
+        }
+      },
+      "says": {
+        "listen": {
+          "en": "(You nod and wait.)",
+          "ms": "(Anda mengangguk dan menunggu.)"
+        },
+        "probe": {
+          "en": "What is the true thing?",
+          "ms": "Apa benda yang betul tu?"
+        },
+        "share": {
+          "en": "I get that. People have got me wrong before too.",
+          "ms": "Saya faham. Orang pun pernah salah faham pasal saya."
+        },
+        "reassure": {
+          "en": "I understand. I'll write what you say, the way you say it. You can like a place and still tell the truth about it.",
+          "ms": "Saya faham. Saya akan tulis apa yang awak cakap, macam mana awak cakap. Kita boleh sayang satu tempat dan masih cakap benda yang betul pasalnya."
+        },
+        "voice": {
+          "en": "Someone I listened to earlier said something that stayed with me. Can I tell you?",
+          "ms": "Ada seorang yang saya dengar tadi cakap sesuatu yang saya masih ingat. Boleh saya cerita?"
+        }
+      },
+      "note": {
+        "en": "He is afraid of being written up as a complainer. He needs your word before he says anything.",
+        "ms": "Dia takut ditulis sebagai orang yang suka merungut. Dia perlukan janji anda sebelum berkata apa-apa."
+      }
+    },
+    {
+      "line": {
+        "en": "And you? You go around asking people where they belong. When somebody asks where you're from, what do you say? I like to know who's holding the pen.",
+        "ms": "Awak pula? Awak pergi tanya orang mana tempat mereka. Bila ada orang tanya awak asal mana, awak jawab apa? Saya nak tahu siapa yang pegang pen."
+      },
+      "fits": "share",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "That one was for you, boss. A short answer will do. I just want to know who I'm talking to.",
+          "ms": "Yang tu untuk awak, boss. Jawab pendek pun cukup. Saya cuma nak tahu saya cakap dengan siapa."
+        },
+        "probe": {
+          "en": "Ha. They do. We'll come to that. But I asked you first, fair and square.",
+          "ms": "Ha. Memang selalu. Nanti kita sampai situ. Tapi saya yang tanya awak dulu, adil kan."
+        },
+        "share": {
+          "en": "One answer is never enough. Yes. Then you'll follow what I'm going to tell you.",
+          "ms": "Satu jawapan memang tak pernah cukup. Ya. Kalau macam tu awak akan faham apa yang saya nak cerita."
+        },
+        "reassure": {
+          "en": "Thanks. Then I'm asking: where do you say you're from? Just that.",
+          "ms": "Thanks. Jadi saya tanya lah: awak cakap awak asal mana? Itu je."
+        },
+        "voice": {
+          "en": "That's somebody else's answer. I was asking for yours. A short one will do.",
+          "ms": "Tu jawapan orang lain. Saya tanya jawapan awak. Pendek pun cukup."
+        }
+      },
+      "says": {
+        "listen": {
+          "en": "(You smile and wait for him to go on.)",
+          "ms": "(Anda tersenyum dan menunggu dia menyambung.)"
+        },
+        "probe": {
+          "en": "Do people ask you that a lot?",
+          "ms": "Orang selalu tanya awak soalan tu?"
+        },
+        "share": {
+          "en": "I say the town I grew up in. Then I add 'but I've moved around', because one answer never seems to be enough.",
+          "ms": "Saya sebut pekan tempat saya membesar. Lepas tu saya tambah 'tapi saya dah banyak kali pindah', sebab satu jawapan macam tak pernah cukup."
+        },
+        "reassure": {
+          "en": "You can ask me anything you like.",
+          "ms": "Tanyalah apa-apa yang awak nak."
+        },
+        "voice": {
+          "en": "I can't say who, but someone I listened to said something on this. May I?",
+          "ms": "Saya tak boleh cakap siapa, tapi ada orang yang saya dengar pernah cakap pasal ni. Boleh saya sebut?"
+        }
+      },
+      "note": {
+        "en": "He has asked where you say you are from. He wants to know who is holding the pen.",
+        "ms": "Dia bertanya apa jawapan anda bila ditanya asal dari mana. Dia mahu tahu siapa yang memegang pen."
+      }
+    },
+    {
+      "line": {
+        "en": "August is my month. Let me tell you about August. Don't hurry me. I take the long road to the point, but I get there.",
+        "ms": "Ogos bulan saya. Biar saya cerita pasal Ogos. Jangan gesa saya. Saya ambil jalan jauh nak sampai ke point, tapi sampai juga."
+      },
+      "fits": "listen",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "Flag on the van from the first of the month. My boss laughs at me. I sang the anthem loudest in my class and I still do. That part is easy. That part is all true.",
+          "ms": "Bendera kat van dari satu hari bulan. Bos saya gelakkan saya. Saya nyanyi lagu kebangsaan paling kuat dalam kelas, sampai sekarang pun. Bahagian tu senang. Bahagian tu semuanya betul."
+        },
+        "probe": {
+          "en": "I'm telling you, I'm telling you. Just let it come. If you pull, I lose the thread.",
+          "ms": "Saya tengah cerita lah ni, tengah cerita. Biar je dia keluar. Kalau awak tarik, saya hilang benang."
+        },
+        "share": {
+          "en": "Nice, kan? Hold that thought. Let me finish mine first, I was only just starting.",
+          "ms": "Best, kan? Simpan dulu. Biar saya habiskan saya punya, baru je nak mula."
+        },
+        "reassure": {
+          "en": "I know, I know. The bus isn't coming anyway. Just let me talk a while.",
+          "ms": "Tahu, tahu. Bas pun bukan nak datang. Biar je saya cakap sekejap."
+        },
+        "voice": {
+          "en": "In a while, maybe. I've only told you the first half. Let me get it all out.",
+          "ms": "Kejap lagi, mungkin. Saya baru cerita separuh. Biar saya keluarkan semua."
+        }
+      },
+      "says": {
+        "listen": {
+          "en": "(You settle back on the bench and let him talk.)",
+          "ms": "(Anda bersandar di bangku dan membiarkan dia bercerita.)"
+        },
+        "probe": {
+          "en": "What happens in August?",
+          "ms": "Apa jadi bulan Ogos?"
+        },
+        "share": {
+          "en": "I like August too. The flags on all the shops.",
+          "ms": "Saya pun suka bulan Ogos. Bendera kat semua kedai."
+        },
+        "reassure": {
+          "en": "Take your time. There's no hurry.",
+          "ms": "Ambil masa awak. Tak payah tergesa-gesa."
+        },
+        "voice": {
+          "en": "Someone else I heard from said something that might sit next to this. Can I bring it in?",
+          "ms": "Ada orang lain yang saya dengar cakap sesuatu yang mungkin berkait dengan ni. Boleh saya sebut?"
+        }
+      },
+      "note": {
+        "en": "He is taking the long road to his point. Let him get there in his own time.",
+        "ms": "Dia mengambil jalan jauh untuk sampai ke maksudnya. Biarkan dia sampai dengan masanya sendiri."
+      }
+    },
+    {
+      "line": {
+        "en": "There's another part. Everybody here is friendly to me. 'Boss, how are you, boss.' I've never known if the people who say it feel the gap too, or only me. You've been listening all over town. Maybe somebody said something.",
+        "ms": "Ada satu bahagian lagi. Semua orang kat sini mesra dengan saya. 'Boss, apa khabar, boss.' Saya tak pernah tahu sama ada orang yang cakap macam tu pun rasa jurang tu, atau saya sorang je. Awak dah dengar orang satu pekan. Mungkin ada orang cakap sesuatu."
+      },
+      "fits": "voice",
+      "opensWith": [
+        "ok-okay-on-the-surface"
+      ],
+      "replies": {
+        "listen": {
+          "en": "I've said what I can on my own. I was hoping you'd heard something from the others.",
+          "ms": "Apa yang saya boleh cakap sendiri, dah saya cakap. Saya harap awak ada dengar apa-apa dari orang lain."
+        },
+        "probe": {
+          "en": "Hard to explain it cold. It would help to know first whether anybody else has noticed. Have you heard anything?",
+          "ms": "Susah nak terang macam tu je. Senang sikit kalau tahu dulu ada orang lain perasan ke tak. Awak ada dengar apa-apa?"
+        },
+        "share": {
+          "en": "I believe you. But I wasn't asking about you this time. I'm asking about the people here.",
+          "ms": "Saya percaya. Tapi kali ni saya bukan tanya pasal awak. Saya tanya pasal orang kat sini."
+        },
+        "reassure": {
+          "en": "You're kind. But you're guessing, no? I'd rather hear what somebody here actually said.",
+          "ms": "Baik hati awak. Tapi awak teka je, kan? Saya lagi suka dengar apa yang orang sini betul-betul cakap."
+        },
+        "voice": {
+          "en": "Somebody here said that? Give me a minute. I'm working out whether it answers what I asked, about the people who smile at me.",
+          "ms": "Orang sini cakap macam tu? Bagi saya seminit. Saya tengah fikir sama ada tu jawab soalan saya, pasal orang yang senyum kat saya."
+        }
+      },
+      "says": {
+        "listen": {
+          "en": "(You nod and wait.)",
+          "ms": "(Anda mengangguk dan menunggu.)"
+        },
+        "probe": {
+          "en": "What gap do you mean?",
+          "ms": "Jurang apa maksud awak?"
+        },
+        "share": {
+          "en": "I've felt on the outside of things too, sometimes.",
+          "ms": "Saya pun kadang-kadang rasa macam orang luar."
+        },
+        "reassure": {
+          "en": "It's not only you. I'm sure of it.",
+          "ms": "Bukan awak sorang. Saya yakin."
+        },
+        "voice": {
+          "en": "I can't say who, but someone I listened to in this town said something that sits close to this.",
+          "ms": "Saya tak boleh cakap siapa, tapi ada orang yang saya dengar kat pekan ni cakap sesuatu yang dekat dengan ni."
+        }
+      },
+      "note": {
+        "en": "He wonders whether anyone else in town has noticed the same thing. Something you heard elsewhere may help.",
+        "ms": "Dia tertanya-tanya sama ada orang lain di pekan ini perasan perkara yang sama. Sesuatu yang anda dengar di tempat lain mungkin membantu."
+      }
+    }
+  ],
+  "politeAnswer": {
+    "en": "Being Malaysian? It's good, lah. Good food, good people, I can't complain. Ah, that looks like my bus, or near enough. Find me another evening. I'm on this bench most days around this time.",
+    "ms": "Jadi orang Malaysia? Bagus lah. Makanan sedap, orang baik, tak boleh complain. Ah, tu macam bas saya, lebih kurang lah. Cari saya petang lain. Hampir tiap hari saya duduk bangku ni waktu macam ni."
+  },
+  "realStory": {
+    "en": "All right. Both halves, then: the easy one and the other one. I say it short, the way I say it to myself in the van. Write it like that.",
+    "ms": "Okay lah. Dua-dua bahagian, kalau macam tu: yang senang, dan yang satu lagi. Saya cakap pendek, macam saya cakap dengan diri sendiri dalam van. Tulis macam tu."
+  }
+}

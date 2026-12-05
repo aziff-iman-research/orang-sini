@@ -15,6 +15,10 @@ const T = SCREEN.tile;
 /** Column of the standing frame for each facing; the two step frames follow it. */
 const FACING_COLUMN: Record<Dir, number> = { down: 0, left: 3, right: 6, up: 9 };
 const OVERHEAD = 10_000;
+const BEHIND = { rise: 6, shown: 18 };
+/** The satay and drinks counters. */
+const STEAMING = [{ x: 16, y: 20 }, { x: 22, y: 20 }, { x: 29, y: 25 }];
+
 /** The night market sits in its own evening: a violet dusk over the car park, warm light under the bulbs. */
 const MARKET = { x0: 14, y0: 19, x1: 39, y1: 28 };
 const DUSK = 0xb4a4de, DUSK_EDGE = 0xd8cfee, LAMPLIGHT = 0xffb347;
@@ -83,7 +87,13 @@ export class TownScene extends Phaser.Scene {
       this.people.push({ kind, id, x: at.x, y: at.y, row, body });
     };
     for (const npc of npcsOn(this.map)) stand(npc, 'meet', npc.voiceId);
-    for (const p of WORLD.people.filter((p) => p.map === this.map)) stand(p, 'person', p.id);
+    for (const p of WORLD.people.filter((p) => p.map === this.map)) {
+      stand(p, 'person', p.id);
+      if (p.behind) this.mind(this.people.at(-1)!.body);
+    }
+    if (this.map === 'slice' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (const stall of STEAMING) this.steam(stall);
+    }
     const things = WORLD.things.filter((t) => t.map === this.map).map((t): Target => ({ kind: 'thing', id: t.id, x: t.x, y: t.y }));
     this.standing = [...this.people, ...things];
     for (const a of WORLD.animals.filter((a) => a.map === this.map)) this.addAnimal(a, atlas);
@@ -201,6 +211,21 @@ export class TownScene extends Phaser.Scene {
     return this.add.sprite(at.x * T + T / 2, (at.y + 1) * T, 'people', row * 12 + FACING_COLUMN[facing])
       .setOrigin(0.5, 1)
       .setDepth((at.y + 1) * T);
+  }
+
+  /** A stall holder stands behind the counter: raised, cut off at the waist, and shifting their weight. */
+  private mind(body: Phaser.GameObjects.Sprite): void {
+    body.y -= BEHIND.rise;
+    body.setCrop(0, 0, body.width, BEHIND.shown);
+    this.tweens.add({ targets: body, y: body.y - 1, duration: 700, delay: Math.random() * 900, yoyo: true, repeat: -1, ease: 'Stepped' });
+  }
+
+  /** Puffs rising off a counter. */
+  private steam(at: Point): void {
+    for (let i = 0; i < 3; i++) {
+      const puff = this.add.rectangle(at.x * T + 3 + i * 5, at.y * T + 5, 3, 3, 0xffffff, 0.55).setDepth(OVERHEAD);
+      this.tweens.add({ targets: puff, y: puff.y - 14, x: puff.x + 3, alpha: 0, duration: 1600, delay: i * 530, repeat: -1 });
+    }
   }
 
   private addAnimal(a: (typeof WORLD.animals)[number], atlas: Atlas): void {

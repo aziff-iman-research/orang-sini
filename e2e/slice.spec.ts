@@ -5,23 +5,26 @@ import { expect, test, type Page } from '@playwright/test';
 import { DIRS, step, type Point } from '../src/game/grid.ts';
 import { solidGrid, type TiledMap } from '../src/game/map.ts';
 import { MAPS, route, type MapId } from '../src/game/places.ts';
-import type { World } from '../src/content/types.ts';
+import type { InterviewScript, Story, World } from '../src/content/types.ts';
 
 const json = <T>(path: string): T => JSON.parse(readFileSync(join(import.meta.dirname, '..', path), 'utf8')) as T;
 const world = json<World>('content/world.json');
 const grids = Object.fromEntries(MAPS.map((m) => [m, solidGrid(json<TiledMap>(`public/maps/${m}.json`))])) as Record<MapId, boolean[][]>;
-const npcs = json<{ npcs: (Point & { voiceId: string })[] }>('content/town.json').npcs;
+const npcs = json<{ npcs: (Point & { voiceId: string; map: string })[] }>('content/town.json').npcs;
+const story = json<Story>('content/story.json');
+const scriptOf = (id: string) => json<InterviewScript>(`content/interviews/${id}.json`);
 const bible = json<{ id: string; quote: string }[]>('content/bible/bible.json');
 const quoteOf = (id: string) => bible.find((e) => e.id === id)!.quote;
 /** Who and what holds a tile on a map. Animals do not. */
 const holding = (map: string): Point[] => [
-  ...(map === 'slice' ? npcs : []), ...world.people.filter((p) => p.map === map), ...world.things.filter((t) => t.map === map),
+  ...npcs.filter((n) => n.map === map), ...world.people.filter((p) => p.map === map), ...world.things.filter((t) => t.map === map),
   ...world.animals.filter((a) => a.map === map && a.roam === 0),
 ];
 const wayTo = (map: MapId, from: Point, to: Point) =>
   route(grids[map], holding(map), world.doors.filter((d) => d.map === map), from, to);
 
 const HUI_MIN = 'ch-wrong-logo', HAFIZ = 'ok-ptptn-debt', KAVITHA = 'in-matriculation-quota';
+const ASSOCIATION = 'ch-association-not-die', MARKET = 'ok-okay-on-the-surface', STATION = 'in-happy-and-sad';
 
 const readSave = (page: Page) => page.evaluate(() => JSON.parse(localStorage.getItem('orang-sini-save') ?? 'null'));
 
@@ -29,7 +32,8 @@ async function start(page: Page, lang: 'en' | 'ms' = 'en') {
   await page.goto('./');
   await page.click(`button[data-lang="${lang}"]`);
   await page.click('button.start');
-  await page.click('.briefing button.skip');
+  await page.click('.story button.skip');
+  await expect(page.locator('.briefing')).toHaveCount(0);
   await expect(page.locator('.notebook-button')).toBeVisible();
   await expect.poll(async () => (await readSave(page))?.pos.map).toBe('slice');
 }
@@ -81,8 +85,10 @@ async function bring(page: Page, voiceId: string) {
 }
 const finish = (page: Page) => page.click('.interview button.finish');
 const closeSheet = async (page: Page) => {
+  const sheet = (await page.locator('.dialog').first().elementHandle())!;
   await page.click('.dialog button.close');
-  await expect(page.locator('.dialog')).toHaveCount(0);
+  // Another may follow at once: the team lead writing after a card is put away.
+  await expect.poll(() => sheet.evaluate((el) => el.isConnected)).toBe(false);
   await expect(page.locator('.wipe')).toHaveCount(0);
 };
 const count = (page: Page) => page.locator('.notebook-button .count');
@@ -181,8 +187,34 @@ test.describe('a phone', () => {
   });
 });
 
+/** The team lead's message for that many voices, if there is one, read with the space bar. */
+async function readMessage(page: Page, held: number) {
+  if (!story.messages.some((m) => m.after === held)) return;
+  await expect(page.locator('.message')).toBeVisible();
+  await page.locator('.message').focus();
+  await page.keyboard.press('Space');
+  await expect(page.locator('.dialog')).toHaveCount(0);
+}
+
+/** Walks to someone and answers every beat with what fits, through to their card. */
+async function interview(page: Page, voiceId: string) {
+  await visit(page, npcs.find((n) => n.voiceId === voiceId)!);
+  await expect(page.locator('.interview')).toBeVisible();
+  const script = scriptOf(voiceId);
+  for (let turn = 0; turn < script.patience; turn++) {
+    if (await page.locator('.interview button.finish').count()) break;
+    const beat = script.beats[Number(await page.locator('.interview').getAttribute('data-beat'))]!;
+    if (beat.fits === 'voice') await bring(page, beat.opensWith[0]!);
+    else await move(page, beat.fits);
+  }
+  await finish(page);
+  await expect(page.locator('.card-sheet blockquote')).toHaveText(quoteOf(voiceId));
+  await closeSheet(page);
+}
+
 for (const lang of ['en', 'ms'] as const) {
-  test(`playthrough in ${lang}: all three voices, in order`, async ({ page, context }) => {
+  test(`playthrough in ${lang}: six voices and the field report`, async ({ page, context }) => {
+    test.setTimeout(240_000);
     await page.setViewportSize({ width: 390, height: 844 });
     await start(page, lang);
     const requests: string[] = [];
@@ -203,6 +235,7 @@ for (const lang of ['en', 'ms'] as const) {
     await expect(page.locator('.card-sheet blockquote')).toHaveText(quoteOf(HUI_MIN));
     await closeSheet(page);
     await expect(count(page)).toHaveText('1');
+    await readMessage(page, 1);
 
     // outside admissions, without the voice that opens her: every other way ends politely
     await meet(page, KAVITHA, 'below');
@@ -231,6 +264,7 @@ for (const lang of ['en', 'ms'] as const) {
     await expect(page.locator('.card-sheet .gloss')).toHaveCount(lang === 'en' ? 1 : 0);
     await closeSheet(page);
     await expect(count(page)).toHaveText('2');
+    await readMessage(page, 2);
 
     // back to admissions, bringing his words
     await meet(page, KAVITHA, 'below');
@@ -242,23 +276,51 @@ for (const lang of ['en', 'ms'] as const) {
     await expect(page.locator(`.card-sheet [data-voice-id="${KAVITHA}"] blockquote`)).toHaveText(quoteOf(KAVITHA));
     await closeSheet(page);
     await expect(count(page)).toHaveText('3');
+    await readMessage(page, 3);
+
+    // the three met on the second day
+    await goThrough(page, 'slice', 'kopitiam');
+    await interview(page, ASSOCIATION);
+    await readMessage(page, 4);
+    await goThrough(page, 'kopitiam', 'slice');
+    await interview(page, MARKET);
+    await readMessage(page, 5);
+    await interview(page, STATION);
+    await readMessage(page, 6);
+    await expect(count(page)).toHaveText('6');
+
+    // the evening's work and the report
+    await visit(page, world.people.find((p) => p.id === 'p-contact')!);
+    await page.click('.contact .write-now');
+    await page.click('.writeup button.next');
+    for (let i = 0; i < 6; i++) {
+      await fits(page);
+      await page.locator('.writeup .theme').nth(i % 3).click();
+      await expect(page.locator('.writeup .filed')).toBeVisible();
+      await page.click('.writeup button.next');
+    }
+    await expect(page.locator('.field-report [data-voice-id]')).toHaveCount(6);
+    await fits(page);
+    for (const b of await page.locator('.field-report footer button').all()) await expect(b).toBeInViewport({ ratio: 1 });
+    await page.click('.field-report button.keep');
 
     await page.click('.notebook-button');
     await expect(page.locator('.notebook .pair')).toHaveCount(1);
-    await expect(page.locator('.notebook .card')).toHaveCount(3);
+    await expect(page.locator('.notebook .card')).toHaveCount(6);
     await expect(page.locator('.notebook .other-side')).toHaveCount(0);
     await fits(page);
     await closeSheet(page);
 
     const before = await readSave(page);
-    expect(before.held).toEqual([HUI_MIN, HAFIZ, KAVITHA]);
+    expect(before.held).toEqual([HUI_MIN, HAFIZ, KAVITHA, ASSOCIATION, MARKET, STATION]);
+    expect(before.finished).toBe(true);
     expect(requests, 'nothing is requested once the game has loaded').toEqual([]);
     expect(await context.cookies()).toEqual([]);
     expect(await page.evaluate(() => Object.keys(localStorage))).toEqual(['orang-sini-save']);
 
     await page.reload();
     await page.click('button.continue');
-    await expect(count(page)).toHaveText('3');
+    await expect(count(page)).toHaveText('6');
     await expect(page.locator('html')).toHaveAttribute('lang', lang);
     expect((await readSave(page)).pos).toEqual(before.pos);
   });
@@ -267,24 +329,38 @@ for (const lang of ['en', 'ms'] as const) {
 test.describe('arrival', () => {
   test.use({ viewport: { width: 320, height: 568 }, hasTouch: true });
 
-  test('the briefing fits a small phone, holds the town still, and can be read again', async ({ page }) => {
+  test('the opening fits a small phone, arrives in town, and the briefing can be read again', async ({ page }) => {
     await page.goto('./');
+    await expect(page.locator('.title')).toBeVisible();
+    const requests: string[] = [];
+    page.on('request', (r) => { if (!r.url().startsWith('data:')) requests.push(r.url()); });
     await page.click('button[data-lang="ms"]');
     await page.click('button.start');
-    const briefing = page.locator('.briefing');
-    while (await briefing.locator('button.next').count()) {
+    const screen = page.locator('.briefing');
+    for (let i = 0; i < 20 && (await screen.count()); i++) {
       await fits(page);
-      for (const b of await briefing.locator('footer button').all()) await expect(b).toBeInViewport({ ratio: 1 });
-      await briefing.locator('button.next').click();
+      for (const b of await screen.locator('footer button').all()) await expect(b).toBeInViewport({ ratio: 1 });
+      await screen.locator('footer button.reply, footer button.next, footer button.begin').first().click();
     }
-    await briefing.locator('button.begin').click();
-    await expect(briefing).toHaveCount(0);
+    await expect(screen).toHaveCount(0);
     const before = await readSave(page);
     expect(before.briefed).toBe(true);
+    expect(requests, 'the bus window was loaded with everything else').toEqual([]);
     await page.tap('button.read-briefing');
     await page.keyboard.press('ArrowLeft');
     await page.click('.briefing button.skip');
     expect((await readSave(page)).pos).toEqual(before.pos);
+  });
+
+  test('a save from the last release is not sent back to the advert', async ({ page }) => {
+    await page.goto('./');
+    await page.evaluate((held) => localStorage.setItem('orang-sini-save', JSON.stringify({
+      version: 1, name: 'Aina', look: 3, lang: 'en', sound: false, held, attempted: {}, pos: { map: 'slice', x: 11, y: 24 }, briefed: true, coached: true,
+    })), [HUI_MIN, HAFIZ, KAVITHA]);
+    await page.reload();
+    await page.click('button.continue');
+    await expect(page.locator('.briefing')).toHaveCount(0);
+    await expect(count(page)).toHaveText('3');
   });
 
   test('a save from the first release carries on', async ({ page }) => {

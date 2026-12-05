@@ -88,5 +88,95 @@
     },
     "hard": true,
     "pairId": "ok-ptptn-debt"
+  },
+  {
+    "id": "ok-okay-on-the-surface",
+    "bibleId": "ok-okay-on-the-surface",
+    "report": "orang-kita",
+    "printedPage": 52,
+    "pdfPage": 53,
+    "section": "Section 5: Belonging and Multiculturalism — How developmental policies (or lack of them) contribute to dissatisfaction",
+    "quote": "Masyarakat Melayu dan bukan-Melayu okay tapi hanya pada surface. Sebenarnya, tak ada real bonding sebab kita tak bercampur. Muhibbah tak ditekankan dan tak ada orang yang nak initiate kerana orang rasa tak penting.",
+    "quoteLang": "ms",
+    "quoteGloss": "Malay and non-Malay communities are okay, but only on the surface. In truth, there's no real bonding because we don't mix. Muhibbah, the goodwill between communities, isn't emphasised, and nobody wants to initiate it because people feel it isn't important.",
+    "framing": {
+      "en": "Some participants pointed to a lack of interaction between Malays and non-Malays, which the report says makes it easier for groups to form stereotypes of one another. It introduces this participant as sceptical of Malaysia's multicultural image, seeing it as superficial. The report adds that participants also shared positive experiences with non-Malay friends.",
+      "ms": "Sebahagian peserta menyebut kurangnya interaksi antara orang Melayu dan bukan Melayu, yang menurut laporan ini memudahkan setiap kumpulan membentuk stereotaip tentang satu sama lain. Laporan ini memperkenalkan peserta ini sebagai skeptikal terhadap imej pelbagai budaya Malaysia, yang dilihatnya sebagai dangkal. Laporan ini menambah bahawa peserta juga berkongsi pengalaman positif bersama rakan bukan Melayu."
+    },
+    "character": {
+      "name": "Wani",
+      "place": {
+        "en": "Night market",
+        "ms": "Pasar malam"
+      },
+      "blurb": {
+        "en": "Buys her dinner here every Thursday. Knows exactly which batch of satay to wait for.",
+        "ms": "Beli makan malam di sini setiap Khamis. Tahu betul kelompok satay mana yang patut ditunggu."
+      },
+      "sprite": "townsperson10",
+      "portrait": "townsperson10"
+    },
+    "hard": false,
+    "pairId": null
+  },
+  {
+    "id": "ch-association-not-die",
+    "bibleId": "ch-association-not-die",
+    "report": "kosj-chinese",
+    "printedPage": 38,
+    "pdfPage": 38,
+    "section": "Chapter 3: Chinese Pragmatism — 3.3 What Community Institutions Provide Now",
+    "quote": "My goal is not to let this association die in my hands. That’s it.",
+    "quoteLang": "en",
+    "quoteGloss": "Matlamat saya ialah tidak membiarkan persatuan ini mati di tangan saya. Itu sahaja.",
+    "framing": {
+      "en": "The report's participant was a young committee member of a Hokkien association who joined because too few women and young people were involved. The report sees genuine commitment, and also an organisation that recruits people to preserve itself without a clear account of the work it wants the next generation to carry forward.",
+      "ms": "Peserta dalam laporan ini ialah ahli jawatankuasa muda sebuah persatuan Hokkien, yang menyertainya kerana terlalu sedikit wanita dan orang muda yang terlibat. Laporan ini melihat komitmen yang tulen, dan juga sebuah organisasi yang merekrut orang untuk memelihara dirinya tanpa gambaran jelas tentang kerja yang mahu diteruskan oleh generasi seterusnya."
+    },
+    "character": {
+      "name": "Mei Yen",
+      "place": {
+        "en": "Kopitiam",
+        "ms": "Kopitiam"
+      },
+      "blurb": {
+        "en": "Teaches a children's drawing class in the old association hall. Somehow she now keeps its books and its keys.",
+        "ms": "Mengajar kelas lukisan kanak-kanak di dewan persatuan lama. Entah macam mana, kini dia yang memegang buku akaun dan kuncinya."
+      },
+      "sprite": "townsperson11",
+      "portrait": "townsperson11"
+    },
+    "hard": false,
+    "pairId": null
+  },
+  {
+    "id": "in-happy-and-sad",
+    "bibleId": "in-happy-and-sad",
+    "report": "kosj-indian",
+    "printedPage": 46,
+    "pdfPage": 46,
+    "section": "Chapter 3: Identity and belonging — 3.5 National and regional identity",
+    "quote": "As a Malaysian, I'm happy. But as an Indian, I’m so sad.",
+    "quoteLang": "en",
+    "quoteGloss": "Sebagai rakyat Malaysia, saya gembira. Tetapi sebagai orang India, saya sangat sedih.",
+    "framing": {
+      "en": "The report says this line captures the anxieties around being Malaysian: a wish to be embraced as Malaysians, while stereotypes, hurdles and challenges stand in the way of full acceptance.",
+      "ms": "Laporan ini menyatakan bahawa kata-kata ini menggambarkan kebimbangan tentang menjadi rakyat Malaysia: keinginan untuk dirangkul sebagai rakyat Malaysia, sedangkan stereotaip, halangan dan cabaran menghalang penerimaan sepenuhnya."
+    },
+    "character": {
+      "name": "Naveen",
+      "place": {
+        "en": "Bus station",
+        "ms": "Stesen bas"
+      },
+      "blurb": {
+        "en": "An electrician's mate with a toolbag, waiting for the evening bus. Flies a flag on the van every August.",
+        "ms": "Pembantu juruelektrik dengan beg perkakas, menunggu bas petang. Memasang bendera pada van setiap bulan Ogos."
+      },
+      "sprite": "townsperson12",
+      "portrait": "townsperson12"
+    },
+    "hard": false,
+    "pairId": null
   }
 ]

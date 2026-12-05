@@ -1,0 +1,475 @@
+{
+  "advert": {
+    "title": {
+      "en": "Fieldworker wanted",
+      "ms": "Penyelidik lapangan diperlukan"
+    },
+    "body": [
+      {
+        "en": "IMAN Research is looking for a fieldworker for a study of young people: how they see the country, and where they feel they belong in it.",
+        "ms": "IMAN Research mencari seorang penyelidik lapangan untuk kajian tentang orang muda: bagaimana mereka melihat negara ini, dan di mana mereka rasa tempat mereka di dalamnya."
+      },
+      {
+        "en": "The work: go to a small town, sit down with people, and listen properly.",
+        "ms": "Tugasnya: pergi ke sebuah pekan kecil, duduk bersama orang, dan dengar betul-betul."
+      },
+      {
+        "en": "A story: the town is invented, the three studies behind it are real.",
+        "ms": "Sebuah cerita: pekannya rekaan, tiga kajian di sebaliknya benar."
+      }
+    ],
+    "sources": [],
+    "apply": {
+      "en": "Apply",
+      "ms": "Mohon"
+    }
+  },
+  "hiring": {
+    "opening": {
+      "en": "Thanks for coming in. I lead the field team. Two questions, and neither has a wrong answer.",
+      "ms": "Terima kasih sebab datang. Saya ketua pasukan lapangan. Dua soalan saja, dan tak ada jawapan yang salah."
+    },
+    "questions": [
+      {
+        "ask": {
+          "en": "Why do you want this job?",
+          "ms": "Kenapa awak nak kerja ni?"
+        },
+        "replies": [
+          {
+            "says": {
+              "en": "I'd like to hear people in their own words, not read about them second-hand.",
+              "ms": "Saya nak dengar orang bercerita dengan kata-kata mereka sendiri, bukan baca tentang mereka daripada tangan kedua."
+            },
+            "answer": {
+              "en": "Good. Then you'll like the walking, and the waiting.",
+              "ms": "Bagus. Kalau macam tu, awak akan suka berjalan, dan menunggu."
+            }
+          },
+          {
+            "says": {
+              "en": "Honestly, I'm not sure yet. I'm curious, and I'm good at keeping quiet.",
+              "ms": "Jujurnya, saya belum pasti lagi. Saya ingin tahu, dan saya pandai berdiam diri."
+            },
+            "answer": {
+              "en": "Curious and quiet will do. The rest you learn on the way.",
+              "ms": "Ingin tahu dan pandai diam, itu dah memadai. Yang lain awak belajar sambil jalan."
+            }
+          }
+        ]
+      },
+      {
+        "ask": {
+          "en": "Say someone doesn't want to answer you. What do you do?",
+          "ms": "Katakan ada orang tak mahu jawab soalan awak. Apa awak buat?"
+        },
+        "replies": [
+          {
+            "says": {
+              "en": "Thank them and leave it there. It's theirs to tell or not.",
+              "ms": "Ucap terima kasih dan biarkan saja. Terpulang pada mereka nak cerita atau tidak."
+            },
+            "answer": {
+              "en": "Yes. Nobody owes us their story.",
+              "ms": "Ya. Tak ada siapa berhutang cerita dengan kita."
+            }
+          },
+          {
+            "says": {
+              "en": "Give it time. Maybe come back another day, if they're willing.",
+              "ms": "Beri masa. Mungkin datang semula hari lain, kalau mereka sudi."
+            },
+            "answer": {
+              "en": "Fine, as long as \"no\" stays a real answer.",
+              "ms": "Boleh, asalkan \"tidak\" tetap dikira jawapan yang sebenar."
+            }
+          }
+        ]
+      }
+    ],
+    "closing": {
+      "en": "That's all I needed. You start this week. One short briefing from me, then a bus.",
+      "ms": "Itu saja yang saya perlu tahu. Awak mula minggu ni. Satu taklimat ringkas daripada saya, lepas tu naik bas."
+    }
+  },
+  "bus": {
+    "title": {
+      "en": "The bus out",
+      "ms": "Bas keluar kota"
+    },
+    "body": [
+      {
+        "en": "The bus is bound for Seri Singgah, a small town outside the Klang Valley. Flyovers and tower blocks thin out into oil palm, then low hills.",
+        "ms": "Bas ini menuju ke Seri Singgah, sebuah pekan kecil di luar Lembah Klang. Jejambat dan blok menara makin jarang, berganti ladang sawit, kemudian bukit-bukit rendah."
+      },
+      {
+        "en": "You practise your opening line under your breath. The uncle in the next seat pretends not to hear, and offers you a sweet.",
+        "ms": "Anda berlatih ayat pembuka perlahan-lahan. Pakcik di kerusi sebelah buat-buat tak dengar, lalu menghulurkan sebiji gula-gula."
+      },
+      {
+        "en": "Then a hand-painted board: SERI SINGGAH. You pick up your bag and your notebook.",
+        "ms": "Kemudian sebuah papan dicat tangan: SERI SINGGAH. Anda mengambil beg dan buku nota anda."
+      }
+    ],
+    "sources": []
+  },
+  "lead": {
+    "name": {
+      "en": "Team lead",
+      "ms": "Ketua pasukan"
+    },
+    "portrait": "townsperson14"
+  },
+  "contact": {
+    "name": {
+      "en": "Zura, youth association volunteer",
+      "ms": "Zura, sukarelawan persatuan belia"
+    },
+    "portrait": "townsperson13",
+    "arrival": [
+      {
+        "en": "You must be the fieldworker. I'm Zura. I volunteer with the youth association here, and your team lead asked me to point you the right way. Welcome to Seri Singgah.",
+        "ms": "Awak mesti penyelidik lapangan tu. Saya Zura. Saya sukarelawan persatuan belia kat sini, dan ketua pasukan awak minta saya tunjukkan jalan. Selamat datang ke Seri Singgah."
+      },
+      {
+        "en": "I've asked around. Nobody has promised anything. Whether they talk is up to them.",
+        "ms": "Saya dah tanya-tanya orang. Tak ada siapa janji apa-apa. Nak bercakap atau tidak, terpulang pada mereka."
+      },
+      {
+        "en": "Start close by: a student is waiting for her bus right here. On campus, north over the crossing, try the rider at the hostel, then a student outside admissions.",
+        "ms": "Mula yang dekat dulu: ada pelajar tengah tunggu bas kat sini. Kat kampus, ke utara lepas lintasan, cuba rider kat asrama, lepas tu pelajar kat luar pejabat kemasukan."
+      },
+      {
+        "en": "After that there's the kopitiam, the night market, and a man who waits here most evenings. I'm around the station if you get stuck.",
+        "ms": "Lepas tu ada kopitiam, pasar malam, dan seorang lelaki yang selalu tunggu kat sini hampir setiap petang. Saya ada sekitar stesen kalau awak tersangkut."
+      }
+    ],
+    "waiting": {
+      "en": "Still a few to hear. No hurry, people talk when they're ready. The line under your notebook says who to try next.",
+      "ms": "Ada beberapa orang lagi. Tak payah tergesa-gesa, orang bercakap bila mereka dah sedia. Baris di bawah buku nota awak tunjuk siapa nak cuba seterusnya."
+    },
+    "ready": {
+      "en": "Five voices? That's plenty for one town. Come, write it up while it's fresh. The lodging has a table and a decent lamp.",
+      "ms": "Lima suara? Dah cukup untuk satu pekan. Jom, tulis laporan selagi masih segar. Rumah tumpangan tu ada meja dan lampu yang boleh tahan."
+    },
+    "after": {
+      "en": "I heard your report went in. Thank you for listening to them properly. Stay and walk the town as long as you like. The satay is better after nine.",
+      "ms": "Saya dengar laporan awak dah dihantar. Terima kasih sebab dengar mereka betul-betul. Jalan-jalanlah di pekan ni selama mana awak suka. Satay lagi sedap lepas pukul sembilan."
+    }
+  },
+  "hints": {
+    "ch-wrong-logo": {
+      "en": "A student is waiting for her bus at the bus station.",
+      "ms": "Seorang pelajar menunggu bas di stesen bas."
+    },
+    "ok-ptptn-debt": {
+      "en": "Campus, north over the crossing: a rider by the hostel.",
+      "ms": "Kampus, ke utara lepas lintasan: rider di tepi asrama."
+    },
+    "in-matriculation-quota": {
+      "en": "Campus: outside admissions. Hear the hostel rider first.",
+      "ms": "Kampus: di luar pejabat kemasukan. Dengar rider asrama dulu."
+    },
+    "ch-association-not-die": {
+      "en": "In the kopitiam: a woman with a ledger at her table.",
+      "ms": "Di kopitiam: wanita dengan buku akaun di mejanya."
+    },
+    "ok-okay-on-the-surface": {
+      "en": "At the night market: a woman waiting for her order.",
+      "ms": "Di pasar malam: wanita yang menunggu pesanannya."
+    },
+    "in-happy-and-sad": {
+      "en": "Back at the bus station: a man with a toolbag.",
+      "ms": "Balik ke stesen bas: lelaki dengan beg perkakas."
+    }
+  },
+  "messages": [
+    {
+      "after": 1,
+      "body": [
+        {
+          "en": "Your first voice. Well done.",
+          "ms": "Suara pertama awak. Syabas."
+        },
+        {
+          "en": "Keep starting the way you did: say what the study is for, ask, and keep names out. All three studies recorded only with consent, and kept people anonymous or their identities confidential.",
+          "ms": "Teruskan mula macam tadi: terangkan tujuan kajian, minta izin, dan jangan sebut nama. Ketiga-tiga kajian merakam hanya dengan persetujuan, dan sama ada tidak menamakan peserta atau merahsiakan identiti mereka."
+        }
+      ],
+      "sources": [
+        {
+          "report": "orang-kita",
+          "printedPage": 6,
+          "pdfPage": 7
+        },
+        {
+          "report": "orang-kita",
+          "printedPage": 8,
+          "pdfPage": 9
+        },
+        {
+          "report": "kosj-chinese",
+          "printedPage": 10,
+          "pdfPage": 10
+        },
+        {
+          "report": "kosj-indian",
+          "printedPage": 13,
+          "pdfPage": 13
+        }
+      ]
+    },
+    {
+      "after": 2,
+      "body": [
+        {
+          "en": "Two. You're reading the field notes well. Those, like the bars, are only the game's way of showing what a listener picks up.",
+          "ms": "Dua. Awak pandai membaca nota lapangan. Nota itu, macam bar juga, cuma cara permainan ini menunjukkan apa yang dapat ditangkap oleh seorang pendengar."
+        },
+        {
+          "en": "The easing in is from the reports: Orang Kita and the Chinese youth study began with rapport and simpler questions and kept harder ones for later. All three asked follow-up questions where something mattered.",
+          "ms": "Cara beransur itu datang daripada laporan: Orang Kita dan kajian belia Cina bermula dengan membina hubungan dan soalan yang lebih mudah, dan menyimpan soalan yang lebih sukar untuk kemudian. Ketiga-tiganya bertanya soalan susulan apabila sesuatu itu penting."
+        }
+      ],
+      "sources": [
+        {
+          "report": "orang-kita",
+          "printedPage": 6,
+          "pdfPage": 7
+        },
+        {
+          "report": "kosj-chinese",
+          "printedPage": 10,
+          "pdfPage": 10
+        },
+        {
+          "report": "kosj-indian",
+          "printedPage": 14,
+          "pdfPage": 14
+        }
+      ]
+    },
+    {
+      "after": 3,
+      "body": [
+        {
+          "en": "Three. Notice how you've been finding people: Zura pointed, and one conversation led to the next.",
+          "ms": "Tiga. Perhatikan cara awak jumpa orang: Zura tunjuk arah, dan satu perbualan membawa kepada yang seterusnya."
+        },
+        {
+          "en": "The studies found people in similar ways. Orang Kita and the Chinese youth study went through youth and community organisations, the Indian youth study often relied on community liaisons, and the Chinese youth study adds referrals from earlier interviewees.",
+          "ms": "Kajian-kajian itu mencari peserta dengan cara yang serupa. Orang Kita dan kajian belia Cina melalui pertubuhan belia dan komuniti, kajian belia India sering bergantung pada penghubung komuniti, dan kajian belia Cina turut menambah rujukan daripada peserta yang ditemu bual lebih awal."
+        }
+      ],
+      "sources": [
+        {
+          "report": "orang-kita",
+          "printedPage": 6,
+          "pdfPage": 7
+        },
+        {
+          "report": "kosj-chinese",
+          "printedPage": 10,
+          "pdfPage": 10
+        },
+        {
+          "report": "kosj-indian",
+          "printedPage": 13,
+          "pdfPage": 13
+        }
+      ]
+    },
+    {
+      "after": 4,
+      "body": [
+        {
+          "en": "Four. Now look at who is not in your notebook yet.",
+          "ms": "Empat. Sekarang tengok siapa yang belum ada dalam buku nota awak."
+        },
+        {
+          "en": "The Chinese youth study says that when certain groups or perspectives were missing, the team deliberately looked for people who could fill those gaps.",
+          "ms": "Kajian belia Cina menyatakan bahawa apabila kumpulan atau perspektif tertentu tiada, pasukannya sengaja mencari orang yang boleh mengisi jurang itu."
+        }
+      ],
+      "sources": [
+        {
+          "report": "kosj-chinese",
+          "printedPage": 10,
+          "pdfPage": 10
+        }
+      ]
+    },
+    {
+      "after": 5,
+      "body": [
+        {
+          "en": "Five voices. That is enough to write up: see Zura at the bus station when you're ready.",
+          "ms": "Lima suara. Dah cukup untuk tulis laporan: jumpa Zura di stesen bas bila awak dah sedia."
+        },
+        {
+          "en": "The sixth is still worth hearing. No rush.",
+          "ms": "Yang keenam masih berbaloi didengar. Tak perlu tergesa-gesa."
+        }
+      ],
+      "sources": []
+    },
+    {
+      "after": 6,
+      "body": [
+        {
+          "en": "All six. That's everyone I'd hoped for, and each of them chose to talk to you.",
+          "ms": "Keenam-enamnya. Itulah semua yang saya harapkan, dan setiap seorang memilih untuk bercakap dengan awak."
+        },
+        {
+          "en": "Write it up when you're ready, if you haven't already.",
+          "ms": "Tulis laporan bila awak dah sedia, kalau belum lagi."
+        }
+      ],
+      "sources": []
+    }
+  ],
+  "themes": [
+    {
+      "id": "education",
+      "label": {
+        "en": "Education",
+        "ms": "Pendidikan"
+      }
+    },
+    {
+      "id": "work",
+      "label": {
+        "en": "Work and money",
+        "ms": "Kerja dan wang"
+      }
+    },
+    {
+      "id": "politics",
+      "label": {
+        "en": "Politics and voting",
+        "ms": "Politik dan mengundi"
+      }
+    },
+    {
+      "id": "family",
+      "label": {
+        "en": "Family",
+        "ms": "Keluarga"
+      }
+    },
+    {
+      "id": "community",
+      "label": {
+        "en": "Community life",
+        "ms": "Kehidupan komuniti"
+      }
+    },
+    {
+      "id": "belonging",
+      "label": {
+        "en": "Belonging",
+        "ms": "Rasa kepunyaan"
+      }
+    },
+    {
+      "id": "fairness",
+      "label": {
+        "en": "Fairness",
+        "ms": "Keadilan"
+      }
+    }
+  ],
+  "writeup": {
+    "title": {
+      "en": "Evening, at the lodging",
+      "ms": "Malam, di rumah tumpangan"
+    },
+    "body": [
+      {
+        "en": "The lodging has a table, a lamp and a fan that clicks. You open your notebook and go back over what each person said.",
+        "ms": "Rumah tumpangan itu ada sebuah meja, sebuah lampu dan kipas yang berbunyi tik-tik. Anda membuka buku nota dan meneliti semula apa yang dikatakan oleh setiap orang."
+      },
+      {
+        "en": "All three studies transcribed their recordings for analysis. Orang Kita and the Chinese youth study describe coding the interviews into themes, and the Chinese youth study also noted where participants differed from one another.",
+        "ms": "Ketiga-tiga kajian mentranskripsi rakaman mereka untuk dianalisis. Orang Kita dan kajian belia Cina menerangkan pengekodan temu bual kepada tema, dan kajian belia Cina juga mencatat di mana peserta berbeza antara satu sama lain."
+      },
+      {
+        "en": "Your turn, in a game's small way. For each voice, pick the themes you hear in it, then see the section its report printed it under. No choice is right or wrong.",
+        "ms": "Kini giliran anda, secara kecil-kecilan dalam permainan. Untuk setiap suara, pilih tema yang anda dengar di dalamnya, kemudian lihat di bahagian mana laporannya mencetak suara itu. Tiada pilihan yang betul atau salah."
+      }
+    ],
+    "sources": [
+      {
+        "report": "orang-kita",
+        "printedPage": 8,
+        "pdfPage": 9
+      },
+      {
+        "report": "orang-kita",
+        "printedPage": 9,
+        "pdfPage": 10
+      },
+      {
+        "report": "kosj-chinese",
+        "printedPage": 10,
+        "pdfPage": 10
+      },
+      {
+        "report": "kosj-chinese",
+        "printedPage": 11,
+        "pdfPage": 11
+      },
+      {
+        "report": "kosj-indian",
+        "printedPage": 13,
+        "pdfPage": 13
+      }
+    ],
+    "pick": {
+      "en": "Which themes do you hear in this voice?",
+      "ms": "Tema apa yang anda dengar dalam suara ini?"
+    },
+    "filed": {
+      "en": "The report printed it under",
+      "ms": "Laporan mencetaknya di bawah"
+    }
+  },
+  "report": {
+    "title": {
+      "en": "Field report: Seri Singgah",
+      "ms": "Laporan lapangan: Seri Singgah"
+    },
+    "intro": {
+      "en": "Voices heard in Seri Singgah, an invented town. Each quote is printed in a published study and shown with its report and page. The themes are this fieldworker's own reading.",
+      "ms": "Suara-suara yang didengar di Seri Singgah, sebuah pekan rekaan. Setiap petikan dicetak dalam kajian terbitan dan ditunjukkan bersama laporan dan halamannya. Tema-temanya ialah bacaan penyelidik lapangan ini sendiri."
+    },
+    "shared": {
+      "en": "Themes you heard in more than one voice",
+      "ms": "Tema yang anda dengar dalam lebih daripada satu suara"
+    },
+    "apart": {
+      "en": "Themes you heard in one voice only",
+      "ms": "Tema yang anda dengar dalam satu suara sahaja"
+    }
+  },
+  "ending": {
+    "lines": [
+      {
+        "en": "I've read it. Twice.",
+        "ms": "Saya dah baca. Dua kali."
+      },
+      {
+        "en": "You let each of them say it their own way, and you kept every name out. That is the job.",
+        "ms": "Awak biarkan setiap seorang bercakap dengan cara mereka sendiri, dan awak tak sebut satu nama pun. Itulah kerjanya."
+      },
+      {
+        "en": "One invented town can't speak for a country, and it doesn't need to. The three reports hold far more voices than you could carry. Go and read them.",
+        "ms": "Satu pekan rekaan tak boleh bercakap bagi sebuah negara, dan memang tak perlu pun. Tiga laporan itu memuatkan jauh lebih banyak suara daripada yang mampu awak bawa. Pergilah baca."
+      },
+      {
+        "en": "Thank you for listening. Stay and walk the town if you like. You've earned a slow evening.",
+        "ms": "Terima kasih sebab mendengar. Jalan-jalanlah di pekan kalau awak mahu. Awak layak dapat malam yang santai."
+      }
+    ]
+  }
+}

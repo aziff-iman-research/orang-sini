@@ -23,11 +23,11 @@ const type = (value: string) => {
 const saved = (more: Partial<SaveData> = {}) => save(localStorage, { ...newSave('en'), held: ['ch-wrong-logo'], name: 'Aina', ...more });
 
 describe('first visit', () => {
-  test('offers language, name, four looks and Start, with no Continue', () => {
+  test('offers language, name, eight looks and Start, with no Continue', () => {
     open();
     expect(root.querySelectorAll('button[data-lang]')).toHaveLength(2);
     expect(root.querySelector('input[name="fieldworker"]')).not.toBeNull();
-    expect(root.querySelectorAll('button[data-look]')).toHaveLength(4);
+    expect(root.querySelectorAll('button[data-look]')).toHaveLength(8);
     expect(text(root, 'button.start')).toBe('Start');
     expect(root.querySelector('button.continue')).toBeNull();
   });

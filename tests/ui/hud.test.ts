@@ -7,7 +7,7 @@ import { current, replace, update } from '../../src/state/store.ts';
 import { mountHud } from '../../src/ui/hud.ts';
 import { $, choose, text } from './dom.ts';
 import { voices } from './fixtures.ts';
-import strings from '../../content/strings.json';
+import type { Story } from '../../src/content/types.ts';
 
 let root: HTMLElement;
 let stop = () => {};
@@ -67,16 +67,20 @@ describe('controls bar', () => {
   });
 });
 
-test('the goal line follows what has been heard', () => {
-  mount();
+test('the goal line follows the story', () => {
+  const l = (s: string) => ({ en: s, ms: s });
+  const story = { hints: { [voices[0]!.id]: l('first'), [voices[1]!.id]: l('second') } } as unknown as Story;
+  stop = mountHud(root, { voices, touch: false, story });
   const goal = () => text(root, '#hud .hint');
-  expect(goal()).toBe(strings['goal.start'].en);
-  update({ held: [voices[0]!.id] });
-  window.dispatchEvent(new CustomEvent('os:interview-closed'));
-  expect(goal()).toBe(strings['goal.campus'].en);
-  update({ held: voices.map((v) => v.id) });
-  window.dispatchEvent(new CustomEvent('os:interview-closed'));
-  expect(goal()).toBe(strings['goal.done'].en);
+  const after = (change: Parameters<typeof update>[0]) => {
+    update(change);
+    window.dispatchEvent(new CustomEvent('os:interview-closed'));
+    return goal();
+  };
+  expect(goal()).toContain('contact');
+  expect(after({ met: true })).toBe('first');
+  expect(after({ held: [voices[0]!.id] })).toBe('second');
+  expect(after({ finished: true })).toContain('Report written');
 });
 
 test('the briefing can be read again, but not while something else holds the player', () => {

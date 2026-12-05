@@ -138,17 +138,5 @@
   "briefing.source": {
     "en": "From",
     "ms": "Daripada"
-  },
-  "goal.start": {
-    "en": "Start with the person waiting at the bus station.",
-    "ms": "Mulakan dengan orang yang menunggu di stesen bas."
-  },
-  "goal.campus": {
-    "en": "Try the college campus, north over the crossing.",
-    "ms": "Cuba ke kampus kolej, di utara seberang lintasan."
-  },
-  "goal.done": {
-    "en": "All three heard. Open your notebook.",
-    "ms": "Ketiga-tiganya sudah didengar. Buka buku nota anda."
   }
 }

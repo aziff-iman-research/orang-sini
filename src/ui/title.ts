@@ -7,7 +7,8 @@ import { button, h } from './dom.ts';
 import { REPORT_TITLES } from './reports.ts';
 import { say } from './words.ts';
 
-const LOOKS = [0, 1, 2, 3];
+/** Eight to choose from, women and men mixed through two rows. The numbers are the sprites' and stay with old saves. */
+const LOOKS = [0, 1, 2, 4, 3, 5, 6, 7];
 const LANGUAGES: [Lang, string][] = [['ms', 'Bahasa Malaysia'], ['en', 'English']];
 
 export interface TitleOptions { storage: Storage; begin: (data: SaveData) => void }
@@ -39,12 +40,12 @@ export function showTitle(root: HTMLElement, { storage, begin }: TitleOptions): 
     const show = () => { preview.textContent = sanitiseName(input.value, getLang()); };
     input.addEventListener('input', () => { typed = input.value; show(); });
     show();
-    const looks = LOOKS.map((n) => {
+    const looks = LOOKS.map((n, i) => {
       const choice = button('', 'look', () => {
         look = n;
         for (const other of looks) other.setAttribute('aria-pressed', String(other === choice));
-      }, { 'data-look': String(n), 'aria-label': `${say('ui.look')} ${n + 1}`, 'aria-pressed': String(look === n) });
-      choice.append(withSprite(h('span', { class: 'sprite' }), `player${n}`), h('span', { class: 'look-number' }, String(n + 1)));
+      }, { 'data-look': String(n), 'aria-label': `${say('ui.look')} ${i + 1}`, 'aria-pressed': String(look === n) });
+      choice.append(withSprite(h('span', { class: 'sprite' }), `player${n}`), h('span', { class: 'look-number' }, String(i + 1)));
       return choice;
     });
     return [

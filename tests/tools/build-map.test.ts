@@ -16,7 +16,7 @@ const ROOT = join(import.meta.dirname, '../..');
 const atlas = JSON.parse(readFileSync(join(ROOT, 'public/assets/atlas.json'), 'utf8')) as { tiles: Record<string, number> };
 const map = buildMap(layout, atlas);
 const layer = (name: string) => map.layers.find((l) => l.name === name)!;
-const npcs = town.npcs;
+const npcs = town.npcs.filter((n) => n.map === 'slice');
 
 describe('map file', () => {
   test('is 40 by 30 tiles of 16 pixels in three layers', () => {
@@ -118,7 +118,8 @@ describe.each([...MAP_IDS])('map %s', (id) => {
 describe('world.json', () => {
   const NAMES = {
     people: ['p-job-seeker slice', 'p-bus-traveller slice', 'p-kopitiam-regular kopitiam', 'p-canteen-student hostel',
-      'p-dorm-senior hostel', 'p-dancer slice'],
+      'p-dorm-senior hostel', 'p-dancer slice', 'p-contact slice', 'v-shopper-1 slice', 'v-shopper-2 slice',
+      ...[1, 2, 3, 4, 5, 6, 7].map((n) => `v-stall-${n} slice`)],
     things: ['t-hall-board slice', 't-kiosk-screen slice', 't-hostel-board hostel', 't-festival-poster kopitiam',
       't-pamphlets admissions', 't-newspaper kopitiam', 't-stall-sign slice', 't-quiet-note kopitiam',
       't-court-signup slice', 't-timetable slice', 't-counter admissions'],
@@ -137,9 +138,16 @@ describe('world.json', () => {
   });
 
   test('people, animals and doors are on walkable tiles', () => {
-    for (const s of [...world.people, ...world.animals, ...world.doors, ...world.doors.map((d) => d.to)]) {
+    for (const s of [...world.people.filter((p) => !p.behind), ...world.animals, ...world.doors, ...world.doors.map((d) => d.to)]) {
       expect(open(s.map, s), `${s.map} ${s.x},${s.y}`).toBe(true);
     }
+  });
+
+  test('every night market stall has its holder behind the counter', () => {
+    const behind = world.people.filter((p) => p.behind);
+    const stalls = layout.objects.filter((o) => o.rows[0]?.[0]?.startsWith('awning_'));
+    expect(behind.map((p) => `${p.x},${p.y}`).sort()).toEqual(stalls.map((s) => `${s.x + 1},${s.y + 1}`).sort());
+    for (const p of behind) expect(open(p.map, p), p.id).toBe(false);
   });
 
   test('every thing is a solid tile or has an object drawn on it', () => {

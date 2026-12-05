@@ -1,6 +1,6 @@
 // Everything in town that is not an interview: a few words from a passer-by, a notice read, an animal met.
 // What carries a finding says where it is printed.
-import type { Citation, Said, Townsfolk } from '../content/types.ts';
+import { CONTACT_ID, type Citation, type Said, type Townsfolk } from '../content/types.ts';
 import { t } from '../i18n/i18n.ts';
 import { openDialog } from './dialog.ts';
 import { h } from './dom.ts';
@@ -52,9 +52,10 @@ export function mountChatter(root: HTMLElement, talk: TownTalk): () => void {
     window.dispatchEvent(new CustomEvent('os:interview-closed'));
   };
   const onLook = (e: Event) => {
-    if (busy) return;
+    const look = (e as CustomEvent<Look>).detail;
+    if (busy || look.id === CONTACT_ID) return; // the contact belongs to the story
     busy = true;
-    if (!openLook(root, (e as CustomEvent<Look>).detail, talk, done)) done();
+    if (!openLook(root, look, talk, done)) done();
   };
   window.addEventListener('os:look', onLook);
   return () => window.removeEventListener('os:look', onLook);

@@ -1,0 +1,253 @@
+{
+  "voiceId": "ch-association-not-die",
+  "guard": 6,
+  "patience": 6,
+  "opening": {
+    "en": "This seat? Free, sit. Just mind the ledger, the ink is still wet. If you want the kaya toast, order before four. After that it's whatever is left.",
+    "ms": "Kerusi ni? Kosong, duduklah. Cuma hati-hati dengan buku akaun tu, dakwat belum kering. Kalau nak roti bakar kaya, order sebelum pukul empat. Lepas tu, apa yang tinggal je lah."
+  },
+  "consent": {
+    "ask": {
+      "en": "I'm a fieldworker with IMAN Research. We're listening to young people about how they see the country and their place in it. It's voluntary and confidential, I record only with your consent, and you can stop at any point. Could I ask you a few things?",
+      "ms": "Saya penyelidik lapangan dari IMAN Research. Kami mendengar pandangan orang muda tentang negara ini dan tempat mereka di dalamnya. Ia sukarela dan sulit, saya rakam hanya dengan izin awak, dan awak boleh berhenti bila-bila masa. Boleh saya tanya sedikit?"
+    },
+    "answer": {
+      "en": "A study. All right. Notes can, recording no. I hear enough of my own voice already. No name. And I leave at half past four, so we had better be quick.",
+      "ms": "Kajian. Baiklah. Catat boleh, rakam tak boleh. Suara sendiri pun saya dah cukup dengar. Jangan letak nama. Dan saya pergi pukul empat setengah, jadi kita kena cepat sikit."
+    }
+  },
+  "beats": [
+    {
+      "line": {
+        "en": "I'll be honest, I'm no good at 'tell me about yourself'. I never know where to begin. Ask me something plain and I'll give you a plain answer.",
+        "ms": "Terus terang, saya tak pandai bab 'ceritakan tentang diri awak'. Tak pernah tahu nak mula dari mana. Tanya saya soalan yang biasa, nanti saya bagi jawapan yang biasa."
+      },
+      "fits": "probe",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "You're waiting for me to start. I really don't know where. A plain question would help me.",
+          "ms": "Awak tunggu saya mula. Saya betul-betul tak tahu nak mula dari mana. Satu soalan biasa boleh tolong saya."
+        },
+        "probe": {
+          "en": "The accounts of the old recreation association, the one with the hall. I'm not on the committee. I only rent a room there for a children's drawing class. But the treasurer's eyes are going, so the books came to me. Then the keys.",
+          "ms": "Akaun persatuan rekreasi lama tu, yang ada dewan. Saya bukan AJK. Saya cuma sewa satu bilik kat situ untuk kelas lukisan budak-budak. Tapi mata bendahari dah makin kabur, jadi buku akaun sampai kat saya. Lepas tu, kunci pun."
+        },
+        "share": {
+          "en": "Then we'll be sitting here till closing, the two of us. One plain question, please. That will get me going.",
+          "ms": "Kalau macam tu, kita berdua duduk sini sampai kedai tutup lah. Satu soalan biasa, tolong. Itu yang akan buat saya mula."
+        },
+        "reassure": {
+          "en": "That's kind. It isn't nerves, though. I just work better from a question.",
+          "ms": "Baiknya awak. Tapi bukan sebab gementar. Saya cuma lebih senang mula daripada soalan."
+        },
+        "voice": {
+          "en": "Afterwards, maybe. I haven't said anything of my own yet. Ask me something simple first.",
+          "ms": "Lepas ni, mungkin. Saya belum cakap apa-apa pasal diri saya lagi. Tanya saya sesuatu yang mudah dulu."
+        }
+      },
+      "says": {
+        "listen": {
+          "en": "(You nod and wait for her to begin.)",
+          "ms": "(Anda mengangguk dan menunggu dia mula.)"
+        },
+        "probe": {
+          "en": "What's the ledger for?",
+          "ms": "Buku akaun tu untuk apa?"
+        },
+        "share": {
+          "en": "I never know where to begin either.",
+          "ms": "Saya pun tak pernah tahu nak mula dari mana."
+        },
+        "reassure": {
+          "en": "There's no wrong place to start.",
+          "ms": "Tak ada tempat yang salah untuk mula."
+        },
+        "voice": {
+          "en": "Someone I listened to said something that stayed with me. Can I tell you?",
+          "ms": "Ada seorang yang saya dengar cakap sesuatu yang saya masih ingat. Boleh saya cerita?"
+        }
+      },
+      "note": {
+        "en": "She does not know where to begin, and has asked for a plain question.",
+        "ms": "Dia tidak tahu dari mana hendak mula, dan meminta satu soalan yang biasa."
+      }
+    },
+    {
+      "line": {
+        "en": "It's quicker if I just go down the list. Let me get to the bottom without stopping, or I lose count. Then you can ask.",
+        "ms": "Lagi cepat kalau saya terus baca senarai. Biar saya habiskan sampai bawah tanpa berhenti, kalau tak saya hilang kiraan. Lepas tu awak boleh tanya."
+      },
+      "fits": "listen",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "Annual dinner. Hall rental. A scholarship nobody has applied for in three years. Eleven people at the last meeting. I was only there to take the minutes, and I was the youngest by twenty years.",
+          "ms": "Makan malam tahunan. Sewa dewan. Biasiswa yang dah tiga tahun tak ada orang mohon. Sebelas orang datang mesyuarat lepas. Saya pergi pun cuma nak catat minit, dan saya yang paling muda, beza dua puluh tahun."
+        },
+        "probe": {
+          "en": "I'm coming to that, it's on the list. Let me go down it in order, or I'll lose my place.",
+          "ms": "Saya nak sampai ke situ, ada dalam senarai. Biar saya ikut turutan, kalau tak saya hilang tempat."
+        },
+        "share": {
+          "en": "Did they? You must tell me after. Let me finish the list first, while it's all in my head.",
+          "ms": "Ya ke? Nanti awak mesti cerita. Biar saya habiskan senarai dulu, selagi semua masih dalam kepala."
+        },
+        "reassure": {
+          "en": "Thank you. Time is the one thing I'm short of. Just let me run through it once.",
+          "ms": "Terima kasih. Masa je yang saya tak cukup. Biar saya baca sekali lalu."
+        },
+        "voice": {
+          "en": "After the list, perhaps. If I stop now I'll have to start again from the dinner.",
+          "ms": "Lepas senarai ni, mungkin. Kalau berhenti sekarang, saya kena mula balik dari makan malam tu."
+        }
+      },
+      "says": {
+        "listen": {
+          "en": "(You put your pen down and let her count.)",
+          "ms": "(Anda meletakkan pen dan membiarkan dia mengira.)"
+        },
+        "probe": {
+          "en": "How many members are there?",
+          "ms": "Ahli ada berapa orang?"
+        },
+        "share": {
+          "en": "My family belonged to a club like that once.",
+          "ms": "Keluarga saya pun dulu ahli kelab macam tu."
+        },
+        "reassure": {
+          "en": "Take all the time you need.",
+          "ms": "Ambillah masa seberapa lama yang awak perlu."
+        },
+        "voice": {
+          "en": "I heard something from another person that might sit beside this. May I?",
+          "ms": "Saya ada dengar sesuatu daripada orang lain yang mungkin berkait dengan ni. Boleh saya sebut?"
+        }
+      },
+      "note": {
+        "en": "She wants to run down her list in one go. Let her reach the end.",
+        "ms": "Dia mahu membaca senarainya sekali gus. Biarkan dia sampai ke penghujung."
+      }
+    },
+    {
+      "line": {
+        "en": "Listen to me. I've made it sound like a shop that's closing. They are good people, the old committee. They gave that hall their whole lives. I don't want it written down that I was running them down.",
+        "ms": "Dengar saya ni. Dah macam saya cerita pasal kedai nak tutup. Mereka orang baik, AJK lama tu. Seluruh hidup mereka bagi pada dewan tu. Saya tak nak ada tertulis yang saya mengutuk mereka."
+      },
+      "fits": "reassure",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "You're still writing. Now I'm worried about what it says. I wouldn't want them to read it as a complaint.",
+          "ms": "Awak masih menulis. Sekarang saya risau apa yang awak tulis. Saya tak nak mereka baca macam saya merungut."
+        },
+        "probe": {
+          "en": "I'd rather not guess at that just yet. First I need to know I haven't been unfair to them.",
+          "ms": "Saya tak nak meneka pasal tu dulu. Saya perlu tahu dulu yang saya tak berlaku tak adil pada mereka."
+        },
+        "share": {
+          "en": "So you know the feeling. Then tell me about mine. Was I unfair just now?",
+          "ms": "Jadi awak tahu perasaan tu. Kalau macam tu, cakaplah pasal saya. Tadi saya tak adil ke?"
+        },
+        "reassure": {
+          "en": "Yes. I do care. I only came to rent a room on Saturdays. Now I can't walk past that hall without checking the lock.",
+          "ms": "Ya. Saya memang ambil berat. Saya datang cuma nak sewa bilik hari Sabtu. Sekarang tiap kali lalu depan dewan tu, mesti saya check kunci."
+        },
+        "voice": {
+          "en": "Not yet, if you don't mind. I'd like to hear how I sounded before I hear anybody else.",
+          "ms": "Belum lagi, kalau awak tak kisah. Saya nak dengar dulu bunyi saya tadi macam mana, sebelum dengar orang lain."
+        }
+      },
+      "says": {
+        "listen": {
+          "en": "(You keep writing and say nothing.)",
+          "ms": "(Anda terus menulis dan tidak berkata apa-apa.)"
+        },
+        "probe": {
+          "en": "Why do you think so few come now?",
+          "ms": "Kenapa awak rasa sekarang sikit sangat orang datang?"
+        },
+        "share": {
+          "en": "I've said things about my own elders that I wished I'd put better.",
+          "ms": "Saya pun pernah cakap pasal orang tua-tua saya sendiri, lepas tu menyesal tak susun ayat elok-elok."
+        },
+        "reassure": {
+          "en": "You weren't running anyone down. That's how someone talks about a thing they care about.",
+          "ms": "Awak tak mengutuk sesiapa pun. Macam tulah orang bercakap pasal benda yang dia sayang."
+        },
+        "voice": {
+          "en": "Someone else I listened to said something on this. Can I mention it?",
+          "ms": "Ada orang lain yang saya dengar pernah cakap pasal ni. Boleh saya sebut?"
+        }
+      },
+      "note": {
+        "en": "She worries she was unfair to the old committee. She needs to hear that she was not.",
+        "ms": "Dia risau dia tidak adil kepada AJK lama. Dia perlu dengar bahawa dia tidak begitu."
+      }
+    },
+    {
+      "line": {
+        "en": "Can I ask you one thing before I go on? Have you ever kept something going only because nobody else would? I'd like to know I'm not telling this to someone who finds it foolish.",
+        "ms": "Boleh saya tanya satu benda sebelum sambung? Awak pernah tak teruskan sesuatu semata-mata sebab tak ada orang lain nak buat? Saya nak tahu yang saya bukan bercerita pada orang yang rasa benda ni bodoh."
+      },
+      "fits": "share",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "I did ask you something. A short answer is fine. I'd just like to know who is across the table.",
+          "ms": "Saya ada tanya awak tadi. Jawab pendek pun tak apa. Saya cuma nak tahu siapa yang duduk depan saya."
+        },
+        "probe": {
+          "en": "That is the question, isn't it. I'll get there. But I asked you one first.",
+          "ms": "Itulah soalannya, kan. Nanti saya sampai ke situ. Tapi saya tanya awak dulu."
+        },
+        "share": {
+          "en": "Then you understand. Good. I can say the rest to you.",
+          "ms": "Kalau macam tu awak faham. Baguslah. Yang selebihnya boleh saya cerita pada awak."
+        },
+        "reassure": {
+          "en": "Thank you. I'd still like to hear whether you've done it yourself. Just a little.",
+          "ms": "Terima kasih. Tapi saya masih nak dengar sama ada awak sendiri pernah buat. Sikit pun jadilah."
+        },
+        "voice": {
+          "en": "That one is theirs, though. I was asking about you. Just a small thing.",
+          "ms": "Tapi itu cerita mereka. Saya tanya pasal awak. Benda kecil je."
+        }
+      },
+      "says": {
+        "listen": {
+          "en": "(You wait for her to go on.)",
+          "ms": "(Anda menunggu dia menyambung.)"
+        },
+        "probe": {
+          "en": "What happens if you stop?",
+          "ms": "Apa jadi kalau awak berhenti?"
+        },
+        "share": {
+          "en": "Yes. A reading group, for two years after everyone else had drifted away. I couldn't be the one to end it.",
+          "ms": "Ya. Satu kumpulan membaca, dua tahun lepas semua orang lain dah menghilang. Saya tak sanggup jadi orang yang tamatkannya."
+        },
+        "reassure": {
+          "en": "It isn't foolish at all.",
+          "ms": "Langsung tak bodoh."
+        },
+        "voice": {
+          "en": "Someone else told me something. I can't say who, but may I bring it in?",
+          "ms": "Ada orang lain pernah cerita sesuatu pada saya. Saya tak boleh cakap siapa, tapi boleh saya sebut?"
+        }
+      },
+      "note": {
+        "en": "She has asked whether you have ever done the same. She wants a little of you before she goes on.",
+        "ms": "Dia bertanya sama ada anda pernah melakukan perkara yang sama. Dia mahu tahu sedikit tentang anda sebelum menyambung."
+      }
+    }
+  ],
+  "politeAnswer": {
+    "en": "The association? It's doing fine. The dinner is in two months, you should come, there's always a spare seat. I'm sorry, I have to go and open the hall. Another afternoon, perhaps. I'm here most days before four.",
+    "ms": "Persatuan? Okay je. Makan malam dua bulan lagi, awak patut datang, selalu ada kerusi lebih. Maaf, saya kena pergi buka dewan. Lain petang, mungkin. Hampir setiap hari saya ada kat sini sebelum pukul empat."
+  },
+  "realStory": {
+    "en": "People keep asking me what the plan is. What the association is for these days. I've sat through a year of meetings and nobody has told me. So this is the only answer I have. Write it down.",
+    "ms": "Orang asyik tanya saya apa rancangannya. Persatuan ni untuk apa sekarang. Dah setahun saya duduk dalam mesyuarat, tak ada siapa pun bagi tahu saya. Jadi inilah satu-satunya jawapan yang saya ada. Tulislah."
+  }
+}
