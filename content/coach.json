@@ -1,0 +1,46 @@
+{
+  "from": {
+    "en": "From your team lead",
+    "ms": "Daripada ketua pasukan anda"
+  },
+  "consent": {
+    "en": "Before any question, say what the study is for and ask if they are willing. It is their choice, their name stays out, you record only if they agree, and they can stop any time. Use the button below.",
+    "ms": "Sebelum bertanya apa-apa, terangkan tujuan kajian dan tanya sama ada mereka sudi. Itu pilihan mereka, nama tak disebut, rakam hanya jika mereka setuju, dan mereka boleh berhenti bila-bila. Guna butang di bawah."
+  },
+  "bars": {
+    "en": "Three bars. Guarded is how careful they feel with you. Rapport is the trust you build. Patience is the turns you have left. You hear the real story when Rapport is 4 or more above Guarded before Patience runs out.",
+    "ms": "Tiga bar. Berjaga-jaga: betapa waspada mereka dengan awak. Keakraban: kepercayaan yang dibina. Kesabaran: giliran yang tinggal. Cerita sebenar keluar bila Keakraban 4 atau lebih atas Berjaga-jaga sebelum Kesabaran habis."
+  },
+  "cue": {
+    "en": "Read the field note under their words. It tells you what the person seems to need right now. Choose the reply that gives them that.",
+    "ms": "Baca nota lapangan di bawah kata-kata mereka. Ia memberitahu apa yang orang itu nampaknya perlukan sekarang. Pilih balasan yang memberi mereka perkara itu."
+  },
+  "listen": {
+    "en": "Listen when someone wants to tell it their own way, or is still finding the words. Staying quiet is a reply too.",
+    "ms": "Dengar bila seseorang mahu bercerita dengan cara sendiri, atau masih mencari kata-kata. Diam pun satu balasan."
+  },
+  "probe": {
+    "en": "Probe when they stop and wait to be asked, or leave a question hanging. Careful: Probe too early can make someone more guarded.",
+    "ms": "Tanya lanjut bila mereka berhenti dan menunggu ditanya, atau membiarkan satu soalan tergantung. Hati-hati: Tanya lanjut terlalu awal boleh buat orang lebih berjaga-jaga."
+  },
+  "share": {
+    "en": "Share when they ask about you, or have said a lot and would like something back. Keep it short. It is still their story.",
+    "ms": "Kongsi bila mereka bertanya tentang awak, atau sudah banyak bercerita dan mahu dengar sesuatu kembali. Ringkas saja. Ini tetap cerita mereka."
+  },
+  "reassure": {
+    "en": "Reassure when they are embarrassed, or worried about how they sound. Tell them plainly that you are not judging them.",
+    "ms": "Tenangkan bila mereka malu, atau risau tentang bunyi kata-kata mereka. Beritahu terus terang yang awak tidak menghakimi mereka."
+  },
+  "voice": {
+    "en": "You now carry a voice from someone you heard. Use a voice when a person wonders what others have said. Never say who it came from. Identities stay confidential.",
+    "ms": "Sekarang awak membawa satu suara daripada orang yang awak dengar. Guna suara bila seseorang tertanya-tanya apa kata orang lain. Jangan sesekali sebut daripada siapa. Identiti kekal rahsia."
+  },
+  "won": {
+    "en": "Well done. You gave them room, and they trusted you with the real story. It is in your notebook now, with its report and page. There are others in town to hear.",
+    "ms": "Syabas. Awak beri mereka ruang, dan mereka percayakan awak dengan cerita sebenar. Ia kini dalam buku nota awak, dengan laporan dan halamannya. Ada orang lain di pekan untuk didengar."
+  },
+  "lost": {
+    "en": "That one stayed polite, and that is all right. It happens. Hear someone else, then come back, and they will talk with you again. Next time, let the field note guide you.",
+    "ms": "Yang itu kekal sopan, dan itu tak apa. Biasalah. Dengar orang lain dulu, kemudian datang semula, dan mereka akan berbual dengan awak lagi. Lain kali, biar nota lapangan jadi panduan."
+  }
+}

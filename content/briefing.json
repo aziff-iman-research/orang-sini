@@ -1,0 +1,102 @@
+{
+  "pages": [
+    {
+      "id": "who",
+      "title": {
+        "en": "Welcome to Seri Singgah",
+        "ms": "Selamat datang ke Seri Singgah"
+      },
+      "body": [
+        {
+          "en": "You are a fieldworker, newly arrived in Seri Singgah. You are here on an IMAN Research study of young people: how they see the country and where they feel they belong in it.",
+          "ms": "Anda seorang penyelidik lapangan yang baru tiba di Seri Singgah, untuk kajian IMAN Research tentang orang muda: bagaimana mereka melihat negara ini, dan di mana mereka rasa tempat mereka di dalamnya."
+        },
+        {
+          "en": "The town and the people in it are invented. What they carry comes from three published studies, and every voice you collect shows its report and page.",
+          "ms": "Pekan dan penduduknya rekaan. Apa yang mereka bawa datang daripada tiga kajian yang diterbitkan, dan setiap suara yang anda kumpul menunjukkan laporan dan halamannya."
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "goal",
+      "title": {
+        "en": "Your job here",
+        "ms": "Tugas anda di sini"
+      },
+      "body": [
+        {
+          "en": "Listen to three people in town. Each has something they have not quite said aloud. If they come to trust you, they will tell it properly, and it goes into your notebook as a voice.",
+          "ms": "Dengar tiga orang di pekan ini. Setiap seorang ada sesuatu yang belum benar-benar diluahkan. Jika mereka percayakan anda, mereka akan menceritakannya, dan ia masuk ke buku nota anda sebagai satu suara."
+        },
+        {
+          "en": "If a conversation does not open up, nothing is lost. Thank them, hear someone else, and come back later. Sometimes what one person told you helps another to speak.",
+          "ms": "Jika perbualan tidak terbuka, tiada apa yang hilang. Ucap terima kasih, dengar orang lain, dan datang semula nanti. Kadangkala cerita seseorang membantu orang lain untuk bercakap."
+        }
+      ],
+      "sources": []
+    },
+    {
+      "id": "rules",
+      "title": {
+        "en": "Ground rules from the studies",
+        "ms": "Peraturan asas daripada kajian"
+      },
+      "body": [
+        {
+          "en": "All three studies kept identities confidential or anonymous and recorded only with consent. The Chinese youth study says taking part was voluntary; Orang Kita, that people could withdraw at any time.",
+          "ms": "Ketiga-tiga kajian merahsiakan identiti atau tidak menamakan peserta, dan hanya merakam dengan persetujuan. Kajian belia Cina menyatakan penyertaan sukarela; Orang Kita, peserta boleh menarik diri bila-bila masa."
+        },
+        {
+          "en": "The Chinese youth study and Orang Kita also describe easing in: rapport and simpler questions first, harder ones later. All three let the conversation lead, with follow-up questions where something mattered.",
+          "ms": "Kajian belia Cina dan Orang Kita juga menyebut cara beransur: hubungan dan soalan mudah dulu, yang sukar kemudian. Ketiga-tiganya biarkan perbualan memimpin, dengan soalan susulan bila sesuatu itu penting."
+        }
+      ],
+      "sources": [
+        {
+          "report": "orang-kita",
+          "printedPage": 6,
+          "pdfPage": 7
+        },
+        {
+          "report": "orang-kita",
+          "printedPage": 8,
+          "pdfPage": 9
+        },
+        {
+          "report": "kosj-chinese",
+          "printedPage": 10,
+          "pdfPage": 10
+        },
+        {
+          "report": "kosj-indian",
+          "printedPage": 13,
+          "pdfPage": 13
+        },
+        {
+          "report": "kosj-indian",
+          "printedPage": 14,
+          "pdfPage": 14
+        }
+      ]
+    },
+    {
+      "id": "how",
+      "title": {
+        "en": "Getting around",
+        "ms": "Cara bergerak"
+      },
+      "body": [
+        {
+          "en": "Walk with the arrow keys or the on-screen pad, or tap where you want to go. Stand beside someone and press Space or the Talk button.",
+          "ms": "Berjalan dengan kekunci anak panah atau pad pada skrin, atau ketik tempat yang anda mahu tuju. Berdiri di sebelah seseorang dan tekan Space atau butang Borak."
+        },
+        {
+          "en": "In a conversation you choose how to respond. The bars and moves are a game's simplification of interviewing. The real studies did not score anyone this way.",
+          "ms": "Dalam perbualan, anda memilih cara untuk membalas. Bar dan langkah ialah penyederhanaan kerja temu bual dalam permainan ini. Kajian sebenar tidak menilai sesiapa dengan cara ini."
+        }
+      ],
+      "sources": []
+    }
+  ]
+}

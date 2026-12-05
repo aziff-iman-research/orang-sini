@@ -84,11 +84,71 @@
     "ms": "Buku nota"
   },
   "outcome.polite": {
-    "en": "A polite answer, and nothing more. Come back after you have heard someone else.",
-    "ms": "Jawapan sopan, itu sahaja. Datang semula selepas anda mendengar cerita orang lain."
+    "en": "A polite answer this time. That happens. Come back after you have heard someone else.",
+    "ms": "Jawapan sopan kali ini. Biasalah. Datang semula selepas anda mendengar cerita orang lain."
   },
   "outcome.story": {
     "en": "You collected a voice.",
     "ms": "Anda mengumpul satu suara."
+  },
+  "chat.you": {
+    "en": "You",
+    "ms": "Anda"
+  },
+  "chat.note": {
+    "en": "Field note",
+    "ms": "Nota lapangan"
+  },
+  "chat.opens": {
+    "en": "They seem a little less guarded.",
+    "ms": "Dia nampak kurang berjaga-jaga sedikit."
+  },
+  "chat.closes": {
+    "en": "They seem more guarded.",
+    "ms": "Dia nampak lebih berjaga-jaga."
+  },
+  "chat.same": {
+    "en": "Nothing much shifts.",
+    "ms": "Tidak banyak berubah."
+  },
+  "chat.consent": {
+    "en": "Explain and ask consent",
+    "ms": "Terangkan dan minta izin"
+  },
+  "briefing.next": {
+    "en": "Next",
+    "ms": "Seterusnya"
+  },
+  "briefing.back": {
+    "en": "Back",
+    "ms": "Kembali"
+  },
+  "briefing.skip": {
+    "en": "Skip",
+    "ms": "Langkau"
+  },
+  "briefing.begin": {
+    "en": "Begin",
+    "ms": "Mula"
+  },
+  "briefing.read": {
+    "en": "Briefing",
+    "ms": "Taklimat"
+  },
+  "briefing.source": {
+    "en": "From",
+    "ms": "Daripada"
+  },
+  "goal.start": {
+    "en": "Talk to the person waiting at the bus station, right beside you.",
+    "ms": "Berbual dengan orang yang menunggu di stesen bas, di sebelah anda."
+  },
+  "goal.campus": {
+    "en": "Try the college campus, north over the crossing.",
+    "ms": "Cuba ke kampus kolej, di utara seberang lintasan."
+  },
+  "goal.done": {
+    "en": "All three heard. Open your notebook.",
+    "ms": "Ketiga-tiganya sudah didengar. Buka buku nota anda."
   }
 }
