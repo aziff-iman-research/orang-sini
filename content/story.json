@@ -235,8 +235,8 @@
       ],
       "detail": [
         {
-          "en": "The easing in is from the reports: Orang Kita and the Chinese youth study began with rapport and simpler questions and kept harder ones for later. All three asked follow-up questions where something mattered.",
-          "ms": "Cara beransur itu datang daripada laporan: Orang Kita dan kajian belia Cina bermula dengan membina hubungan dan soalan yang lebih mudah, dan menyimpan soalan yang lebih sukar untuk kemudian. Ketiga-tiganya bertanya soalan susulan apabila sesuatu itu penting."
+          "en": "The easing in is from the reports: Orang Kita and the Chinese youth study began with rapport and simpler questions and kept harder ones for later. The Indian youth study kept its questions mainly open-ended and let their order vary with the answers. All three asked follow-up questions where something mattered.",
+          "ms": "Cara beransur itu datang daripada laporan: Orang Kita dan kajian belia Cina bermula dengan membina hubungan dan soalan yang lebih mudah, dan menyimpan soalan yang lebih sukar untuk kemudian. Soalan kajian belia India kebanyakannya terbuka, dan susunannya berubah mengikut jawapan. Ketiga-tiganya bertanya soalan susulan apabila sesuatu itu penting."
         }
       ],
       "sources": [
@@ -309,8 +309,8 @@
       ],
       "detail": [
         {
-          "en": "The Chinese youth study says that when certain groups or perspectives were missing, the team deliberately looked for people who could fill those gaps.",
-          "ms": "Kajian belia Cina menyatakan bahawa apabila kumpulan atau perspektif tertentu tiada, pasukannya sengaja mencari orang yang boleh mengisi jurang itu."
+          "en": "The Chinese youth study says that when certain groups or perspectives were missing, the team deliberately looked for people who could fill those gaps. The Indian youth study separately held a roundtable to follow up on its findings: some who came had been interviewed before, and others were included to offer a different perspective.",
+          "ms": "Kajian belia Cina menyatakan bahawa apabila kumpulan atau perspektif tertentu tiada, pasukannya sengaja mencari orang yang boleh mengisi jurang itu. Kajian belia India secara berasingan mengadakan sesi meja bulat untuk membuat susulan terhadap dapatannya: sebahagian yang hadir pernah ditemu bual sebelum ini, dan yang lain disertakan untuk memberi perspektif berbeza."
         }
       ],
       "sources": [
@@ -318,6 +318,11 @@
           "report": "kosj-chinese",
           "printedPage": 10,
           "pdfPage": 10
+        },
+        {
+          "report": "kosj-indian",
+          "printedPage": 13,
+          "pdfPage": 13
         }
       ]
     },
@@ -412,8 +417,8 @@
         "ms": "Rumah tumpangan itu ada sebuah meja, sebuah lampu dan kipas yang berbunyi tik-tik. Anda membuka buku nota dan meneliti semula apa yang dikatakan oleh setiap orang."
       },
       {
-        "en": "All three studies transcribed their recordings and analysed them by theme. Orang Kita and the Chinese youth study describe coding the interviews, and the Chinese youth study also noted where participants differed from one another.",
-        "ms": "Ketiga-tiga kajian mentranskripsi rakaman mereka dan menganalisisnya mengikut tema. Orang Kita dan kajian belia Cina menerangkan pengekodan temu bual, dan kajian belia Cina juga mencatat di mana peserta berbeza antara satu sama lain."
+        "en": "All three studies transcribed their recordings and analysed them by theme. Orang Kita and the Chinese youth study describe coding the interviews, and the Chinese youth study also noted where participants differed from one another. The Indian youth study describes its approach as thematic analysis, and followed up its findings at a roundtable.",
+        "ms": "Ketiga-tiga kajian mentranskripsi rakaman mereka dan menganalisisnya mengikut tema. Orang Kita dan kajian belia Cina menerangkan pengekodan temu bual, dan kajian belia Cina juga mencatat di mana peserta berbeza antara satu sama lain. Kajian belia India menyifatkan pendekatannya sebagai analisis tematik, dan membuat susulan terhadap dapatannya dalam sesi meja bulat."
       },
       {
         "en": "Your turn, in a game's small way. For each voice, pick the themes you hear in it, then see the section its report printed it under. No choice is right or wrong.",

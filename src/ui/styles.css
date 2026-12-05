@@ -227,7 +227,8 @@ button.lang span:not(.on) { opacity: .65; }
 .postcard { display: grid; gap: 6px; padding: 8px; background: #fff; border: 2px solid var(--ink); border-radius: 6px; font-size: 14px; line-height: 1.45; }
 .postcard > p:last-child { justify-self: end; font: 700 12px var(--pixel); }
 .the-end h3 { font-size: 13px; text-transform: uppercase; color: var(--teal-dark); }
-.shelf { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.45; }
+.shelf, .still { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.45; }
+.friend-hint { font-size: 12px; line-height: 1.4; opacity: 0.85; border-top: 1px dashed currentColor; padding-top: 6px; }
 .safe { font-weight: 700; text-align: center; }
 .thinking { font-style: italic; }
 .chatter.thought { border-style: dashed; }

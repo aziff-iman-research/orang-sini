@@ -326,6 +326,7 @@ for (const lang of ['en', 'ms'] as const) {
     for (const b of await page.locator('.field-report footer button').all()) await expect(b).toBeInViewport({ ratio: 1 });
     await page.click('.field-report button.finish-story');
     await expect(page.locator('.the-end .shelf li')).toHaveCount(3);
+    await expect(page.locator('.the-end .still li')).toHaveCount(2);
     await fits(page);
     for (const b of await page.locator('.the-end footer button').all()) await expect(b).toBeInViewport({ ratio: 1 });
     await page.click('.the-end button.keep');

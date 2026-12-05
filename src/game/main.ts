@@ -35,17 +35,18 @@ function begin(boot: Phaser.Scene, data: SaveData): void {
   setLang(data.lang);
   onLangChange((lang) => update({ lang }));
   mountInterviews(overlay, { voices: VOICES, scripts: SCRIPTS, coach: COACH, goodbyes: EXTRAS.goodbyes });
+  const animals = WORLD.animals.map((a) => a.id);
   // Before the town talk, so that it can take what has become part of life after the report.
-  mountExtras(overlay, { extras: EXTRAS, townsfolk: TOWNSFOLK, animals: WORLD.animals.map((a) => a.id) });
-  mountChatter(overlay, { townsfolk: TOWNSFOLK, citations: CITATIONS, thoughts: EXTRAS.thoughts });
+  mountExtras(overlay, { extras: EXTRAS, townsfolk: TOWNSFOLK, animals });
+  mountChatter(overlay, { townsfolk: TOWNSFOLK, citations: CITATIONS, thoughts: EXTRAS.thoughts, animals });
   const ending = { extras: EXTRAS, toTitle: () => location.reload() };
-  mountStory(overlay, { story: STORY, voices: VOICES, ...ending });
+  mountStory(overlay, { story: STORY, voices: VOICES, ...ending, animals });
   const end = () => {
     lock('end');
     openEnd(overlay, STORY, EXTRAS, {
       title: ending.toTitle,
       town: () => { unlock('end'); window.dispatchEvent(new CustomEvent('os:interview-closed')); },
-    });
+    }, animals);
   };
   const arrived = () => {
     unlock('briefing');

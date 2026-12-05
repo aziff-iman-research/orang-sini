@@ -5,6 +5,7 @@ import { isLocked, lock, takeAction, takeDir, unlock } from './control.ts';
 import { WORLD } from './content.ts';
 import { CONTACT_ID } from '../content/types.ts';
 import { festival } from './festival.ts';
+import { inMarket, isLamp, spriteTint, tileTint } from './light.ts';
 import { isFriend } from '../ui/story/extras.ts';
 import type { Atlas } from '../ui/art.ts';
 import { canEnter, DIRS, dirTo, SCREEN, step, type Dir, type Point } from './grid.ts';
@@ -24,14 +25,7 @@ const FRIEND = 'a-cat-stall';
 /** The satay and drinks counters. */
 const STEAMING = [{ x: 16, y: 20 }, { x: 22, y: 20 }, { x: 29, y: 25 }];
 
-/** The night market sits in its own evening: a violet dusk over the car park, warm light under the bulbs. */
-const MARKET = { x0: 14, y0: 19, x1: 39, y1: 28 };
-const DUSK = 0xb4a4de, DUSK_EDGE = 0xd8cfee, LAMPLIGHT = 0xffb347;
-
-function duskAt(map: MapId, x: number, y: number): number | null {
-  if (map !== 'slice' || x < MARKET.x0 || x > MARKET.x1 || y < MARKET.y0 || y > MARKET.y1) return null;
-  return x === MARKET.x0 || y === MARKET.y0 ? DUSK_EDGE : DUSK;
-}
+const LAMPLIGHT = 0xffb347;
 
 interface Person { body: Phaser.GameObjects.Sprite; row: number }
 /** Anyone who stands still and can be spoken to. */
@@ -51,7 +45,10 @@ export class TownScene extends Phaser.Scene {
   private standing: Target[] = [];
   /** Everyday things already in the way, which can be wondered at. */
   private thoughts: Target[] = [];
-  private festive = false;
+  private night = false;
+  /** The map's tile layers, and the single tiles hung above head height, kept so the light can change. */
+  private layers: Phaser.Tilemaps.TilemapLayer[] = [];
+  private overhead: Phaser.Tilemaps.TilemapLayer[] = [];
   private marker: Phaser.GameObjects.Container | null = null;
   private friend: Phaser.GameObjects.Sprite | null = null;
   private friendRow = 0;
@@ -83,7 +80,7 @@ export class TownScene extends Phaser.Scene {
     this.path = [];
     this.wanted = null;
     this.walking = false;
-    this.festive = false;
+    this.night = false;
     this.friend = null;
     this.marker = null;
     this.thoughts = (WORLD.thoughts ?? []).filter((s) => s.map === this.map).map((s): Target => ({ kind: 'thought', id: s.id, x: s.x, y: s.y }));
@@ -98,7 +95,7 @@ export class TownScene extends Phaser.Scene {
     const stand = (at: Npc | (typeof WORLD.people)[number], kind: Target['kind'], id: string) => {
       const row = atlas.sprites[at.sprite]?.row ?? 0;
       const body = this.addPerson(at, row, at.facing);
-      body.setTint(duskAt(this.map, at.x, at.y) === null ? 0xffffff : DUSK_EDGE);
+      body.setTint(this.lit(at));
       this.people.push({ kind, id, x: at.x, y: at.y, row, body });
     };
     for (const npc of npcsOn(this.map)) stand(npc, 'meet', npc.voiceId);
@@ -185,13 +182,10 @@ export class TownScene extends Phaser.Scene {
     }
   }
 
-  /** What changes once the report is in: the market stays up late, and a patted-enough cat comes along. */
+  /** What changes once the report is in: night falls, the market stays up late, and a patted-enough cat comes along. */
   private afterwards(time: number): void {
     if (!current().finished) return;
-    if (!this.festive) {
-      this.festive = true;
-      if (this.map === 'slice') festival(this, OVERHEAD);
-    }
+    if (!this.night) this.nightfall();
     if (!this.friend && isFriend(current().petted, WORLD.animals.map((a) => a.id))) {
       // The cat leaves its post by the stalls for good.
       const posted = this.animals.findIndex((a) => a.id === FRIEND);
@@ -199,7 +193,7 @@ export class TownScene extends Phaser.Scene {
       const atlas = this.cache.json.get('atlas') as Atlas;
       this.friendRow = atlas.animals.cat_orange?.row ?? 0;
       this.friend = this.add.sprite(this.pos.x * T + T / 2, (this.pos.y + 1) * T, 'animals', this.friendRow * 4)
-        .setOrigin(0.5, 1).setDepth((this.pos.y + 1) * T - 2);
+        .setOrigin(0.5, 1).setDepth((this.pos.y + 1) * T - 2).setTint(this.lit(this.pos));
     }
     this.friend?.setFrame(this.friendRow * 4 + (this.walking ? 2 : 0) + (Math.floor(time / (this.walking ? 85 : 600)) % 2));
   }
@@ -236,8 +230,10 @@ export class TownScene extends Phaser.Scene {
     const tiles = map.addTilesetImage('tiles', 'tiles')!;
     const ground = map.createLayer('ground', tiles)!.setDepth(-3);
     const objects = map.createLayer('objects', tiles)!.setDepth(-1);
-    for (const layer of [ground, objects]) {
-      layer.forEachTile((tile) => { tile.tint = duskAt(this.map, tile.x, tile.y) ?? 0xffffff; });
+    this.layers = [ground, objects];
+    this.overhead = [];
+    for (const layer of this.layers) {
+      layer.forEachTile((tile) => { tile.tint = tileTint(this.map, tile.x, tile.y, false); });
     }
     // Anything drawn on a tile you can walk onto hangs above head height: bulbs, tree crowns.
     // Doors and mats are the exception: they lie where the feet go.
@@ -246,9 +242,44 @@ export class TownScene extends Phaser.Scene {
       const lifted = map.createBlankLayer(`over-${tile.x}-${tile.y}`, tiles, tile.pixelX, tile.pixelY, 1, 1)!;
       lifted.putTileAt(tile.index, 0, 0);
       lifted.setDepth(OVERHEAD);
-      if (duskAt(this.map, tile.x, tile.y) !== null) this.glow(tile.pixelX + T / 2, tile.pixelY + T);
+      this.overhead.push(lifted);
+      if (inMarket(this.map, tile.x, tile.y)) this.glow(tile.pixelX + T / 2, tile.pixelY + T);
       objects.removeTileAt(tile.x, tile.y);
     });
+  }
+
+  /** Night over the whole town: everything takes the dark, lamps and doorways shine, and the market stays up. */
+  private nightfall(): void {
+    this.night = true;
+    const atlas = this.cache.json.get('atlas') as Atlas;
+    const names = new Map(Object.entries(atlas.tiles).map(([name, index]) => [index + 1, name]));
+    for (const layer of this.layers) {
+      layer.forEachTile((tile) => {
+        const name = names.get(tile.index);
+        tile.tint = tileTint(this.map, tile.x, tile.y, true, name);
+        if (layer !== this.layers[0] && isLamp(name)) this.shine(tile.pixelX + T / 2, tile.pixelY + T / 2);
+      });
+    }
+    for (const lifted of this.overhead) {
+      lifted.forEachTile((tile) => {
+        // The market's bulbs hang above head height and stay lit.
+        if (tile.index >= 0 && !inMarket(this.map, tile.x, tile.y)) tile.tint = tileTint(this.map, tile.x, tile.y, true, names.get(tile.index));
+      });
+    }
+    if (this.map === 'slice') {
+      for (const door of this.doors) this.shine(door.x * T + T / 2, door.y * T + T);
+      festival(this, OVERHEAD);
+    }
+    for (const person of this.people) person.body.setTint(this.lit(person));
+    for (const animal of this.animals) animal.body.setTint(this.lit(animal));
+    this.shade();
+  }
+
+  /** A warm round of light from a lamp, a pane or an open door. */
+  private shine(x: number, y: number): void {
+    for (const [size, strength] of [[46, 0.1], [28, 0.12], [14, 0.14]] as const) {
+      this.add.ellipse(x, y, size, size * 0.8, LAMPLIGHT, strength).setBlendMode(Phaser.BlendModes.ADD).setDepth(OVERHEAD + 1);
+    }
   }
 
   /** A pool of lamplight on the ground under a string of bulbs. */
@@ -296,7 +327,7 @@ export class TownScene extends Phaser.Scene {
     const body = this.add.sprite(a.x * T + T / 2, (a.y + 1) * T, 'animals', row * 4)
       .setOrigin(0.5, 1)
       .setDepth((a.y + 1) * T - 1)
-      .setTint(duskAt(this.map, a.x, a.y) === null ? 0xffffff : DUSK_EDGE);
+      .setTint(this.lit(a));
     this.animals.push({
       kind: 'animal', id: a.id, x: a.x, y: a.y, home: { x: a.x, y: a.y }, roam: a.roam, kindOf: a.sprite,
       row, body, busy: false, hopped: 0,
@@ -327,7 +358,7 @@ export class TownScene extends Phaser.Scene {
     animal.x = to.x;
     animal.y = to.y;
     if (dir === 'left' || dir === 'right') animal.body.setFlipX(dir === 'right');
-    animal.body.setFrame(animal.row * 4 + 2).setTint(duskAt(this.map, to.x, to.y) === null ? 0xffffff : DUSK_EDGE);
+    animal.body.setFrame(animal.row * 4 + 2).setTint(this.lit(to));
     this.time.delayedCall(duration / 2, () => animal.body.setFrame(animal.row * 4 + 3));
     this.tweens.add({
       targets: animal.body,
@@ -388,7 +419,12 @@ export class TownScene extends Phaser.Scene {
 
   /** The player takes the light of the place they stand in; faces stay a shade brighter than the ground. */
   private shade(): void {
-    this.player.body.setTint(duskAt(this.map, this.pos.x, this.pos.y) === null ? 0xffffff : DUSK_EDGE);
+    this.player.body.setTint(this.lit(this.pos));
+    this.friend?.setTint(this.lit(this.pos));
+  }
+
+  private lit(at: Point): number {
+    return spriteTint(this.map, at.x, at.y, this.night);
   }
 
   private remember(): void {
