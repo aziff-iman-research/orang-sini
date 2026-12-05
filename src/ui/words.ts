@@ -8,15 +8,15 @@ const EXTRA = {
   'ui.back': { en: 'Back', ms: 'Kembali' },
   'ui.toTown': { en: 'Back to town', ms: 'Kembali ke pekan' },
   'ui.seeCard': { en: 'See the card', ms: 'Lihat kad' },
-  'ui.chooseVoice': { en: 'Which voice do you bring up?', ms: 'Suara mana yang anda mahu bawa?' },
+  'ui.chooseVoice': { en: 'Which voice do you bring up?', ms: 'Suara mana yang anda mahu gunakan?' },
   'ui.page': { en: 'p.', ms: 'hlm.' },
-  'ui.framing': { en: 'What the report says around it', ms: 'Apa kata laporan di sekelilingnya' },
-  'ui.beside': { en: 'Heard side by side with', ms: 'Didengar bersebelahan dengan' },
-  'ui.tagline': { en: "A fieldworker's walk through one town. Listen first.", ms: 'Seorang penyelidik lapangan meronda sebuah pekan. Dengar dahulu.' },
-  'ui.credit': { en: 'An IMAN Research game, built from three published youth studies.', ms: 'Permainan IMAN Research, dibina daripada tiga kajian belia yang diterbitkan.' },
+  'ui.framing': { en: 'What the report says around it', ms: 'Apa kata laporan di sekitar petikan ini' },
+  'ui.beside': { en: 'Heard side by side with', ms: 'Didengar seiring dengan' },
+  'ui.tagline': { en: "A fieldworker's walk through one town. Listen first.", ms: 'Seorang penyelidik lapangan menyusuri sebuah pekan. Dengar dahulu.' },
+  'ui.credit': { en: 'An IMAN Research game, built from three published youth studies.', ms: 'Sebuah permainan IMAN Research, berasaskan tiga kajian belia yang telah diterbitkan.' },
   'ui.language': { en: 'Language', ms: 'Bahasa' },
   'ui.erase': { en: 'Starting again erases the voices in your notebook.', ms: 'Mula semula akan memadam suara dalam buku nota anda.' },
-  'ui.eraseYes': { en: 'Yes, erase it', ms: 'Ya, padam' },
+  'ui.eraseYes': { en: 'Yes, erase it', ms: 'Ya, padamkan' },
   'ui.eraseNo': { en: 'Keep it', ms: 'Simpan' },
   'ui.look': { en: 'Look', ms: 'Rupa' },
   'ui.talk': { en: 'Talk', ms: 'Borak' },
@@ -24,14 +24,6 @@ const EXTRA = {
   'ui.down': { en: 'Walk down', ms: 'Jalan ke bawah' },
   'ui.left': { en: 'Walk left', ms: 'Jalan ke kiri' },
   'ui.right': { en: 'Walk right', ms: 'Jalan ke kanan' },
-  'ui.howtoTouch': {
-    en: 'Walk with the pad, or tap where you want to go. Stand beside someone to talk.',
-    ms: 'Jalan guna pad, atau ketik tempat dituju. Berdiri sebelah orang untuk borak.',
-  },
-  'ui.howto': {
-    en: 'Walk with the arrow keys, or click where you want to go. To talk, stand beside someone and press Space.',
-    ms: 'Jalan dengan kekunci anak panah, atau klik tempat yang anda mahu tuju. Untuk berborak, berdiri di sebelah seseorang dan tekan Space.',
-  },
 } satisfies Record<string, L10n>;
 
 const ALL = { ...strings, ...EXTRA };

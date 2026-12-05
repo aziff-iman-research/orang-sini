@@ -20,6 +20,7 @@ async function start(page: Page, lang: 'en' | 'ms' = 'en') {
   await page.goto('./');
   await page.click(`button[data-lang="${lang}"]`);
   await page.click('button.start');
+  await page.click('.briefing button.skip');
   await expect(page.locator('.notebook-button')).toBeVisible();
   await expect.poll(async () => (await readSave(page))?.pos.map).toBe('slice');
 }
@@ -51,6 +52,12 @@ async function meet(page: Page, voiceId: string, from: 'below' | 'right') {
   await page.keyboard.press('Space');
 }
 
+/** Gets a coached first interview as far as the five moves. */
+async function settle(page: Page) {
+  await expect(page.locator('.interview')).toBeVisible();
+  if (await page.locator('.interview button.consent').count()) await page.click('.interview button.consent');
+  while (await page.locator('.interview button.tip').count()) await page.click('.interview button.tip');
+}
 const move = (page: Page, name: string) => page.click(`.interview button[data-move="${name}"]`);
 async function bring(page: Page, voiceId: string) {
   await move(page, 'voice');
@@ -108,8 +115,11 @@ for (const { width, height, touch } of SIZES) {
       await meet(page, HUI_MIN, 'right');
       await expect(page.locator('.interview')).toBeVisible();
       await expect(page.locator('.wipe'), 'the town is uncovered once the interview is open').toHaveCount(0);
+      await expect(page.locator('button.consent')).toBeInViewport({ ratio: 1 });
+      await settle(page);
       await fits(page);
       await allMovesInView(page);
+      await expect(page.locator('.field .cue'), 'what to notice stays on screen').toBeInViewport({ ratio: 1 });
     });
   });
 }
@@ -123,6 +133,7 @@ test.describe('a phone', () => {
     await fits(page);
     await wholeScale(page);
     await meet(page, HUI_MIN, 'right');
+    await settle(page);
     await allMovesInView(page);
     await fits(page);
     await page.setViewportSize({ width: 390, height: 844 });
@@ -164,7 +175,11 @@ for (const lang of ['en', 'ms'] as const) {
 
     // the tutorial, at the bus station
     await meet(page, HUI_MIN, 'right');
+    await expect(page.locator('.chat .turn.you')).toHaveCount(0);
+    await settle(page);
+    await expect(page.locator('.chat .turn.you')).toHaveCount(1);
     for (const m of ['listen', 'reassure', 'probe']) await move(page, m);
+    await expect(page.locator('.chat .turn.you')).toHaveCount(4);
     await finish(page);
     await expect(page.locator('.card-sheet blockquote')).toHaveText(quoteOf(HUI_MIN));
     await closeSheet(page);
@@ -229,3 +244,41 @@ for (const lang of ['en', 'ms'] as const) {
     expect((await readSave(page)).pos).toEqual(before.pos);
   });
 }
+
+test.describe('arrival', () => {
+  test.use({ viewport: { width: 320, height: 568 }, hasTouch: true });
+
+  test('the briefing fits a small phone, holds the town still, and can be read again', async ({ page }) => {
+    await page.goto('./');
+    await page.click('button[data-lang="ms"]');
+    await page.click('button.start');
+    const briefing = page.locator('.briefing');
+    while (await briefing.locator('button.next').count()) {
+      await fits(page);
+      for (const b of await briefing.locator('footer button').all()) await expect(b).toBeInViewport({ ratio: 1 });
+      await briefing.locator('button.next').click();
+    }
+    await briefing.locator('button.begin').click();
+    await expect(briefing).toHaveCount(0);
+    const before = await readSave(page);
+    expect(before.briefed).toBe(true);
+    await page.tap('button.read-briefing');
+    await page.keyboard.press('ArrowLeft');
+    await page.click('.briefing button.skip');
+    expect((await readSave(page)).pos).toEqual(before.pos);
+  });
+
+  test('a save from the first release carries on', async ({ page }) => {
+    await page.goto('./');
+    await page.evaluate((id) => localStorage.setItem('orang-sini-save', JSON.stringify({
+      version: 1, name: 'Aina', look: 1, lang: 'en', sound: false, held: [id], attempted: {}, pos: { map: 'slice', x: 11, y: 24 },
+    })), HUI_MIN);
+    await page.reload();
+    await page.click('button.continue');
+    await page.click('.briefing button.skip');
+    await expect(count(page)).toHaveText('1');
+    await meet(page, HAFIZ, 'below');
+    await expect(page.locator('button.consent')).toHaveCount(0);
+    await expect(page.locator('button[data-move]')).toHaveCount(5);
+  });
+});

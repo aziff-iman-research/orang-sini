@@ -7,6 +7,7 @@ import { current, replace, update } from '../../src/state/store.ts';
 import { mountHud } from '../../src/ui/hud.ts';
 import { $, choose, text } from './dom.ts';
 import { voices } from './fixtures.ts';
+import strings from '../../content/strings.json';
 
 let root: HTMLElement;
 let stop = () => {};
@@ -64,4 +65,27 @@ describe('controls bar', () => {
     mount(false);
     expect(root.querySelector('[data-dir]')).toBeNull();
   });
+});
+
+test('the goal line follows what has been heard', () => {
+  mount();
+  const goal = () => text(root, '#hud .hint');
+  expect(goal()).toBe(strings['goal.start'].en);
+  update({ held: [voices[0]!.id] });
+  window.dispatchEvent(new CustomEvent('os:interview-closed'));
+  expect(goal()).toBe(strings['goal.campus'].en);
+  update({ held: voices.map((v) => v.id) });
+  window.dispatchEvent(new CustomEvent('os:interview-closed'));
+  expect(goal()).toBe(strings['goal.done'].en);
+});
+
+test('the briefing can be read again, but not while something else holds the player', () => {
+  let asked = 0;
+  stop = mountHud(root, { voices, touch: false, brief: () => { asked++; } });
+  choose(root, '.read-briefing');
+  expect(asked).toBe(1);
+  choose(root, '.notebook-button');
+  choose(root, '.read-briefing');
+  expect(asked).toBe(1);
+  choose(root, '.notebook button.close');
 });

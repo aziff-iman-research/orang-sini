@@ -3,16 +3,17 @@ import Phaser from 'phaser';
 import '../ui/styles.css';
 import { getLang, onLangChange, setLang } from '../i18n/i18n.ts';
 import type { SaveData } from '../state/save.ts';
-import { replace, storage, update } from '../state/store.ts';
+import { current, replace, storage, update } from '../state/store.ts';
 import { cutArt, type Atlas } from '../ui/art.ts';
+import { showBriefing } from '../ui/briefing.ts';
 import { mountHud } from '../ui/hud.ts';
 import { mountInterviews } from '../ui/interviewPanel.ts';
 import { publishStage, stageView } from '../ui/layout.ts';
 import { play } from '../ui/sound.ts';
 import { showTitle } from '../ui/title.ts';
 import { BootScene } from './BootScene.ts';
-import { SCRIPTS, VOICES } from './content.ts';
-import { listenToKeyboard } from './control.ts';
+import { BRIEFING, COACH, SCRIPTS, VOICES } from './content.ts';
+import { listenToKeyboard, lock, unlock } from './control.ts';
 import { TownScene } from './TownScene.ts';
 
 const stage = document.getElementById('stage')!;
@@ -27,11 +28,19 @@ function begin(boot: Phaser.Scene, data: SaveData): void {
   replace(data);
   setLang(data.lang);
   onLangChange((lang) => update({ lang }));
-  mountInterviews(overlay, { voices: VOICES, scripts: SCRIPTS });
-  mountHud(overlay, { voices: VOICES, touch: hasTouch() });
+  mountInterviews(overlay, { voices: VOICES, scripts: SCRIPTS, coach: COACH });
+  const brief = () => {
+    lock('briefing');
+    showBriefing(overlay, BRIEFING, () => {
+      unlock('briefing');
+      update({ briefed: true });
+    });
+  };
+  mountHud(overlay, { voices: VOICES, touch: hasTouch(), brief });
   window.addEventListener('os:meet', () => play('meet'));
   window.addEventListener('os:voice', () => play('voice'));
   boot.scene.start('Town');
+  if (!current().briefed) brief();
 }
 
 function ready(boot: Phaser.Scene): void {

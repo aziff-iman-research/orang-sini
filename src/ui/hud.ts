@@ -12,7 +12,12 @@ import { say } from './words.ts';
 
 const ARROWS: [Dir, string][] = [['up', '▲'], ['left', '◀'], ['right', '▶'], ['down', '▼']];
 
-export interface HudOptions { voices: Voice[]; touch: boolean }
+export interface HudOptions {
+  voices: Voice[];
+  touch: boolean;
+  /** Shows the arrival briefing again. */
+  brief?: () => void;
+}
 
 function padButton(dir: Dir, arrow: string): HTMLButtonElement {
   // A click with no pointer behind it came from the keyboard: one step.
@@ -30,7 +35,13 @@ function padButton(dir: Dir, arrow: string): HTMLButtonElement {
   return el;
 }
 
-export function mountHud(root: HTMLElement, { voices, touch }: HudOptions): () => void {
+/** Where to go next, given what has been heard. The first voice in the list waits beside the arrival point. */
+function goal(held: string[], voices: Voice[]): 'goal.start' | 'goal.campus' | 'goal.done' {
+  if (held.length >= voices.length) return 'goal.done';
+  return held.includes(voices[0]!.id) ? 'goal.campus' : 'goal.start';
+}
+
+export function mountHud(root: HTMLElement, { voices, touch, brief }: HudOptions): () => void {
   const held = () => current().held.filter((id) => voices.some((v) => v.id === id));
 
   const label = h('span', { class: 'label' });
@@ -51,12 +62,15 @@ export function mountHud(root: HTMLElement, { voices, touch }: HudOptions): () =
   sound.append(h('span', { class: 'icon', 'aria-hidden': 'true' }));
 
   const hint = h('p', { class: 'hint' });
+  const reread = button('?', 'read-briefing', () => {
+    if (!isLocked()) brief?.();
+  });
   const arrows = ARROWS.map(([dir, arrow]) => padButton(dir, arrow));
   const act = button('', 'act primary', pressAction);
   const controls = touch ? [h('div', { class: 'pad' }, ...arrows), act] : [];
 
   const bar = h('nav', { id: 'hud', class: touch ? 'touch' : 'keys' },
-    h('div', { class: 'toolbar' }, notebook, lang, sound), hint, ...controls);
+    h('div', { class: 'toolbar' }, notebook, brief ? reread : null, lang, sound), hint, ...controls);
   // A pointer click should not leave the button holding Enter and Space.
   bar.addEventListener('click', (e) => {
     if (e.detail > 0) (e.target as Element).closest('button')?.blur();
@@ -69,8 +83,9 @@ export function mountHud(root: HTMLElement, { voices, touch }: HudOptions): () =
     sound.setAttribute('aria-label', say('hud.sound'));
     sound.title = say('hud.sound');
     markLang(lang);
-    hint.textContent = say(touch ? 'ui.howtoTouch' : 'ui.howto');
-    hint.hidden = held().length > 0;
+    hint.textContent = say(goal(held(), voices));
+    reread.setAttribute('aria-label', say('briefing.read'));
+    reread.title = say('briefing.read');
     act.textContent = say('ui.talk');
     for (const el of arrows) el.setAttribute('aria-label', say(`ui.${el.dataset.dir as Dir}`));
   };

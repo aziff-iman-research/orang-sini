@@ -12,13 +12,15 @@ function beat(n: number, fits: Move, opensWith: string[] = []): Beat {
       listen: reply('listen'), probe: reply('probe'), share: reply('share'),
       reassure: reply('reassure'), voice: reply('voice'),
     },
+    says: { listen: l('a'), probe: l('b'), share: l('c'), reassure: l('d'), voice: l('e') },
+    note: l('note'),
   };
 }
 
 function script(overrides: Partial<InterviewScript> = {}): InterviewScript {
   return {
     voiceId: 'v1', guard: 6, patience: 7,
-    opening: l('opening'),
+    opening: l('opening'), consent: { ask: l('ask'), answer: l('answer') },
     beats: [beat(0, 'listen'), beat(1, 'reassure'), beat(2, 'probe')],
     politeAnswer: l('polite'), realStory: l('story'),
     ...overrides,

@@ -21,11 +21,20 @@ const beat = (name: string, fits: Move, opensWith: string[] = []): Beat => ({
     listen: l(`${name} listen`), probe: l(`${name} probe`), share: l(`${name} share`),
     reassure: l(`${name} reassure`), voice: l(`${name} voice`),
   },
+  says: {
+    listen: l(`${name} I listen`), probe: l(`${name} I probe`), share: l(`${name} I share`),
+    reassure: l(`${name} I reassure`), voice: l(`${name} I borrow`),
+  },
+  note: l(`note ${name}`),
 });
 
 export const script = (voiceId: string, beats = [beat('a', 'listen'), beat('b', 'reassure'), beat('c', 'probe')]): InterviewScript => ({
-  voiceId, guard: 6, patience: 7, opening: l('opening'), beats, politeAnswer: l('polite'), realStory: l('story'),
+  voiceId, guard: 6, patience: 7, opening: l('opening'), consent: { ask: l('ask'), answer: l('agreed') },
+  beats, politeAnswer: l('polite'), realStory: l('story'),
 });
 
 export const gated = script('second', [beat('g', 'voice', ['first']), beat('h', 'listen'), beat('i', 'probe')]);
 export const scripts: InterviewScript[] = [script('solo'), script('first'), gated];
+
+const keys = ['from', 'consent', 'bars', 'cue', 'listen', 'probe', 'share', 'reassure', 'voice', 'won', 'lost'] as const;
+export const coach = Object.fromEntries(keys.map((k) => [k, l(`coach ${k}`)])) as Record<(typeof keys)[number], ReturnType<typeof l>>;

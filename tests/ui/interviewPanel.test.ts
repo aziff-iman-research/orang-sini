@@ -3,9 +3,10 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { getLang, setLang } from '../../src/i18n/i18n.ts';
 import { newSave } from '../../src/state/save.ts';
 import { current, replace } from '../../src/state/store.ts';
+import { coaching } from '../../src/ui/coach.ts';
 import { mountInterviews, openInterview } from '../../src/ui/interviewPanel.ts';
 import { $, choose, flush, move, press, text } from './dom.ts';
-import { first, gated, script, scripts, second, solo, voices } from './fixtures.ts';
+import { coach, first, gated, script, scripts, second, solo, voices } from './fixtures.ts';
 
 let root: HTMLElement;
 beforeEach(() => {
@@ -19,6 +20,10 @@ const open = (held: string[] = [], s = script('solo'), v = solo) => openIntervie
 const bars = () => ['guard', 'rapport', 'patience'].map((b) => text(root, `[data-bar="${b}"] .bar-value`));
 const beatShown = () => $(root, '.interview').getAttribute('data-beat');
 const win = () => press(root, 'listen', 'reassure', 'probe');
+const turns = () => [...root.querySelectorAll('.chat .turn')].map((t) => `${t.classList.contains('you') ? 'you' : 'them'}: ${t.querySelector('p')!.textContent}`);
+const cue = () => text(root, '.field .cue');
+/** The last thing the other person said. */
+const reply = () => [...root.querySelectorAll('.chat .turn.them p')].at(-1)!.textContent;
 
 describe('what the panel shows', () => {
   test('name, place, portrait, five moves and a language toggle', () => {
@@ -38,25 +43,35 @@ describe('what the panel shows', () => {
     expect([...root.querySelectorAll('.bar-fill')].map((e) => e.getAttribute('data-pattern'))).toEqual(['guard', 'rapport', 'patience']);
   });
 
-  test('the opening is followed by the first line that carries a tell', () => {
+  test('opens with the consent exchange, the first line and a field note, each side marked', () => {
     void open();
-    expect(text(root, '.reply')).toBe('opening en');
-    expect(text(root, '.tell')).toBe('line a en');
+    expect(turns()).toEqual(['them: opening en', 'you: ask en', 'them: agreed en', 'them: line a en']);
+    expect([...root.querySelectorAll('.turn .speaker')].map((e) => e.textContent)).toEqual(['Name solo', 'You', 'Name solo', 'Name solo']);
+    expect(cue()).toBe('note a en');
   });
 
-  test('after a move: the reply, then the current line', () => {
+  test('a move adds what the player said, the reply, the next line and what was noticed', () => {
     void open();
     press(root, 'listen');
-    expect(text(root, '.reply')).toBe('a listen en');
-    expect(text(root, '.tell')).toBe('line b en');
+    expect(turns().slice(4)).toEqual(['you: a I listen en', 'them: a listen en', 'them: line b en']);
+    expect(cue()).toBe('note b en');
+    expect(text(root, '.field .change')).toBe('They seem a little less guarded.');
     expect(bars()).toEqual(['5/10', '4/10', '6']);
   });
 
-  test('a screen reader hears each new line whole, not letter by letter', () => {
+  test('someone who has not moved on is not made to repeat themselves', () => {
     void open();
-    expect($(root, '.speech').hasAttribute('aria-live')).toBe(false);
+    press(root, 'share');
+    expect(turns().slice(4)).toEqual(['you: a I share en', 'them: a share en']);
+    expect(cue()).toBe('note a en');
+  });
+
+  test('a screen reader hears what is new, whole, not letter by letter', () => {
+    void open();
+    expect($(root, '.chat').hasAttribute('aria-live')).toBe(false);
     press(root, 'listen');
-    expect(text(root, '[aria-live="polite"]')).toBe('a listen en line b en');
+    expect(text(root, '[aria-live="polite"]')).toContain('a listen en line b en');
+    expect(text(root, '[aria-live="polite"]')).toContain('note b en');
   });
 
   test('moves are real buttons', () => {
@@ -77,7 +92,8 @@ describe('use a voice', () => {
     expect([...root.querySelectorAll('button[data-voice]')].map((b) => b.getAttribute('data-voice'))).toEqual(['solo', 'first']);
     choose(root, 'button[data-voice="first"]');
     expect(beatShown()).toBe('1');
-    expect(text(root, '.reply')).toBe('g voice en');
+    expect(turns()).toContain('you: g I borrow en');
+    expect(turns()).toContain('them: g voice en');
     expect(root.querySelector('button[data-voice]')).toBeNull();
   });
 
@@ -91,15 +107,14 @@ describe('use a voice', () => {
 });
 
 describe('changing language mid-interview', () => {
-  test('keeps bars, patience and beat; only the language changes', () => {
+  test('keeps bars, patience and beat; every line already said changes language', () => {
     void open(['first']);
     press(root, 'listen', 'share');
-    const before = { bars: bars(), beat: beatShown() };
-    expect(text(root, '.reply')).toBe('b share en');
+    const before = { bars: bars(), beat: beatShown(), count: turns().length };
     setLang('ms');
-    expect({ bars: bars(), beat: beatShown() }).toEqual(before);
-    expect(text(root, '.reply')).toBe('b share ms');
-    expect(text(root, '.tell')).toBe('line b ms');
+    expect({ bars: bars(), beat: beatShown(), count: turns().length }).toEqual(before);
+    expect(turns().every((t) => t.endsWith(' ms'))).toBe(true);
+    expect(cue()).toBe('note b ms');
     expect(move(root, 'listen').textContent).toBe('Dengar');
     expect(move(root, 'voice').textContent).toBe('Guna suara');
   });
@@ -114,10 +129,10 @@ describe('changing language mid-interview', () => {
 });
 
 describe('the end of an interview', () => {
-  test('a won interview shows the real story, then resolves "story"', async () => {
+  test('a won interview shows the last reply, then the real story, then resolves "story"', async () => {
     const done = open();
     win();
-    expect(text(root, '.reply')).toBe('story en');
+    expect(turns().slice(-3)).toEqual(['you: c I probe en', 'them: c probe en', 'them: story en']);
     expect(text(root, '.outcome')).toBe('You collected a voice.');
     expect(root.querySelector('button[data-move]:not([disabled])')).toBeNull();
     choose(root, 'button.finish');
@@ -128,9 +143,63 @@ describe('the end of an interview', () => {
   test('a spent patience gives the polite answer and resolves "polite"', async () => {
     const done = open();
     press(root, ...Array<string>(7).fill('share'));
-    expect(text(root, '.reply')).toBe('polite en');
+    expect(reply()).toBe('polite en');
     choose(root, 'button.finish');
     await expect(done).resolves.toBe('polite');
+  });
+});
+
+describe('coaching', () => {
+  const shown = () => root.querySelector('.coach')?.getAttribute('data-tip');
+  const nextTip = () => choose(root, 'button.tip');
+
+  test('a coached first interview starts with consent and no moves', () => {
+    void openInterview(root, solo, script('solo'), [], voices, { coach, coached: true });
+    expect(turns()).toEqual(['them: opening en']);
+    expect(shown()).toBe('consent');
+    expect(root.querySelector('button[data-move]')).toBeNull();
+    expect(root.querySelector('.field')).toBeNull();
+    choose(root, 'button.consent');
+    expect(turns()).toEqual(['them: opening en', 'you: ask en', 'them: agreed en', 'them: line a en']);
+  });
+
+  test('walks through the bars and the cue, then each move the first time it is called for', () => {
+    void openInterview(root, solo, script('solo'), [], voices, { coach, coached: true });
+    choose(root, 'button.consent');
+    const seen = [shown()];
+    nextTip(); seen.push(shown());
+    nextTip(); seen.push(shown());
+    expect(root.querySelector('button.tip')).toBeNull();
+    press(root, 'listen'); seen.push(shown());
+    press(root, 'reassure'); seen.push(shown());
+    press(root, 'probe'); seen.push(shown());
+    expect(seen).toEqual(['bars', 'cue', 'listen', 'reassure', 'probe', 'won']);
+    expect(text(root, '.coach p')).toBe('coach won en');
+  });
+
+  test('borrowing a voice is explained when asked for, and goes once the player moves', () => {
+    void openInterview(root, solo, script('solo'), ['first'], voices, { coach, teachVoice: true });
+    expect(shown()).toBe('voice');
+    press(root, 'listen');
+    expect(shown()).toBeUndefined();
+  });
+
+  test('only a new game is coached, and the voice note is given once', () => {
+    expect(coaching(newSave('en'), 0)).toEqual({ coached: true, teachVoice: false });
+    expect(coaching({ ...newSave('en'), held: ['first'] }, 1)).toEqual({ coached: false, teachVoice: true });
+    expect(coaching({ ...newSave('en'), coached: true, voiceTaught: true }, 2)).toEqual({ coached: false, teachVoice: false });
+  });
+
+  test('once an interview ends the player is not coached again', async () => {
+    const stop = mountInterviews(root, { voices, scripts, coach });
+    window.dispatchEvent(new CustomEvent('os:meet', { detail: { voiceId: 'solo' } }));
+    choose(root, 'button.consent');
+    nextTip(); nextTip();
+    win();
+    choose(root, 'button.finish');
+    await flush();
+    expect(current().coached).toBe(true);
+    stop();
   });
 });
 
