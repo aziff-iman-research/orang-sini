@@ -19,5 +19,5 @@ export function renderEntries(list: HTMLElement, entries: Entry[], name: string)
 
 /** Brings the start of the newest exchange to the top of the box, or the end of the talk into view. */
 export function showFrom(list: HTMLElement, turn: HTMLElement | undefined): void {
-  list.scrollTop = turn ? turn.offsetTop - list.offsetTop - 4 : 0;
+  list.scrollTop = turn ? turn.offsetTop - 4 : 0; // the list is the offset parent
 }

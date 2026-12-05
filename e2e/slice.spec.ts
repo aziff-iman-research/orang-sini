@@ -59,6 +59,13 @@ async function settle(page: Page) {
   while (await page.locator('.interview button.tip').count()) await page.click('.interview button.tip');
 }
 const move = (page: Page, name: string) => page.click(`.interview button[data-move="${name}"]`);
+/** After a move the talk shows the newest exchange from its start, or has no further to scroll. */
+const newestFromTop = (page: Page) => expect.poll(() => page.locator('.interview .chat').evaluate((chat) => {
+  const said = [...chat.querySelectorAll('.turn.you')].at(-1)!;
+  const gap = said.getBoundingClientRect().top - chat.getBoundingClientRect().top;
+  const atEnd = chat.scrollTop + chat.clientHeight >= chat.scrollHeight - 2;
+  return atEnd || (gap >= 0 && gap < 24);
+}), { message: 'the newest exchange is brought up' }).toBe(true);
 async function bring(page: Page, voiceId: string) {
   await move(page, 'voice');
   await page.click(`button[data-voice="${voiceId}"]`);
@@ -178,7 +185,10 @@ for (const lang of ['en', 'ms'] as const) {
     await expect(page.locator('.chat .turn.you')).toHaveCount(0);
     await settle(page);
     await expect(page.locator('.chat .turn.you')).toHaveCount(1);
-    for (const m of ['listen', 'reassure', 'probe']) await move(page, m);
+    for (const m of ['listen', 'reassure', 'probe']) {
+      await move(page, m);
+      await newestFromTop(page);
+    }
     await expect(page.locator('.chat .turn.you')).toHaveCount(4);
     await finish(page);
     await expect(page.locator('.card-sheet blockquote')).toHaveText(quoteOf(HUI_MIN));
