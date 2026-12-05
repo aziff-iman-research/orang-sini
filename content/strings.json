@@ -1,0 +1,94 @@
+{
+  "move.listen": {
+    "en": "Listen",
+    "ms": "Dengar"
+  },
+  "move.probe": {
+    "en": "Probe",
+    "ms": "Tanya lanjut"
+  },
+  "move.share": {
+    "en": "Share",
+    "ms": "Kongsi"
+  },
+  "move.reassure": {
+    "en": "Reassure",
+    "ms": "Tenangkan"
+  },
+  "move.voice": {
+    "en": "Use a voice",
+    "ms": "Guna suara"
+  },
+  "bar.guarded": {
+    "en": "Guarded",
+    "ms": "Berjaga-jaga"
+  },
+  "bar.rapport": {
+    "en": "Rapport",
+    "ms": "Keakraban"
+  },
+  "bar.patience": {
+    "en": "Patience",
+    "ms": "Kesabaran"
+  },
+  "notebook.title": {
+    "en": "Notebook",
+    "ms": "Buku nota"
+  },
+  "notebook.otherSide": {
+    "en": "There is another side to this in town",
+    "ms": "Ada sisi lain kisah ini di pekan"
+  },
+  "notebook.empty": {
+    "en": "No voices yet. Go and listen to someone.",
+    "ms": "Belum ada suara. Pergilah dengar cerita seseorang."
+  },
+  "card.translation": {
+    "en": "The game's translation",
+    "ms": "Terjemahan permainan ini"
+  },
+  "card.source": {
+    "en": "Source",
+    "ms": "Sumber"
+  },
+  "card.brackets": {
+    "en": "Words in square brackets are the report's own.",
+    "ms": "Perkataan dalam kurungan siku ialah perkataan laporan itu sendiri."
+  },
+  "title.start": {
+    "en": "Start",
+    "ms": "Mula"
+  },
+  "title.continue": {
+    "en": "Continue",
+    "ms": "Sambung"
+  },
+  "title.name": {
+    "en": "Your fieldworker's name",
+    "ms": "Nama penyelidik lapangan anda"
+  },
+  "title.look": {
+    "en": "Choose a look",
+    "ms": "Pilih rupa"
+  },
+  "title.again": {
+    "en": "Start again",
+    "ms": "Mula semula"
+  },
+  "hud.sound": {
+    "en": "Sound",
+    "ms": "Bunyi"
+  },
+  "hud.notebook": {
+    "en": "Notebook",
+    "ms": "Buku nota"
+  },
+  "outcome.polite": {
+    "en": "A polite answer, and nothing more. Come back after you have heard someone else.",
+    "ms": "Jawapan sopan, itu sahaja. Datang semula selepas anda mendengar cerita orang lain."
+  },
+  "outcome.story": {
+    "en": "You collected a voice.",
+    "ms": "Anda mengumpul satu suara."
+  }
+}

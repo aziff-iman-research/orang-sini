@@ -1,0 +1,99 @@
+import { beforeEach, expect, test } from 'vitest';
+import { clear, load, newSave, sanitiseName, save, SAVE_KEY } from '../../src/state/save.ts';
+
+// A plain in-memory Storage: Node 25's own localStorage global shadows jsdom's and does not work.
+function memoryStorage(): Storage {
+  const items = new Map<string, string>();
+  return {
+    get length() { return items.size; },
+    key: (i) => [...items.keys()][i] ?? null,
+    getItem: (k) => items.get(k) ?? null,
+    setItem: (k, v) => { items.set(k, String(v)); },
+    removeItem: (k) => { items.delete(k); },
+    clear: () => items.clear(),
+  };
+}
+
+let storage: Storage;
+beforeEach(() => { storage = memoryStorage(); });
+
+const good = () => ({
+  ...newSave('en'), name: 'Ali', held: ['v1'], attempted: { v2: 1 }, pos: { map: 'slice', x: 3, y: 4 },
+});
+
+test('a new save is silent and empty', () => {
+  expect(newSave('ms')).toMatchObject({
+    version: 1, name: 'Penyelidik', look: 0, lang: 'ms', sound: false, held: [], attempted: {},
+  });
+});
+
+test('save then load round-trips', () => {
+  for (const data of [newSave('ms'), good()]) {
+    save(storage, data);
+    expect(load(storage)).toEqual(data);
+  }
+});
+
+test('load returns null when nothing is stored', () => {
+  expect(load(storage)).toBeNull();
+});
+
+test.each([
+  ['not JSON', 'not json'],
+  ['an empty object', '{}'],
+  ['null', 'null'],
+  ['a list', '[]'],
+  ['another version', JSON.stringify({ ...good(), version: 99 })],
+  ['held not a list', JSON.stringify({ ...good(), held: 'v1' })],
+  ['held not all text', JSON.stringify({ ...good(), held: [1] })],
+  ['a missing name', JSON.stringify({ ...good(), name: undefined })],
+  ['an unknown language', JSON.stringify({ ...good(), lang: 'fr' })],
+  ['a look that is not a number', JSON.stringify({ ...good(), look: 'x' })],
+  ['sound not true or false', JSON.stringify({ ...good(), sound: 'yes' })],
+  ['attempted as a list', JSON.stringify({ ...good(), attempted: [] })],
+  ['attempted not numbers', JSON.stringify({ ...good(), attempted: { v: 'x' } })],
+  ['no position', JSON.stringify({ ...good(), pos: null })],
+  ['a broken position', JSON.stringify({ ...good(), pos: { map: 'slice', x: null, y: 1 } })],
+])('load returns null for %s', (_label, raw) => {
+  storage.setItem(SAVE_KEY, raw);
+  expect(load(storage)).toBeNull();
+});
+
+test('storage that refuses access never throws', () => {
+  const refuse = () => { throw new Error('denied'); };
+  const refusing = { getItem: refuse, setItem: refuse, removeItem: refuse } as unknown as Storage;
+  expect(load(refusing)).toBeNull();
+  expect(() => save(refusing, good())).not.toThrow();
+  expect(() => clear(refusing)).not.toThrow();
+});
+
+test('clear removes only the save', () => {
+  storage.setItem('other', '1');
+  save(storage, good());
+  clear(storage);
+  expect(load(storage)).toBeNull();
+  expect(storage.getItem('other')).toBe('1');
+});
+
+test('an empty name falls back to the default', () => {
+  expect(sanitiseName('  ', 'en')).toBe('Fieldworker');
+  expect(sanitiseName('', 'ms')).toBe('Penyelidik');
+  expect(sanitiseName('<>', 'en')).toBe('Fieldworker');
+  expect(sanitiseName('​‮', 'en')).toBe('Fieldworker');
+});
+
+test('a long name is cut to 12 characters and trimmed', () => {
+  expect(sanitiseName('Abdullah bin Ahmad', 'en')).toBe('Abdullah bin');
+  expect(sanitiseName('  Siti Aminah x', 'en')).toBe('Siti Aminah');
+});
+
+test('angle brackets and control characters are removed', () => {
+  expect(sanitiseName('<b>Ali</b>', 'en')).toBe('bAli/b');
+  expect(sanitiseName('Ali\n\u0000Bo', 'en')).toBe('Ali Bo');
+});
+
+test('emoji are counted as whole code points', () => {
+  const name = sanitiseName('😀'.repeat(20), 'en');
+  expect(Array.from(name)).toHaveLength(12);
+  expect(name).toBe('😀'.repeat(12));
+});

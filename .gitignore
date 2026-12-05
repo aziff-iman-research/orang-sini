@@ -1,0 +1,19 @@
+node_modules
+dist
+sources/
+test-results/
+playwright-report/
+.DS_Store
+.superpowers/
+*.local.json
+
+# Working documents, kept on disk only
+docs/design.md
+docs/plan-stages-0-1.md
+docs/factcheck-slice.md
+docs/playtest-slice.md
+content/bible/source-bible.md
+content/bible/substack.md
+session-*notes*.md
+docs/session-*
+content/bible/bible.full.json

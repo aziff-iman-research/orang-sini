@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ok-ptptn-debt",
+    "report": "orang-kita",
+    "section": "Section 1: What Malay youths are worried about — Problem with the current education system",
+    "pdfPage": 17,
+    "printedPage": 16,
+    "quote": "Anak muda tak percaya terhadap pendidikan kerana tak nampak kepentingannya. Tak kisah lah apa latar belakang seseorang—job market tak bagus, gaji tak baik mana pun. Akhirnya belia tersidai dengan hutang PTPTN.",
+    "framing": "Many participants agreed education reform was needed because the system does not meet the current economy. The report links this to disillusionment with further study and to graduates entering gig work.",
+    "hard": false,
+    "about": null
+  },
+  {
+    "id": "ch-wrong-logo",
+    "report": "kosj-chinese",
+    "section": "Chapter 5: Politics — 5.3 Points of Influence",
+    "pdfPage": 63,
+    "printedPage": 63,
+    "quote": "I voted for the first time and made a mistake. I was going to vote for DAP, and I saw the wrong logo and voted wrong. I was so embarrassed. I didn’t fully understand what I was doing. My family does not talk about politics at all.",
+    "framing": "Family can shape political understanding through silence as well as speech. Voting had become an expected act of citizenship before this participant understood what she was doing.",
+    "hard": false,
+    "about": null
+  },
+  {
+    "id": "in-matriculation-quota",
+    "report": "kosj-indian",
+    "section": "Chapter 2: The role of institutions and social structures — 2.1 Education",
+    "pdfPage": 20,
+    "printedPage": 20,
+    "quote": "I applied for matriculation but didn't get it, while people with lower grades got in. It was very surprising for me. Even recently, friends of mine who got straight A+ couldn't get into matriculation, while those who are Malay get in easily just because of the quota system.",
+    "framing": "The report describes the 90:10 matriculation quota as institutional discrimination that falls hardest on poorer youths, and argues for places based on need, noting that supporting disadvantaged youths does not take away from Bumiputera admissions.",
+    "hard": true,
+    "about": "orang-kita"
+  }
+]

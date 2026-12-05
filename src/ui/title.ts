@@ -1,0 +1,86 @@
+// The first screen: language, your fieldworker's name and look, or carrying on where you left off.
+import type { Lang } from '../content/types.ts';
+import { getLang, onLangChange, setLang } from '../i18n/i18n.ts';
+import { clear, load, newSave, sanitiseName, type SaveData } from '../state/save.ts';
+import { withSprite } from './art.ts';
+import { button, h } from './dom.ts';
+import { REPORT_TITLES } from './reports.ts';
+import { say } from './words.ts';
+
+const LOOKS = [0, 1, 2, 3];
+const LANGUAGES: [Lang, string][] = [['ms', 'Bahasa Malaysia'], ['en', 'English']];
+
+export interface TitleOptions { storage: Storage; begin: (data: SaveData) => void }
+
+export function showTitle(root: HTMLElement, { storage, begin }: TitleOptions): void {
+  let saved = load(storage);
+  if (saved) setLang(saved.lang);
+  let typed = '';
+  let look = 0;
+  let confirming = false;
+
+  const el = h('main', { class: 'title', tabindex: '-1' });
+
+  const leave = (data: SaveData) => {
+    stop();
+    el.remove();
+    begin(data);
+  };
+
+  const languages = () => h('div', { class: 'choices languages', role: 'group', 'aria-label': say('ui.language') },
+    ...LANGUAGES.map(([lang, label]) =>
+      button(label, 'choice', () => setLang(lang), { 'data-lang': lang, lang, 'aria-pressed': String(getLang() === lang) })));
+
+  const newGame = (): Node[] => {
+    // Names are only ever written as text, whatever was typed.
+    const preview = h('p', { class: 'name-preview' });
+    const input = h('input', { name: 'fieldworker', type: 'text', maxlength: '40', autocomplete: 'off', spellcheck: 'false' });
+    input.value = typed;
+    const show = () => { preview.textContent = sanitiseName(input.value, getLang()); };
+    input.addEventListener('input', () => { typed = input.value; show(); });
+    show();
+    const looks = LOOKS.map((n) => {
+      const choice = button('', 'look', () => {
+        look = n;
+        for (const other of looks) other.setAttribute('aria-pressed', String(other === choice));
+      }, { 'data-look': String(n), 'aria-label': `${say('ui.look')} ${n + 1}`, 'aria-pressed': String(look === n) });
+      choice.append(withSprite(h('span', { class: 'sprite' }), `player${n}`), h('span', { class: 'look-number' }, String(n + 1)));
+      return choice;
+    });
+    return [
+      h('label', {}, h('span', {}, say('title.name')), input),
+      preview,
+      h('fieldset', {}, h('legend', {}, say('title.look')), h('div', { class: 'choices looks' }, ...looks)),
+      button(say('title.start'), 'start primary', () =>
+        leave({ ...newSave(getLang()), name: sanitiseName(typed, getLang()), look })),
+    ];
+  };
+
+  const comingBack = (data: SaveData): Node[] => [
+    h('p', { class: 'name-preview' }, sanitiseName(data.name, getLang())),
+    button(say('title.continue'), 'continue primary', () => leave({ ...data, lang: getLang() })),
+    ...(confirming
+      ? [
+        h('p', { class: 'warning', role: 'alert' }, say('ui.erase')),
+        h('div', { class: 'choices' },
+          button(say('ui.eraseYes'), 'erase-yes', () => { clear(storage); saved = null; confirming = false; draw(); }),
+          button(say('ui.eraseNo'), 'erase-no', () => { confirming = false; draw(); })),
+      ]
+      : [button(say('title.again'), 'again', () => { confirming = true; draw(); })]),
+  ];
+
+  const draw = () => {
+    el.replaceChildren(h('div', { class: 'title-sheet frame' },
+      h('h1', {}, 'Orang Sini'),
+      h('p', { class: 'tagline' }, say('ui.tagline')),
+      languages(),
+      ...(saved ? comingBack(saved) : newGame()),
+      h('footer', {},
+        h('p', {}, say('ui.credit')),
+        h('ul', { lang: 'en' }, ...Object.values(REPORT_TITLES).map((title) => h('li', {}, h('cite', {}, title)))))));
+  };
+
+  const stop = onLangChange(draw);
+  draw();
+  root.append(el);
+}

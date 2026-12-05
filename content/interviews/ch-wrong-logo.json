@@ -1,0 +1,139 @@
+{
+  "voiceId": "ch-wrong-logo",
+  "guard": 5,
+  "patience": 8,
+  "opening": {
+    "en": "Eh, you just got off that bus, right? And with a notebook. Okay, I've got time before mine comes. But I'm warning you, my story is a small one.",
+    "ms": "Eh, awak baru turun bas tu, kan? Siap bawa buku nota lagi. Okay, bas saya lambat lagi. Tapi saya warning dulu, cerita saya kecik je."
+  },
+  "beats": [
+    {
+      "line": {
+        "en": "Let me start it my own way, can? Don't ask anything yet. Just pick Listen, and let me talk.",
+        "ms": "Biar saya mula cara saya sendiri, boleh? Jangan tanya apa-apa dulu. Pilih Dengar je, bagi saya cakap."
+      },
+      "fits": "listen",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "Thanks. Okay. So. It was my first time voting. I'd only just become old enough.",
+          "ms": "Thanks. Okay. Jadi. Masa tu first time saya mengundi. Baru je cukup umur."
+        },
+        "probe": {
+          "en": "Eh, wait first! I haven't even started and you're asking already. Now I feel like closing up.",
+          "ms": "Eh, tunggu dulu! Belum mula pun awak dah tanya. Sekarang rasa macam nak tutup mulut."
+        },
+        "share": {
+          "en": "That's nice, but hold on to it. I'll lose my thread if you go first.",
+          "ms": "Sweet, tapi simpan dulu. Kalau awak cakap dulu, saya lupa nak cakap apa."
+        },
+        "reassure": {
+          "en": "I'm not upset. I just need you to keep quiet and listen for a bit.",
+          "ms": "Saya tak sedih pun lah. Cuma nak awak diam dan dengar kejap."
+        },
+        "voice": {
+          "en": "Who? You only just got here. Let me tell mine before you bring in anybody else's.",
+          "ms": "Siapa? Awak baru sampai. Biar saya cerita saya punya dulu, baru bawa cerita orang lain."
+        }
+      }
+    },
+    {
+      "line": {
+        "en": "The thing is, I made a mistake that day. It's so embarrassing, I've told nobody. If you want the rest, pick Reassure. Tell me you won't laugh.",
+        "ms": "Masalahnya, hari tu saya buat silap. Malu gila, tak pernah cerita kat sesiapa. Kalau nak dengar lagi, pilih Tenangkan. Cakap awak takkan gelak."
+      },
+      "fits": "reassure",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "You're just looking at me. That makes it worse! Say something kind, please?",
+          "ms": "Awak tengok je saya. Lagi teruk! Cakaplah benda yang baik sikit, boleh tak?"
+        },
+        "probe": {
+          "en": "Don't ask me what mistake! Not yet. I need to know you won't laugh first.",
+          "ms": "Jangan tanya silap apa! Belum lagi. Saya nak tahu dulu awak takkan gelak."
+        },
+        "share": {
+          "en": "Later you can tell me yours. Right now I just need to hear that it's okay.",
+          "ms": "Nanti awak cerita awak punya. Sekarang saya cuma nak dengar yang semua okay."
+        },
+        "reassure": {
+          "en": "Okay. You don't look like the laughing type. I'll go on.",
+          "ms": "Okay. Awak tak nampak macam jenis yang suka gelakkan orang. Saya sambung."
+        },
+        "voice": {
+          "en": "I don't want to hear about other people now. I'm asking if you're going to laugh at me.",
+          "ms": "Saya tak nak dengar pasal orang lain sekarang. Saya tanya, awak nak gelakkan saya ke?"
+        }
+      }
+    },
+    {
+      "line": {
+        "en": "At home, nobody talks about politics. Not at dinner, not ever. School never really explained it either. Then one day everybody says: you're old enough, go and vote. Okay, I'm ready. Pick Probe and ask me what happened in there.",
+        "ms": "Kat rumah, takde siapa cakap pasal politik. Masa makan pun tak, langsung tak. Sekolah pun tak betul-betul terangkan. Lepas tu satu hari semua orang cakap: dah cukup umur, pergi mengundi. Okay, saya dah ready. Pilih Tanya lanjut dan tanya apa jadi kat dalam tu."
+      },
+      "fits": "probe",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "I've stopped already. This is the part where you ask me a question.",
+          "ms": "Saya dah berhenti dah. Ni bahagian awak kena tanya soalan."
+        },
+        "probe": {
+          "en": "You really want to know. Okay. I'll tell you exactly what happened.",
+          "ms": "Awak betul-betul nak tahu. Okay. Saya cerita apa sebenarnya jadi."
+        },
+        "share": {
+          "en": "Your family sounds different from mine. But ask me first, before I lose my nerve.",
+          "ms": "Family awak lain sikit dari family saya. Tapi tanya saya dulu, sebelum saya hilang berani."
+        },
+        "reassure": {
+          "en": "I know, I know, you won't laugh. So ask, lah.",
+          "ms": "Tahu, tahu, awak takkan gelak. Jadi tanya lah."
+        },
+        "voice": {
+          "en": "That's somebody else's day. Ask me about mine.",
+          "ms": "Tu hari orang lain. Tanyalah pasal hari saya."
+        }
+      }
+    },
+    {
+      "line": {
+        "en": "Wait. I've said so much and I know nothing about you. Fair is fair. Pick Share and tell me a bit about yourself.",
+        "ms": "Kejap. Saya dah cakap banyak, tapi saya tak tahu apa-apa pasal awak. Kena adil lah. Pilih Kongsi, cerita sikit pasal diri awak."
+      },
+      "fits": "share",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "Don't go quiet now! It's your turn to talk.",
+          "ms": "Jangan senyap pulak! Giliran awak cakap."
+        },
+        "probe": {
+          "en": "No more questions. I've answered plenty. You go.",
+          "ms": "Takde soalan lagi. Saya dah jawab banyak. Awak pulak."
+        },
+        "share": {
+          "en": "Okay. That helps. Now I'm not the only one who has said something.",
+          "ms": "Okay. Lega sikit. Sekarang bukan saya sorang je yang dah bercerita."
+        },
+        "reassure": {
+          "en": "I'm fine, really. I just want to hear something from you.",
+          "ms": "Saya okay, betul. Saya cuma nak dengar sesuatu dari awak."
+        },
+        "voice": {
+          "en": "Not somebody else's story. Yours.",
+          "ms": "Bukan cerita orang lain. Cerita awak."
+        }
+      }
+    }
+  ],
+  "politeAnswer": {
+    "en": "Voting? Yes, I voted. It was fine. Everybody votes, right? Oh, I think that's my bus. Nice talking to you.",
+    "ms": "Mengundi? Ya, dah undi. Okay je. Semua orang undi, kan? Eh, rasanya tu bas saya. Seronok borak dengan awak."
+  },
+  "realStory": {
+    "en": "Okay. I'll say it once, properly, and you can write it down. No name, okay. Here's what happened that day.",
+    "ms": "Okay. Saya cakap sekali, betul-betul, awak boleh tulis. Jangan letak nama, ah. Ni apa yang jadi hari tu."
+  }
+}

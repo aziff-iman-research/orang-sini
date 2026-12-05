@@ -1,0 +1,291 @@
+{
+  "tiles": {
+    "grass": 0,
+    "grass_tuft": 1,
+    "grass_flowers": 2,
+    "pavement": 3,
+    "pavement_brick": 4,
+    "dirt": 5,
+    "road": 6,
+    "road_line_h": 7,
+    "road_line_v": 8,
+    "road_edge_n": 9,
+    "road_edge_s": 10,
+    "crossing": 11,
+    "kerb_n": 12,
+    "kerb_s": 13,
+    "kerb_e": 14,
+    "kerb_w": 15,
+    "drain": 16,
+    "market_ground": 17,
+    "market_ground_line": 18,
+    "market_ground_litter": 19,
+    "market_ground_lit": 20,
+    "bus_bay": 21,
+    "bay_kerb": 22,
+    "corridor_floor": 23,
+    "steps": 24,
+    "tree_nw": 25,
+    "tree_ne": 26,
+    "tree_sw": 27,
+    "tree_se": 28,
+    "palm_nw": 29,
+    "palm_ne": 30,
+    "palm_mw": 31,
+    "palm_me": 32,
+    "palm_sw": 33,
+    "palm_se": 34,
+    "bush": 35,
+    "hibiscus": 36,
+    "pot_plant": 37,
+    "flower_bed": 38,
+    "awning_red_l": 39,
+    "awning_red_m": 40,
+    "awning_red_r": 41,
+    "awning_blue_l": 42,
+    "awning_blue_m": 43,
+    "awning_blue_r": 44,
+    "awning_green_l": 45,
+    "awning_green_m": 46,
+    "awning_green_r": 47,
+    "awning_yellow_l": 48,
+    "awning_yellow_m": 49,
+    "awning_yellow_r": 50,
+    "stall_left": 51,
+    "stall_right": 52,
+    "counter_satay": 53,
+    "counter_drinks": 54,
+    "counter_fruit": 55,
+    "counter_kuih": 56,
+    "counter_clothes": 57,
+    "lights_h": 58,
+    "lights_h_alt": 59,
+    "lights_pole_top": 60,
+    "lights_pole_base": 61,
+    "stool_red": 62,
+    "stool_blue": 63,
+    "table": 64,
+    "icebox": 65,
+    "gas_cylinder": 66,
+    "crate": 67,
+    "bin": 68,
+    "motorbike_l": 69,
+    "motorbike_r": 70,
+    "kiosk_sign_l": 71,
+    "kiosk_sign_m": 72,
+    "kiosk_sign_r": 73,
+    "kiosk_counter_l": 74,
+    "kiosk_counter_m": 75,
+    "kiosk_counter_r": 76,
+    "shelter_roof_l": 77,
+    "shelter_roof_m": 78,
+    "shelter_roof_r": 79,
+    "shelter_post_l": 80,
+    "shelter_post_r": 81,
+    "bench_l": 82,
+    "bench_r": 83,
+    "ticket_roof_l": 84,
+    "ticket_roof_r": 85,
+    "ticket_window_l": 86,
+    "ticket_window_r": 87,
+    "bus_stop_sign": 88,
+    "timetable": 89,
+    "bus_0_0": 90,
+    "bus_1_0": 91,
+    "bus_2_0": 92,
+    "bus_3_0": 93,
+    "bus_4_0": 94,
+    "bus_0_1": 95,
+    "bus_1_1": 96,
+    "bus_2_1": 97,
+    "bus_3_1": 98,
+    "bus_4_1": 99,
+    "bus_0_2": 100,
+    "bus_1_2": 101,
+    "bus_2_2": 102,
+    "bus_3_2": 103,
+    "bus_4_2": 104,
+    "roof_l": 105,
+    "roof_m": 106,
+    "roof_r": 107,
+    "roof_ridge": 108,
+    "roof_eave": 109,
+    "lecture_wall": 110,
+    "lecture_wall_l": 111,
+    "lecture_wall_r": 112,
+    "lecture_window": 113,
+    "lecture_column": 114,
+    "lecture_door_l": 115,
+    "lecture_door_r": 116,
+    "noticeboard_l": 117,
+    "noticeboard_r": 118,
+    "admissions_sign_l": 119,
+    "admissions_sign_r": 120,
+    "admissions_door_l": 121,
+    "admissions_door_r": 122,
+    "campus_sign_l": 123,
+    "campus_sign_r": 124,
+    "fence": 125,
+    "lamp_top": 126,
+    "lamp_base": 127,
+    "bicycle": 128,
+    "shop_upper_peach": 129,
+    "shop_lower_peach": 130,
+    "shop_upper_mint": 131,
+    "shop_lower_mint": 132,
+    "shop_upper_lilac": 133,
+    "shop_lower_lilac": 134,
+    "shop_upper_rose": 135,
+    "shop_lower_rose": 136
+  },
+  "sprites": {
+    "townsperson01": {
+      "row": 0
+    },
+    "townsperson02": {
+      "row": 1
+    },
+    "townsperson03": {
+      "row": 2
+    },
+    "townsperson04": {
+      "row": 3
+    },
+    "townsperson05": {
+      "row": 4
+    },
+    "townsperson06": {
+      "row": 5
+    },
+    "townsperson07": {
+      "row": 6
+    },
+    "townsperson08": {
+      "row": 7
+    },
+    "player0": {
+      "row": 8
+    },
+    "player1": {
+      "row": 9
+    },
+    "player2": {
+      "row": 10
+    },
+    "player3": {
+      "row": 11
+    }
+  },
+  "portraits": {
+    "townsperson01": 0,
+    "townsperson02": 1,
+    "townsperson03": 2,
+    "townsperson04": 3,
+    "townsperson05": 4,
+    "townsperson06": 5,
+    "townsperson07": 6,
+    "townsperson08": 7,
+    "player0": 8,
+    "player1": 9,
+    "player2": 10,
+    "player3": 11
+  },
+  "ui": {
+    "textbox": {
+      "x": 0,
+      "y": 0,
+      "w": 24,
+      "h": 24
+    },
+    "textbox_dark": {
+      "x": 26,
+      "y": 0,
+      "w": 24,
+      "h": 24
+    },
+    "namebox": {
+      "x": 52,
+      "y": 0,
+      "w": 24,
+      "h": 24
+    },
+    "bar_frame": {
+      "x": 0,
+      "y": 26,
+      "w": 52,
+      "h": 10
+    },
+    "bar_guard": {
+      "x": 54,
+      "y": 26,
+      "w": 52,
+      "h": 10
+    },
+    "bar_rapport": {
+      "x": 0,
+      "y": 38,
+      "w": 52,
+      "h": 10
+    },
+    "bar_patience": {
+      "x": 54,
+      "y": 38,
+      "w": 52,
+      "h": 10
+    },
+    "fill_guard": {
+      "x": 108,
+      "y": 38,
+      "w": 8,
+      "h": 6
+    },
+    "fill_rapport": {
+      "x": 118,
+      "y": 38,
+      "w": 8,
+      "h": 6
+    },
+    "fill_patience": {
+      "x": 0,
+      "y": 50,
+      "w": 8,
+      "h": 6
+    },
+    "cursor": {
+      "x": 10,
+      "y": 50,
+      "w": 8,
+      "h": 8
+    },
+    "more": {
+      "x": 20,
+      "y": 50,
+      "w": 8,
+      "h": 5
+    },
+    "speaker_on": {
+      "x": 30,
+      "y": 50,
+      "w": 16,
+      "h": 16
+    },
+    "speaker_off": {
+      "x": 48,
+      "y": 50,
+      "w": 16,
+      "h": 16
+    },
+    "notebook": {
+      "x": 66,
+      "y": 50,
+      "w": 16,
+      "h": 16
+    },
+    "other_side": {
+      "x": 84,
+      "y": 50,
+      "w": 16,
+      "h": 16
+    }
+  }
+}

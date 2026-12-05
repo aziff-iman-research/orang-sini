@@ -1,0 +1,109 @@
+{
+  "voiceId": "ok-ptptn-debt",
+  "guard": 6,
+  "patience": 7,
+  "opening": {
+    "en": "Order for Block C? No? Oh, you're the one going round asking people things. I've got ten minutes before my next run. This used to be my hostel, you know.",
+    "ms": "Order Blok C? Bukan? Oh, kau yang pusing-pusing tanya orang tu. Aku ada sepuluh minit sebelum run seterusnya. Dulu ni hostel aku, tau."
+  },
+  "beats": [
+    {
+      "line": {
+        "en": "Funny, standing here again. Give me a minute. I'm still finding the words. Once I get going, just let me go.",
+        "ms": "Pelik pulak, berdiri kat sini balik. Bagi aku seminit. Tengah cari ayat. Bila aku dah mula, biar je aku cakap."
+      },
+      "fits": "listen",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "Four years I lived in that block. Studied hard. Everybody said that was the way.",
+          "ms": "Empat tahun aku duduk blok tu. Belajar bersungguh. Semua orang kata itulah jalannya."
+        },
+        "probe": {
+          "en": "Straight to the questions, like filling in a form. Slow down. I only just stopped the bike.",
+          "ms": "Terus tanya, macam isi borang. Slow sikit. Aku baru je berhenti motor."
+        },
+        "share": {
+          "en": "Hold that thought. I was in the middle of one of mine, and now it's gone.",
+          "ms": "Simpan dulu. Aku tengah fikir satu benda tadi, sekarang dah hilang."
+        },
+        "reassure": {
+          "en": "I'm okay, boss. Not sad. I just haven't found the words yet.",
+          "ms": "Aku okay, boss. Tak sedih. Cuma belum jumpa ayat lagi."
+        },
+        "voice": {
+          "en": "Somebody else said so? Good for them. I haven't said mine yet.",
+          "ms": "Orang lain cakap macam tu? Baguslah untuk dia. Aku belum cakap aku punya."
+        }
+      }
+    },
+    {
+      "line": {
+        "en": "You, though. You came all this way with a notebook. Did somebody tell you too that studying was the sure way? I'd like to know I'm not talking to a wall.",
+        "ms": "Kau ni pulak. Datang jauh-jauh bawa buku nota. Ada orang cakap kat kau jugak ke yang belajar tu jalan paling pasti? Aku nak tahu aku bukan cakap dengan dinding."
+      },
+      "fits": "share",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "I asked you something, friend. Silence I can get from the noticeboard.",
+          "ms": "Aku tanya kau tu, kawan. Kalau nak senyap, papan kenyataan pun boleh bagi."
+        },
+        "probe": {
+          "en": "I ask you one thing and you answer with a question. That's not a conversation.",
+          "ms": "Aku tanya satu, kau jawab dengan soalan. Tu bukan borak namanya."
+        },
+        "share": {
+          "en": "So they told you the same thing. Okay. Then you'll understand what comes next.",
+          "ms": "Jadi diorang cakap benda sama kat kau. Okay. Kalau macam tu kau faham apa jadi lepas ni."
+        },
+        "reassure": {
+          "en": "Thanks, but I don't need comforting. I'd like to know who I'm talking to.",
+          "ms": "Terima kasih, tapi aku tak perlu dipujuk. Aku nak tahu aku cakap dengan siapa."
+        },
+        "voice": {
+          "en": "That's their life. I asked about yours.",
+          "ms": "Tu hidup dia. Aku tanya pasal kau."
+        }
+      }
+    },
+    {
+      "line": {
+        "en": "My younger cousin says he won't bother with college. He watches people online who say making videos is where the money is. My aunt wants me to talk sense into him. Me, in this shirt. Go on, ask me. Ask me what I'm supposed to tell him.",
+        "ms": "Sepupu aku yang muda tu kata tak payah masuk kolej. Dia tengok orang online cakap buat video tu yang banyak duit. Makcik aku suruh aku betulkan kepala dia. Aku, dengan baju ni. Tanyalah. Tanya aku apa yang aku patut cakap kat dia."
+      },
+      "fits": "probe",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "I've stopped. That was your opening. Ask.",
+          "ms": "Aku dah berhenti. Tu peluang kau. Tanya."
+        },
+        "probe": {
+          "en": "What do I tell him? Look at me. But let me say it properly.",
+          "ms": "Nak cakap apa kat dia? Tengoklah aku ni. Tapi biar aku cakap elok-elok."
+        },
+        "share": {
+          "en": "Nice story. But I left a question on the table and you stepped over it.",
+          "ms": "Cerita kau best. Tapi aku tinggal satu soalan atas meja, kau langkah je."
+        },
+        "reassure": {
+          "en": "Don't tell me it will be fine. Ask me the real question.",
+          "ms": "Jangan cakap semua akan okay. Tanya soalan yang betul."
+        },
+        "voice": {
+          "en": "Keep that one for later. Right now it's my cousin I'm thinking about.",
+          "ms": "Simpan tu untuk nanti. Sekarang aku tengah fikir pasal sepupu aku."
+        }
+      }
+    }
+  ],
+  "politeAnswer": {
+    "en": "College? It was good. Good friends, good memories. Can't complain, lah. Okay, my next order is in. Take care, ya.",
+    "ms": "Kolej? Best. Kawan baik, kenangan baik. Tak boleh complain lah. Okay, order aku dah masuk. Jaga diri, ya."
+  },
+  "realStory": {
+    "en": "I've got the scroll. I've got this job, paid by the trip, with not much to catch me if the bike goes down. So when my aunt asks what I told him, this is what I say.",
+    "ms": "Aku ada skrol. Aku ada kerja ni, bayar ikut trip, tak banyak yang nak sambut kalau motor jatuh. Jadi bila makcik aku tanya apa aku cakap kat dia, ni yang aku cakap."
+  }
+}

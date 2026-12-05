@@ -1,0 +1,141 @@
+{
+  "voiceId": "in-matriculation-quota",
+  "guard": 7,
+  "patience": 8,
+  "opening": {
+    "en": "Are you lost? Admissions closes at five. Oh. You're the one collecting what people say. I don't know. People write things down and nothing changes.",
+    "ms": "Awak sesat ke? Pejabat kemasukan tutup pukul lima. Oh. Awak yang kumpul apa orang cakap tu. Entahlah. Orang tulis macam-macam, tapi tak ada apa yang berubah."
+  },
+  "beats": [
+    {
+      "line": {
+        "en": "I'll say it once, and I'd rather not be interrupted. If you can stand there and hear it out, fine.",
+        "ms": "Saya cakap sekali je, dan saya tak suka dicelah. Kalau awak boleh berdiri dan dengar sampai habis, okay."
+      },
+      "fits": "listen",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "After SPM there was one door I wanted. It's subsidised, so my parents wouldn't have had to carry so much. It didn't open. So it was Form Six, the harder road.",
+          "ms": "Lepas SPM, ada satu pintu yang saya nak. Ia bersubsidi, jadi beban parents saya tak berat sangat. Pintu tu tak terbuka. Jadi saya ambil Tingkatan Enam, jalan yang lebih susah."
+        },
+        "probe": {
+          "en": "I said hear it out. I haven't told you anything yet and already you're digging.",
+          "ms": "Saya kata dengar sampai habis. Saya belum cerita apa-apa, awak dah mula korek."
+        },
+        "share": {
+          "en": "I'm sure that's interesting. But if I stop now, I won't start again.",
+          "ms": "Mesti menarik. Tapi kalau saya berhenti sekarang, saya takkan mula balik."
+        },
+        "reassure": {
+          "en": "Don't be kind to me yet. You don't know what it's about.",
+          "ms": "Jangan baik dengan saya dulu. Awak belum tahu cerita ni pasal apa."
+        },
+        "voice": {
+          "en": "I don't know them. Let me finish my own sentence first.",
+          "ms": "Saya tak kenal mereka. Biar saya habiskan ayat saya sendiri dulu."
+        }
+      }
+    },
+    {
+      "line": {
+        "en": "You know what I keep thinking about? The ones who finished and graduated. I've never heard how it turned out for any of them. You've been walking around this campus. Maybe you have.",
+        "ms": "Awak tahu apa yang saya selalu fikir? Mereka yang berjaya habis belajar dan grad tu. Saya tak pernah dengar akhirnya macam mana untuk mereka. Awak dah jalan satu kampus ni. Mungkin awak pernah dengar."
+      },
+      "fits": "voice",
+      "opensWith": [
+        "ok-ptptn-debt"
+      ],
+      "replies": {
+        "listen": {
+          "en": "I've finished talking. I asked what you've heard from other people.",
+          "ms": "Saya dah habis cakap. Saya tanya apa awak dengar dari orang lain."
+        },
+        "probe": {
+          "en": "You're asking me? I just said I don't know. That's the whole point.",
+          "ms": "Awak tanya saya? Saya baru kata saya tak tahu. Itulah masalahnya."
+        },
+        "share": {
+          "en": "That's about you. I was asking about them.",
+          "ms": "Tu pasal awak. Saya tanya pasal mereka."
+        },
+        "reassure": {
+          "en": "It's not comfort I'm after. I'd like to know what somebody else has said.",
+          "ms": "Saya bukan cari pujukan. Saya nak tahu apa orang lain cakap."
+        },
+        "voice": {
+          "en": "Somebody here told you that? Give me a second. Let me think about it.",
+          "ms": "Ada orang sini cakap macam tu kat awak? Bagi saya sekejap. Saya nak fikir."
+        }
+      }
+    },
+    {
+      "line": {
+        "en": "So that's what he said. Then finishing isn't the end of it either. It was never him I was angry with. Ask me what I'd change, if anybody up there ever asked.",
+        "ms": "Jadi itu yang dia cakap. Maknanya habis belajar pun bukan penghujungnya. Bukan dia yang saya marah. Tanya saya apa yang saya nak ubah, kalau ada orang atas yang pernah tanya."
+      },
+      "fits": "probe",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "That was me handing you a question. Take it.",
+          "ms": "Tadi saya hulur soalan kat awak. Ambillah."
+        },
+        "probe": {
+          "en": "Look at what a family earns. Give the places by need. Nobody has to lose theirs for that.",
+          "ms": "Tengok pendapatan keluarga. Beri tempat ikut keperluan. Tak ada sesiapa perlu hilang tempat dia untuk itu."
+        },
+        "share": {
+          "en": "Later. Ask me first, before I talk myself out of it.",
+          "ms": "Nanti. Tanya saya dulu, sebelum saya tak jadi cakap."
+        },
+        "reassure": {
+          "en": "I'm calm. Calm enough to answer, if you ask.",
+          "ms": "Saya tenang. Cukup tenang untuk jawab, kalau awak tanya."
+        },
+        "voice": {
+          "en": "No more borrowed words. Ask me for mine.",
+          "ms": "Cukup dengan kata-kata pinjaman. Tanya kata-kata saya."
+        }
+      }
+    },
+    {
+      "line": {
+        "en": "I've said too much. People hear this and think I begrudge somebody their place. Tell me that's not how it sounded.",
+        "ms": "Saya dah cakap terlalu banyak. Orang dengar benda ni, terus ingat saya dengki orang dapat tempat. Tolong cakap yang bunyinya tak macam tu."
+      },
+      "fits": "reassure",
+      "opensWith": [],
+      "replies": {
+        "listen": {
+          "en": "You've gone quiet. So it did sound that way.",
+          "ms": "Awak diam. Jadi memang bunyi macam tu lah."
+        },
+        "probe": {
+          "en": "No more questions. I asked you for one small thing.",
+          "ms": "Cukup dengan soalan. Saya minta satu benda kecil je."
+        },
+        "share": {
+          "en": "This isn't about your school days. I asked how mine sounded.",
+          "ms": "Ni bukan pasal zaman sekolah awak. Saya tanya bunyi cerita saya macam mana."
+        },
+        "reassure": {
+          "en": "Good. Because that was never it.",
+          "ms": "Bagus. Sebab memang bukan itu maksud saya."
+        },
+        "voice": {
+          "en": "I don't need another person's words now. I need yours.",
+          "ms": "Saya tak perlu kata-kata orang lain sekarang. Saya perlu kata-kata awak."
+        }
+      }
+    }
+  ],
+  "politeAnswer": {
+    "en": "It's a good college. I'm grateful to be here. That's all, really. Excuse me, the office is closing.",
+    "ms": "Kolej ni bagus. Saya bersyukur dapat belajar sini. Itu je, sebenarnya. Maaf, pejabat dah nak tutup."
+  },
+  "realStory": {
+    "en": "Fine. Write it down, then, the way it happened to me. And put his beside it. They belong on the same page.",
+    "ms": "Baiklah. Tulislah, macam mana ia berlaku pada saya. Dan letak cerita dia di sebelah. Dua-dua patut ada dalam halaman yang sama."
+  }
+}

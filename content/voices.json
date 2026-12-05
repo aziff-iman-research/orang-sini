@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ch-wrong-logo",
+    "bibleId": "ch-wrong-logo",
+    "report": "kosj-chinese",
+    "printedPage": 63,
+    "pdfPage": 63,
+    "section": "Chapter 5: Politics — 5.3 Points of Influence",
+    "quote": "I voted for the first time and made a mistake. I was going to vote for DAP, and I saw the wrong logo and voted wrong. I was so embarrassed. I didn’t fully understand what I was doing. My family does not talk about politics at all.",
+    "quoteLang": "en",
+    "quoteGloss": "Saya mengundi buat kali pertama dan membuat kesilapan. Saya hendak mengundi DAP, dan saya nampak logo yang salah dan tersalah undi. Saya sangat malu. Saya tidak faham sepenuhnya apa yang saya lakukan. Keluarga saya langsung tidak bercakap tentang politik.",
+    "framing": {
+      "en": "The report finds that family can be the first door into politics, through silence as well as speech. Voting had become an expected act of citizenship before this participant understood what she was doing.",
+      "ms": "Laporan ini mendapati bahawa keluarga boleh menjadi pintu pertama kepada politik, melalui sikap berdiam diri dan juga melalui perbualan. Mengundi telah menjadi satu tindakan kewarganegaraan yang diharapkan sebelum peserta ini memahami apa yang sedang dilakukannya."
+    },
+    "character": {
+      "name": "Hui Min",
+      "place": {
+        "en": "Bus station",
+        "ms": "Stesen bas"
+      },
+      "blurb": {
+        "en": "A student waiting for the bus home, with a first vote she has told nobody about.",
+        "ms": "Pelajar yang menunggu bas untuk pulang, dengan undi pertama yang belum diceritakan kepada sesiapa."
+      },
+      "sprite": "townsperson05",
+      "portrait": "townsperson05"
+    },
+    "hard": false,
+    "pairId": null
+  },
+  {
+    "id": "ok-ptptn-debt",
+    "bibleId": "ok-ptptn-debt",
+    "report": "orang-kita",
+    "printedPage": 16,
+    "pdfPage": 17,
+    "section": "Section 1: What Malay youths are worried about — Problem with the current education system",
+    "quote": "Anak muda tak percaya terhadap pendidikan kerana tak nampak kepentingannya. Tak kisah lah apa latar belakang seseorang—job market tak bagus, gaji tak baik mana pun. Akhirnya belia tersidai dengan hutang PTPTN.",
+    "quoteLang": "ms",
+    "quoteGloss": "Young people don't believe in education because they don't see its importance. No matter what a person's background is—the job market isn't good, and the pay isn't much good either. In the end, youths are left hanging with PTPTN debt.",
+    "framing": {
+      "en": "Many participants agreed that education needs reform because it does not meet today's economy. Some linked this to young people's disillusionment with further study; the report adds that some youths enter gig work that offers low social mobility and lacks comprehensive social protection.",
+      "ms": "Ramai peserta bersetuju bahawa pendidikan perlu direformasi kerana ia tidak sepadan dengan ekonomi hari ini. Sebahagian mengaitkannya dengan kekecewaan golongan muda terhadap pengajian lanjutan; laporan ini menambah bahawa ada belia yang menceburi kerja gig yang menawarkan mobiliti sosial yang rendah dan tidak mempunyai perlindungan sosial yang menyeluruh."
+    },
+    "character": {
+      "name": "Hafiz",
+      "place": {
+        "en": "Hostel noticeboard, college campus",
+        "ms": "Papan kenyataan asrama, kampus kolej"
+      },
+      "blurb": {
+        "en": "Graduated from this college. Now he brings food orders to the hostel he used to live in.",
+        "ms": "Lulusan kolej ini. Kini dia menghantar pesanan makanan ke asrama yang pernah didiaminya."
+      },
+      "sprite": "townsperson04",
+      "portrait": "townsperson04"
+    },
+    "hard": false,
+    "pairId": "in-matriculation-quota"
+  },
+  {
+    "id": "in-matriculation-quota",
+    "bibleId": "in-matriculation-quota",
+    "report": "kosj-indian",
+    "printedPage": 20,
+    "pdfPage": 20,
+    "section": "Chapter 2: The role of institutions and social structures — 2.1 Education",
+    "quote": "I applied for matriculation but didn't get it, while people with lower grades got in. It was very surprising for me. Even recently, friends of mine who got straight A+ couldn't get into matriculation, while those who are Malay get in easily just because of the quota system.",
+    "quoteLang": "en",
+    "quoteGloss": "Saya memohon matrikulasi tetapi tidak dapat, sedangkan orang yang grednya lebih rendah dapat masuk. Itu sangat mengejutkan bagi saya. Baru-baru ini pun, kawan-kawan saya yang dapat straight A+ tidak dapat masuk matrikulasi, sedangkan mereka yang Melayu masuk dengan mudah hanya kerana sistem kuota.",
+    "framing": {
+      "en": "The report describes the 90:10 matriculation quota, which the government says supports disadvantaged Bumiputera youths, as institutional discrimination that falls hardest on lower-income youths. It argues for places based on need, and notes that supporting disadvantaged youths does not take away from Bumiputera admissions.",
+      "ms": "Laporan ini menyifatkan kuota matrikulasi 90:10, yang menurut kerajaan bertujuan menyokong belia Bumiputera yang kurang bernasib baik, sebagai diskriminasi institusi yang paling membebankan belia berpendapatan rendah. Laporan ini menyarankan agar tempat diberikan berdasarkan keperluan, dan menyatakan bahawa menyokong belia yang kurang bernasib baik tidak mengurangkan kemasukan Bumiputera."
+    },
+    "character": {
+      "name": "Kavitha",
+      "place": {
+        "en": "Outside the admissions office, college campus",
+        "ms": "Di luar pejabat kemasukan, kampus kolej"
+      },
+      "blurb": {
+        "en": "Strong SPM results. She took the harder road here, through Form Six.",
+        "ms": "Keputusan SPM yang cemerlang. Dia sampai ke sini melalui jalan yang lebih susah, iaitu Tingkatan Enam."
+      },
+      "sprite": "townsperson03",
+      "portrait": "townsperson03"
+    },
+    "hard": true,
+    "pairId": "ok-ptptn-debt"
+  }
+]

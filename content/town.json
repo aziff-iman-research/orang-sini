@@ -1,0 +1,29 @@
+{
+  "name": {
+    "en": "Seri Singgah",
+    "ms": "Seri Singgah"
+  },
+  "npcs": [
+    {
+      "voiceId": "ch-wrong-logo",
+      "map": "slice",
+      "x": 8,
+      "y": 24,
+      "facing": "down"
+    },
+    {
+      "voiceId": "ok-ptptn-debt",
+      "map": "slice",
+      "x": 27,
+      "y": 8,
+      "facing": "down"
+    },
+    {
+      "voiceId": "in-matriculation-quota",
+      "map": "slice",
+      "x": 14,
+      "y": 7,
+      "facing": "down"
+    }
+  ]
+}
