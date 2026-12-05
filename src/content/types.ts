@@ -57,6 +57,8 @@ export interface World {
   people: (Spot & { facing: Facing; sprite: string; behind?: boolean })[];
   things: Spot[];                                        // the tile holds a visible object and blocks
   animals: (Spot & { sprite: string; roam: number })[];  // roam: tiles it may wander from x,y
+  /** Everyday things the fieldworker has a thought about. One id may cover several tiles. */
+  thoughts?: Spot[];
 }
 export interface Said { text: L10n; cite?: string }
 export interface Townsfolk {
@@ -91,4 +93,24 @@ export interface Story {
   writeup: Screen & { pick: L10n; filed: L10n };
   report: { title: L10n; intro: L10n; shared: L10n; apart: L10n };
   ending: { lines: L10n[] };
+}
+
+/** The id of the hostel stairs among the thoughts: once the report is in, they lead up to the roof. */
+export const STAIRS_ID = 'o-stairs';
+
+/** The small things beside the story, and what opens once the report is written. */
+export interface Extras {
+  thoughts: Record<string, L10n>;
+  /** One new line from each interviewee after the report, by voice id. */
+  goodbyes: Record<string, L10n>;
+  end: { title: L10n; safe: L10n; postcard: L10n[]; shelf: L10n };
+  errand: {
+    giver: string; ask: L10n[]; accept: L10n; waiting: L10n; thanks: L10n[]; after: L10n;
+    /** What each person says when their order arrives, by person id. */
+    takers: Record<string, L10n>;
+  };
+  friend: L10n;
+  rooftop: { title: L10n; body: L10n[] };
+  /** The goal line once the report is in. */
+  farewell: L10n;
 }

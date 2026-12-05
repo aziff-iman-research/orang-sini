@@ -1,6 +1,6 @@
 // Schema and rule checks for the game's content files. `npm run validate` runs this file.
 import {
-  COACH_KEYS, CONTACT_ID, type Screen, type Story, type BibleEntry, type Briefing, type Citation, type Coach, type InterviewScript, type L10n,
+  COACH_KEYS, CONTACT_ID, type Screen, type Story, type Extras, type BibleEntry, type Briefing, type Citation, type Coach, type InterviewScript, type L10n,
   type Move, type Said, type TownData, type Townsfolk, type Voice, type World,
 } from './types.ts';
 
@@ -17,12 +17,13 @@ export interface Content {
   townsfolk?: Townsfolk;
   citations?: Citation[];
   story?: Story;
+  extras?: Extras;
 }
 
 const blank = (s: unknown) => typeof s !== 'string' || s.trim() === '';
 
 /** Returns one message per problem; empty when the content is valid. */
-export function validateContent({ voices, interviews, town, bible, briefing, coach, world, townsfolk, story, citations = [] }: Content): string[] {
+export function validateContent({ voices, interviews, town, bible, briefing, coach, world, townsfolk, story, extras, citations = [] }: Content): string[] {
   const problems: string[] = [];
   const byId = new Map(voices.map((v) => [v.id, v]));
   const text = (where: string, field: string, value: L10n | undefined) => {
@@ -195,6 +196,34 @@ export function validateContent({ voices, interviews, town, bible, briefing, coa
     lines('story ending', 'lines', story.ending?.lines);
   }
 
+  if (extras) {
+    const lines = (where: string, list: L10n[] | undefined) => {
+      if (!list?.length) problems.push(`${where}: is empty`);
+      (list ?? []).forEach((l, i) => text(where, `[${i}]`, l));
+    };
+    const spots = new Set((world?.thoughts ?? []).map((s) => s.id));
+    for (const id of spots) text('extras thoughts', id, extras.thoughts?.[id]);
+    for (const id of Object.keys(extras.thoughts ?? {})) {
+      if (!spots.has(id)) problems.push(`extras thoughts: ${id} has words but is not placed`);
+    }
+    for (const v of voices) text('extras goodbyes', v.id, extras.goodbyes?.[v.id]);
+    for (const key of ['title', 'safe', 'shelf'] as const) text('extras end', key, extras.end?.[key]);
+    lines('extras end.postcard', extras.end?.postcard);
+    const e = extras.errand;
+    const people = new Set((world?.people ?? []).map((p) => p.id));
+    for (const id of [e?.giver, ...Object.keys(e?.takers ?? {})]) {
+      if (!id || !people.has(id)) problems.push(`extras errand: ${id} is nobody in town`);
+    }
+    lines('extras errand.ask', e?.ask);
+    lines('extras errand.thanks', e?.thanks);
+    for (const key of ['accept', 'waiting', 'after'] as const) text('extras errand', key, e?.[key]);
+    for (const [id, l] of Object.entries(e?.takers ?? {})) text('extras errand', id, l);
+    text('extras', 'friend', extras.friend);
+    text('extras rooftop', 'title', extras.rooftop?.title);
+    lines('extras rooftop.body', extras.rooftop?.body);
+    text('extras', 'farewell', extras.farewell);
+  }
+
   return problems;
 }
 
@@ -243,8 +272,9 @@ export async function validateRoot(root: string): Promise<string[]> {
   const world = read<World>('content/world.json', { doors: [], people: [], things: [], animals: [] });
   const townsfolk = read<Townsfolk>('content/townsfolk.json', { people: {}, things: {}, animals: {} });
   const citations = read<Citation[]>('content/citations.json', []);
+  const extras = existsSync(join(root, 'content/extras.json')) ? read<Extras>('content/extras.json', {} as Extras) : undefined;
   const story = existsSync(join(root, 'content/story.json')) ? read<Story>('content/story.json', {} as Story) : undefined;
-  return [...problems, ...validateContent({ voices, interviews, town, bible, briefing, coach, world, townsfolk, citations, story })];
+  return [...problems, ...validateContent({ voices, interviews, town, bible, briefing, coach, world, townsfolk, citations, story, extras })];
 }
 
 async function main(): Promise<void> {

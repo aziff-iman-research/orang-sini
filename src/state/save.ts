@@ -10,6 +10,8 @@ export interface SaveData {
   briefed?: boolean; coached?: boolean; voiceTaught?: boolean;
   /** The story: the contact met, themes picked per voice, the report written, voices when the lead last wrote. */
   met?: boolean; themes?: Record<string, string[]>; finished?: boolean; read?: number;
+  /** Animals patted, and the satay orders delivered once the errand is taken on. */
+  petted?: string[]; errand?: string[];
 }
 
 const NAME_LENGTH = 12;
@@ -39,6 +41,7 @@ function isSaveData(d: unknown): d is SaveData {
     && Number.isFinite(d.pos.x) && Number.isFinite(d.pos.y)
     && [d.briefed, d.coached, d.voiceTaught, d.met, d.finished].every((v) => v === undefined || typeof v === 'boolean')
     && (d.read === undefined || Number.isInteger(d.read))
+    && [d.petted, d.errand].every((v) => v === undefined || (Array.isArray(v) && v.every((id) => typeof id === 'string')))
     && (d.themes === undefined || (isRecord(d.themes) && Object.values(d.themes)
       .every((ids) => Array.isArray(ids) && ids.every((id) => typeof id === 'string'))));
 }

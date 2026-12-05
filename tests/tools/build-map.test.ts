@@ -195,3 +195,24 @@ describe('world.json', () => {
     for (const a of world.animals) expect(roam[a.sprite], a.id).toContain(a.roam);
   });
 });
+
+describe.each([...MAP_IDS])('thoughts on %s', (id) => {
+  const spots = on(world.thoughts ?? [], id);
+
+  test('each is a thing in the way, clear of people and notices, and can be stood beside', () => {
+    expect(spots.length).toBeGreaterThan(0);
+    const solid = solidGrid(mapOf(id));
+    const bodies: Point[] = [...on(world.people, id), ...on(world.things, id), ...interviews(id)];
+    for (const spot of spots) {
+      const m = mapOf(id);
+      expect(layerData(m, 'objects')[spot.y * m.width + spot.x] !== 0 || !open(id, spot), `${spot.id} ${spot.x},${spot.y}`).toBe(true);
+      expect(open(id, spot), `${spot.id} ${spot.x},${spot.y} can be walked over`).toBe(false);
+      expect(bodies.some((b) => same(b, spot)), `${spot.id} ${spot.x},${spot.y} is taken`).toBe(false);
+    }
+    for (const name of new Set(spots.map((s) => s.id))) {
+      const reachable = spots.filter((s) => s.id === name).some((spot) => DIRS.map((d) => step(spot, d))
+        .some((p) => !isDoor(id, p) && findPath(solid, [...bodies, ...on(world.doors, id)], spawnOf(mapOf(id)), p) !== null));
+      expect(reachable, name).toBe(true);
+    }
+  });
+});
