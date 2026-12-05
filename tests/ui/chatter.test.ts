@@ -55,3 +55,10 @@ test('something with nothing to say does not hold the player', () => {
   expect(root.querySelector('.chatter')).toBeNull();
   expect(closed).toBe(1);
 });
+
+test('an animal is titled by its kind', () => {
+  stop();
+  stop = mountChatter(root, { townsfolk: { ...townsfolk, animals: { 'a-cat-x': { line: l('purr') } } }, citations });
+  look('animal', 'a-cat-x');
+  expect(text(root, '.chatter h2')).toBe('A cat');
+});

@@ -87,6 +87,8 @@ export class TownScene extends Phaser.Scene {
     const things = WORLD.things.filter((t) => t.map === this.map).map((t): Target => ({ kind: 'thing', id: t.id, x: t.x, y: t.y }));
     this.standing = [...this.people, ...things];
     for (const a of WORLD.animals.filter((a) => a.map === this.map)) this.addAnimal(a, atlas);
+    // One asleep stays where it is, and is walked round like anything else.
+    this.standing.push(...this.animals.filter((a) => a.roam === 0));
 
     const spawn = spawnOf(data);
     const usable = saved.map === this.map && canEnter(this.solid, this.standing, saved.x, saved.y);
@@ -152,7 +154,20 @@ export class TownScene extends Phaser.Scene {
   }
 
   private targets(): Target[] {
-    return [...this.standing, ...this.animals.filter((a) => !a.busy)];
+    return [...this.standing, ...this.animals.filter((a) => a.roam > 0 && !a.busy)];
+  }
+
+  /** An animal underfoot gets out of the way: to any free tile near, or past the player if cornered. */
+  private shoo(from: Point, to: Point): void {
+    for (const animal of this.animals) {
+      if (animal.x !== to.x || animal.y !== to.y) continue;
+      const free = DIRS.map((d) => ({ d, at: step(animal, d) })).find(({ at }) =>
+        (at.x !== from.x || at.y !== from.y)
+        && canEnter(this.solid, [...this.standing, ...this.animals, ...this.doors], at.x, at.y));
+      this.tweens.killTweensOf(animal.body);
+      if (free) this.move(animal, free.at, free.d, STEP_MS);
+      else this.move(animal, from, dirTo(animal, from) ?? 'left', STEP_MS);
+    }
   }
 
   private drawMap(): void {
@@ -251,6 +266,7 @@ export class TownScene extends Phaser.Scene {
       return;
     }
     this.walking = true;
+    this.shoo(this.pos, next);
     this.pos = next;
     this.remember();
     this.shade();

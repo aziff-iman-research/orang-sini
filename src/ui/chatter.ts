@@ -5,7 +5,11 @@ import { t } from '../i18n/i18n.ts';
 import { openDialog } from './dialog.ts';
 import { h } from './dom.ts';
 import { REPORT_TITLES } from './reports.ts';
-import { say } from './words.ts';
+import { say, type Word } from './words.ts';
+
+/** An animal is named by its kind, which its id carries: a-cat-stall, a-mynah-2. */
+const ANIMAL: Record<string, Word> = { cat: 'ui.cat', dog: 'ui.dog', chicken: 'ui.chicken', mynah: 'ui.mynah' };
+const kindOf = (id: string): Word | undefined => ANIMAL[id.split('-')[1] ?? ''];
 
 export interface TownTalk { townsfolk: Townsfolk; citations: Citation[] }
 export type Look = { kind: 'person' | 'thing' | 'animal'; id: string };
@@ -27,7 +31,12 @@ export function openLook(root: HTMLElement, { kind, id }: Look, { townsfolk, cit
   openDialog(root, {
     className: `chatter ${kind}`,
     onClose,
-    title: () => (person ? t(person.name) : thing ? t(thing.title) : '…'),
+    title: () => {
+      if (person) return t(person.name);
+      if (thing) return t(thing.title);
+      const word = kindOf(id);
+      return word ? say(word) : '…';
+    },
     body: () => (animal ? [h('p', {}, t(animal.line))] : (person?.lines ?? thing!.body).map((line) => paragraph(line, citations))),
   });
   return true;

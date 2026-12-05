@@ -36,7 +36,7 @@
       "name": { "en": "Final-year hostel senior", "ms": "Senior asrama tahun akhir" },
       "lines": [
         { "text": { "en": "New here? Third floor has the good water pressure. You didn't hear that from me.", "ms": "Baru masuk? Tingkat tiga air dia laju. Tapi bukan aku yang cakap, okay." } },
-        { "text": { "en": "Share a dorm long enough and you make close friends across race. I did. But living side by side doesn't make racism go away. You can still meet it outside your own circle.", "ms": "Kongsi dorm cukup lama, kau akan dapat kawan rapat lain bangsa. Aku pun macam tu. Tapi tinggal bersebelahan tak buat perkauman hilang. Kat luar lingkungan sendiri, kau masih boleh terkena." }, "cite": "in-shared-dorms" },
+        { "text": { "en": "Share a dorm long enough and you can make close friends across race. I did. But living side by side doesn't make racism go away. You can still meet it outside your own circle.", "ms": "Kongsi dorm cukup lama, kau boleh dapat kawan rapat lain bangsa. Aku pun macam tu. Tapi tinggal bersebelahan tak buat perkauman hilang. Kat luar lingkungan sendiri, kau masih boleh terkena." }, "cite": "in-shared-dorms" },
         { "text": { "en": "My old roommate still sends me photos of his mother's cooking. It's a kind of bullying, honestly.", "ms": "Bekas roommate aku masih hantar gambar masakan mak dia. Ni dah kira buli, sebenarnya." } }
       ]
     },
@@ -44,7 +44,7 @@
       "name": { "en": "Dancer on the way to class", "ms": "Penari nak ke kelas" },
       "lines": [
         { "text": { "en": "Can't stay long, class starts at eight. Come late and Teacher gives you extra warm-ups.", "ms": "Tak boleh lama, kelas mula pukul lapan. Datang lambat, Cikgu tambah warm-up." } },
-        { "text": { "en": "At our dance school we learn Indian, Malay and Chinese dances. It gives us discipline and somewhere to belong, and we get to know other cultures. Schools like ours are rare.", "ms": "Kat sekolah tari kami, kami belajar tarian India, Melayu dan Cina. Dari situ kami dapat disiplin, rasa diterima, dan kenal budaya lain. Sekolah macam kami ni jarang ada." }, "cite": "in-all-multiracial-dances" },
+        { "text": { "en": "Our teacher puts Indian, Malay and Chinese dances on one timetable. I come for the discipline and for somewhere to belong, and I've got to know other cultures. A school like this is rare.", "ms": "Cikgu kami susun tarian India, Melayu dan Cina dalam satu jadual. Saya datang sebab disiplin dan rasa diterima, lagi pun dapat kenal budaya lain. Sekolah macam ni jarang ada." }, "cite": "in-all-multiracial-dances" },
         { "text": { "en": "Ask me to show you a step one day. Not here. The satay man needs the space.", "ms": "Nanti satu hari, minta saya tunjuk satu langkah. Bukan kat sini. Pakcik satay tu perlukan tempat." } }
       ]
     }
@@ -62,7 +62,7 @@
       "title": { "en": "Display phone at the repair kiosk", "ms": "Telefon pameran di kiosk baiki" },
       "body": [
         { "text": { "en": "A demo phone plays a feed on loop. A few seconds of somebody shouting, then a share count climbing. A long video explaining the same issue scrolls past, hardly touched.", "ms": "Telefon contoh memainkan feed berulang-ulang. Beberapa saat orang menjerit, lepas tu kiraan share naik mencanak. Video panjang yang menerangkan isu sama lalu begitu saja, hampir tak disentuh." } },
-        { "text": { "en": "A sticker on the glass: some young people in a study of Malay youths said video holds them best. One noticed that short clips that stir feeling spread more easily than explanations.", "ms": "Pelekat pada kaca: ada anak muda dalam kajian belia Melayu kata video paling memikat mereka. Seorang perasan klip pendek yang mengusik perasaan lebih laju merebak daripada penerangan." }, "cite": "ok-sentiment-goes-viral" },
+        { "text": { "en": "A sticker on the glass: some young people in a study of Malay youths said video is more appealing. One noticed that short clips that stir feeling spread more easily than explanations.", "ms": "Pelekat pada kaca: ada anak muda dalam kajian belia Melayu kata video lebih menarik. Seorang perasan klip pendek yang mengusik perasaan lebih laju merebak daripada penerangan." }, "cite": "ok-sentiment-goes-viral" },
         { "text": { "en": "Smaller sticker: \"Cracked screens fixed while you wait. Please do not feed the demo phone.\"", "ms": "Pelekat lebih kecil: \"Skrin retak dibaiki, boleh tunggu. Tolong jangan bagi makan telefon contoh.\"" } }
       ]
     },
@@ -108,15 +108,15 @@
       "title": { "en": "A note left under a saucer", "ms": "Nota di bawah piring" },
       "body": [
         { "text": { "en": "A page from an exercise book, folded once. Whoever sat here has paid and gone.", "ms": "Sehelai kertas buku latihan, berlipat sekali. Sesiapa yang duduk di sini dah bayar dan pergi." } },
-        { "text": { "en": "\"Asked my parents about the election. They said they have had enough of hoping. I get my politics from them more than from my friends. I think I got the weariness from them too.\"", "ms": "\"Tanya mak ayah pasal pilihan raya. Diorang kata dah penat berharap. Politik aku lebih banyak datang dari diorang berbanding kawan-kawan. Rasanya penat tu pun aku dapat dari diorang.\"" }, "cite": "in-parents-tired" },
-        { "text": { "en": "Below, in different ink: \"Mine too. I'm still going to ask them again.\"", "ms": "Di bawahnya, dakwat lain: \"Aku pun sama. Tapi aku tetap nak tanya diorang lagi.\"" } }
+        { "text": { "en": "Study notes in neat pencil: in one study of Indian youths, parents shaped young people's politics more than friends did, and the parents' tiredness with politics was handed down too.", "ms": "Nota belajar, tulisan pensel kemas: dalam satu kajian belia India, politik anak muda lebih dibentuk oleh ibu bapa berbanding kawan, dan rasa penat ibu bapa terhadap politik turut diwarisi." }, "cite": "in-parents-tired" },
+        { "text": { "en": "Below, in different ink: \"Sounds like my house. I'm still going to ask them again.\"", "ms": "Di bawahnya, dakwat lain: \"Macam rumah aku. Tapi aku tetap nak tanya diorang lagi.\"" } }
       ]
     },
     "t-court-signup": {
       "title": { "en": "Court sign-up sheet", "ms": "Borang daftar gelanggang" },
       "body": [
         { "text": { "en": "EVENING GAMES. Write your name and come. No trials, and nobody will ask about your grades. Bring water.", "ms": "PERLAWANAN PETANG. Tulis nama, terus datang. Tiada saringan, tak ada siapa tanya pasal gred. Bawa air." } },
-        { "text": { "en": "Printed at the bottom: sport gives young people a place to belong, including those who struggle in class. But it needs courts and mentors, and not every young person gets them.", "ms": "Dicetak di bawah: sukan memberi anak muda tempat untuk rasa diterima, termasuk yang bergelut dalam kelas. Tapi ia perlukan gelanggang dan mentor, dan bukan semua anak muda dapat." }, "cite": "in-sports-fit-in" },
+        { "text": { "en": "Printed at the bottom: in one study of Indian youths, sport gave a place to belong, including for those who struggle in class. But it needs courts and mentors, and not every young person gets them.", "ms": "Dicetak di bawah: dalam satu kajian belia India, sukan memberi tempat untuk rasa diterima, termasuk yang bergelut dalam kelas. Tapi ia perlukan gelanggang dan mentor, dan bukan semua anak muda dapat." }, "cite": "in-sports-fit-in" },
         { "text": { "en": "Nine names so far. The tenth line says \"coach wanted\" with three question marks.", "ms": "Sembilan nama setakat ini. Baris kesepuluh tertulis \"jurulatih dicari\" dengan tiga tanda soal." } }
       ]
     },
