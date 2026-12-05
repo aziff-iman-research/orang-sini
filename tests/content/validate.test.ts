@@ -32,10 +32,12 @@ function interview(voiceId: string): InterviewScript {
     fits: 'listen' as const,
     opensWith: [] as string[],
     replies: { listen: l('a'), probe: l('b'), share: l('c'), reassure: l('d'), voice: l('e') },
+    says: { listen: l('f'), probe: l('g'), share: l('h'), reassure: l('i'), voice: l('j') },
+    note: l('note'),
   });
   return {
     voiceId, guard: 6, patience: 7,
-    opening: l('opening'), beats: [beat(), beat(), beat()],
+    opening: l('opening'), consent: { ask: l('ask'), answer: l('answer') }, beats: [beat(), beat(), beat()],
     politeAnswer: l('polite'), realStory: l('story'),
   };
 }
@@ -193,6 +195,8 @@ test('reads content files from disk', async () => {
     'content/interviews/v-b.json': c.interviews[1],
     'content/town.json': c.town,
     'content/bible/bible.json': c.bible,
+    'content/briefing.json': briefing(),
+    'content/coach.json': coach(),
   });
   expect(await validateRoot(dir)).toEqual([]);
 });
@@ -201,4 +205,30 @@ test('reports missing and unparseable files instead of throwing', async () => {
   const out = await validateRoot(tree({ 'content/voices.json': 'not json' }));
   expect(out).toEqual(mentions(/voices\.json.*JSON/));
   expect(out).toEqual(mentions(/town\.json.*missing/));
+});
+
+const coachKeys = ['from', 'consent', 'bars', 'cue', 'listen', 'probe', 'share', 'reassure', 'voice', 'won', 'lost'] as const;
+const coach = () => Object.fromEntries(coachKeys.map((k) => [k, l(k)])) as Record<(typeof coachKeys)[number], L10n>;
+const briefing = () => ({ pages: [{ id: 'who', title: l('t'), body: [l('b')], sources: [] }] });
+
+test('the conversation needs the player\'s lines, a field note and the consent exchange', () => {
+  expect(problems((c) => { delete (c.interviews[0]!.beats[0]!.says as Partial<Record<string, L10n>>).share; }))
+    .toEqual(mentions(/interview v-a.*says\.share/));
+  expect(problems((c) => { c.interviews[0]!.beats[1]!.note.ms = ''; })).toEqual(mentions(/interview v-a.*note\.ms/));
+  expect(problems((c) => { c.interviews[0]!.consent.ask.en = ' '; })).toEqual(mentions(/interview v-a.*consent\.ask\.en/));
+});
+
+test('bringing up a voice never names who it came from', () => {
+  expect(problems((c) => { c.interviews[0]!.beats[0]!.says.voice = l('MEI told me something'); }))
+    .toEqual(mentions(/interview v-a.*says\.voice\.en names Mei/));
+  expect(problems((c) => { c.interviews[0]!.beats[0]!.says.voice = l('Meiliza is not a match'); })).toEqual([]);
+});
+
+test('the briefing and the coach must be complete in both languages', () => {
+  expect(validateContent({ ...fixture(), briefing: briefing(), coach: coach() })).toEqual([]);
+  const noMs = briefing(); noMs.pages[0]!.body[0]!.ms = '';
+  expect(validateContent({ ...fixture(), briefing: noMs })).toEqual(mentions(/briefing page who: body\[0\]\.ms/));
+  expect(validateContent({ ...fixture(), briefing: { pages: [] } })).toEqual(mentions(/briefing: has no pages/));
+  const short = coach() as Partial<Record<string, L10n>>; delete short.bars;
+  expect(validateContent({ ...fixture(), coach: short as ReturnType<typeof coach> })).toEqual(mentions(/coach: bars\.en/));
 });

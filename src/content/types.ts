@@ -26,13 +26,25 @@ export interface Beat {
   fits: Move;
   opensWith: string[];                 // voice ids that fit when fits === 'voice'
   replies: Record<Move, L10n>;         // the character's reply to each move
+  says: Record<Move, L10n>;            // what the player says when picking each move here
+  note: L10n;                          // field note: what the person seems to need
 }
 export interface InterviewScript {
   voiceId: string; guard: number; patience: number;
-  opening: L10n; beats: Beat[];        // at least 3
+  opening: L10n;
+  consent: { ask: L10n; answer: L10n }; // the player explains the study; the person agrees
+  beats: Beat[];                       // at least 3
   politeAnswer: L10n; realStory: L10n;
 }
 export interface TownData {
   name: L10n;
   npcs: { voiceId: string; map: string; x: number; y: number; facing: 'up'|'down'|'left'|'right' }[];
 }
+export interface Briefing {
+  pages: {
+    id: string; title: L10n; body: L10n[];
+    sources: { report: ReportId; printedPage: number; pdfPage: number }[];
+  }[];
+}
+export const COACH_KEYS = ['from', 'consent', 'bars', 'cue', 'listen', 'probe', 'share', 'reassure', 'voice', 'won', 'lost'] as const;
+export type Coach = Record<(typeof COACH_KEYS)[number], L10n>;

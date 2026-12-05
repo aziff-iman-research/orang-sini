@@ -6,6 +6,8 @@ export const SAVE_KEY = 'orang-sini-save', SAVE_VERSION = 1;
 export interface SaveData {
   version: 1; name: string; look: number; lang: Lang; sound: boolean;
   held: string[]; attempted: Record<string, number>; pos: { map: string; x: number; y: number };
+  /** Added after the first release, so a save may lack them. */
+  briefed?: boolean; coached?: boolean; voiceTaught?: boolean;
 }
 
 const NAME_LENGTH = 12;
@@ -32,7 +34,8 @@ function isSaveData(d: unknown): d is SaveData {
     && Array.isArray(d.held) && d.held.every((id) => typeof id === 'string')
     && isRecord(d.attempted) && Object.values(d.attempted).every(Number.isFinite)
     && isRecord(d.pos) && typeof d.pos.map === 'string'
-    && Number.isFinite(d.pos.x) && Number.isFinite(d.pos.y);
+    && Number.isFinite(d.pos.x) && Number.isFinite(d.pos.y)
+    && [d.briefed, d.coached, d.voiceTaught].every((v) => v === undefined || typeof v === 'boolean');
 }
 
 /** Null when there is no save or it cannot be used. Never throws. */

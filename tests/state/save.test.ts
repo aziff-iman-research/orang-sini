@@ -97,3 +97,15 @@ test('emoji are counted as whole code points', () => {
   expect(Array.from(name)).toHaveLength(12);
   expect(name).toBe('😀'.repeat(12));
 });
+
+test('a save from before the briefing and coaching still loads', () => {
+  const old = JSON.stringify({ version: 1, name: 'A', look: 0, lang: 'en', sound: false, held: ['x'], attempted: {}, pos: { map: 'slice', x: 1, y: 1 } });
+  expect(load({ getItem: () => old } as unknown as Storage)?.held).toEqual(['x']);
+});
+
+test.each(['briefed', 'coached', 'voiceTaught'])('%s, when present, must be true or false', (key) => {
+  const good = JSON.stringify({ ...newSave('en'), [key]: true });
+  const bad = JSON.stringify({ ...newSave('en'), [key]: 'yes' });
+  expect(load({ getItem: () => good } as unknown as Storage)).not.toBeNull();
+  expect(load({ getItem: () => bad } as unknown as Storage)).toBeNull();
+});

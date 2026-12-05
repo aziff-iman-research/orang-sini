@@ -1,5 +1,5 @@
 // Schema and rule checks for the game's content files. `npm run validate` runs this file.
-import type { BibleEntry, InterviewScript, L10n, Move, TownData, Voice } from './types.ts';
+import { COACH_KEYS, type BibleEntry, type Briefing, type Coach, type InterviewScript, type L10n, type Move, type TownData, type Voice } from './types.ts';
 
 const MOVES: Move[] = ['listen', 'probe', 'share', 'reassure', 'voice'];
 
@@ -8,12 +8,14 @@ export interface Content {
   interviews: InterviewScript[];
   town: TownData;
   bible: BibleEntry[];
+  briefing?: Briefing;
+  coach?: Coach;
 }
 
 const blank = (s: unknown) => typeof s !== 'string' || s.trim() === '';
 
 /** Returns one message per problem; empty when the content is valid. */
-export function validateContent({ voices, interviews, town, bible }: Content): string[] {
+export function validateContent({ voices, interviews, town, bible, briefing, coach }: Content): string[] {
   const problems: string[] = [];
   const byId = new Map(voices.map((v) => [v.id, v]));
   const text = (where: string, field: string, value: L10n | undefined) => {
@@ -54,13 +56,28 @@ export function validateContent({ voices, interviews, town, bible }: Content): s
     if (!(s.guard >= 4 && s.guard <= 7)) problems.push(`${where}: guard must be 4 to 7`);
     if (!(s.patience >= 6 && s.patience <= 8)) problems.push(`${where}: patience must be 6 to 8`);
     text(where, 'opening', s.opening);
+    text(where, 'consent.ask', s.consent?.ask);
+    text(where, 'consent.answer', s.consent?.answer);
     text(where, 'politeAnswer', s.politeAnswer);
     text(where, 'realStory', s.realStory);
 
     beats.forEach((beat, i) => {
       const field = `beats[${i}]`;
       text(where, `${field}.line`, beat.line);
-      for (const move of MOVES) text(where, `${field}.replies.${move}`, beat.replies?.[move]);
+      text(where, `${field}.note`, beat.note);
+      for (const move of MOVES) {
+        text(where, `${field}.replies.${move}`, beat.replies?.[move]);
+        text(where, `${field}.says.${move}`, beat.says?.[move]);
+      }
+      // Identities stay confidential: a borrowed voice is never named aloud.
+      for (const lang of ['en', 'ms'] as const) {
+        for (const { character } of voices) {
+          const named = new RegExp(`(?<!\\p{L})${character.name}(?!\\p{L})`, 'iu');
+          if (named.test(beat.says?.voice?.[lang] ?? '')) {
+            problems.push(`${where}: ${field}.says.voice.${lang} names ${character.name}`);
+          }
+        }
+      }
       if (!MOVES.includes(beat.fits)) problems.push(`${where}: ${field}.fits is not a move`);
       const opensWith = beat.opensWith ?? [];
       if (beat.fits === 'voice' && opensWith.length === 0) {
@@ -71,6 +88,17 @@ export function validateContent({ voices, interviews, town, bible }: Content): s
       }
     });
   }
+
+  if (briefing) {
+    if (!briefing.pages?.length) problems.push('briefing: has no pages');
+    for (const page of briefing.pages ?? []) {
+      const where = `briefing page ${page.id}`;
+      text(where, 'title', page.title);
+      if (!page.body?.length) problems.push(`${where}: has no body`);
+      (page.body ?? []).forEach((para, i) => text(where, `body[${i}]`, para));
+    }
+  }
+  if (coach) for (const key of COACH_KEYS) text('coach', key, coach[key]);
 
   text('town', 'name', town.name);
   for (const npc of town.npcs ?? []) {
@@ -120,7 +148,9 @@ export async function validateRoot(root: string): Promise<string[]> {
   });
   const town = read<TownData>('content/town.json', { name: { en: '-', ms: '-' }, npcs: [] });
   const bible = read<BibleEntry[]>('content/bible/bible.json', []);
-  return [...problems, ...validateContent({ voices, interviews, town, bible })];
+  const briefing = read<Briefing>('content/briefing.json', { pages: [] });
+  const coach = read<Coach>('content/coach.json', {} as Coach);
+  return [...problems, ...validateContent({ voices, interviews, town, bible, briefing, coach })];
 }
 
 async function main(): Promise<void> {
