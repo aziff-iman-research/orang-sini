@@ -160,6 +160,10 @@ for (const { width, height, touch } of SIZES) {
       await fits(page);
       await allMovesInView(page);
       await expect(page.locator('.field .cue'), 'what to notice stays on screen').toBeInViewport({ ratio: 1 });
+      await expect.poll(() => page.locator('.interview .chat').evaluate((chat) => {
+        const last = chat.lastElementChild!.getBoundingClientRect(), box = chat.getBoundingClientRect();
+        return last.top >= box.top - 1 && (last.bottom <= box.bottom + 1 || last.top <= box.top + 24);
+      }), { message: 'the line being answered is in view once the notes are read' }).toBe(true);
     });
   });
 }

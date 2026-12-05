@@ -147,7 +147,12 @@ export function openInterview(
         menu.replaceChildren(button(say('chat.consent'), 'consent primary', explain));
       } else if (lessons.more()) {
         menu.className = 'menu ended';
-        menu.replaceChildren(button(say('briefing.next'), 'tip primary', () => { lessons.next(); draw(undefined, false); }));
+        menu.replaceChildren(button(say('briefing.next'), 'tip primary', () => {
+          lessons.next();
+          draw(undefined, false);
+          // The next note may be longer, or the moves taller than one button: look again at what is being answered.
+          showFrom(chat, chat.children[shownFrom] as HTMLElement | undefined);
+        }));
       } else if (choosing) {
         menu.className = 'menu choosing';
         menu.replaceChildren(
@@ -200,7 +205,9 @@ export function openInterview(
      * Redraws everything from the state. `from` marks where the newest exchange starts; when something
      * new has been said the last line is typed out and that exchange is brought into view.
      */
+    let shownFrom = 0;
     const draw = (from: number | undefined, spoken: boolean) => {
+      if (from !== undefined) shownFrom = from;
       const focused = menu.contains(document.activeElement) ? document.activeElement!.getAttribute('data-move') : null;
       const hadFocus = menu.contains(document.activeElement);
       const scrolled = chat.scrollTop;

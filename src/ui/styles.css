@@ -262,6 +262,18 @@ button.lang span:not(.on) { opacity: .65; }
 .notice.contact, .notice.message { bottom: 4px; max-height: calc(100dvh - 28px); }
 .contact .dialog-body p + p, .message .dialog-body p + p, .ending p + p { margin-top: 8px; }
 
+/* On the narrowest phones the header gives up the small portrait so the name keeps one line, and the
+   team lead's reply on the report takes the full width. */
+@media (max-width: 360px) {
+  .interview header { gap: 5px; }
+  .interview header .portrait { display: none; }
+  .interview header .namebox { padding-inline: 6px; }
+  .interview header .leave { padding-inline: 5px; font-size: 11px; }
+  .interview header button.lang { min-width: 62px; padding-inline: 3px; }
+  .ending { display: block; }
+  .ending .portrait { float: left; margin: 0 8px 4px 0; }
+}
+
 /* ---------------------------------------------------------------- title */
 
 .title { position: fixed; inset: 20px 0 0; z-index: 30; display: flex; overflow-y: auto; padding: 8px; background: var(--ink); }
