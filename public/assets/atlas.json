@@ -136,7 +136,110 @@
     "shop_upper_lilac": 133,
     "shop_lower_lilac": 134,
     "shop_upper_rose": 135,
-    "shop_lower_rose": 136
+    "shop_lower_rose": 136,
+    "kopi_sign_l": 137,
+    "kopi_sign_r": 138,
+    "kopi_front": 139,
+    "kopi_door": 140,
+    "hostel_sign_l": 141,
+    "hostel_sign_r": 142,
+    "hostel_door_l": 143,
+    "hostel_door_r": 144,
+    "hall_board": 145,
+    "kiosk_screen": 146,
+    "stall_sign": 147,
+    "court_signup": 148,
+    "ball": 149,
+    "floor_kopi": 150,
+    "floor_hostel": 151,
+    "floor_office": 152,
+    "exit_mat": 153,
+    "wall_w": 154,
+    "wall_e": 155,
+    "wall_s": 156,
+    "wall_sw": 157,
+    "wall_se": 158,
+    "wall_kopi_top": 159,
+    "wall_kopi": 160,
+    "wall_hostel_top": 161,
+    "wall_hostel": 162,
+    "wall_office_top": 163,
+    "wall_office": 164,
+    "window_kopi_nw": 165,
+    "window_kopi_ne": 166,
+    "window_kopi_sw": 167,
+    "window_kopi_se": 168,
+    "window_hostel_nw": 169,
+    "window_hostel_ne": 170,
+    "window_hostel_sw": 171,
+    "window_hostel_se": 172,
+    "window_office_nw": 173,
+    "window_office_ne": 174,
+    "window_office_sw": 175,
+    "window_office_se": 176,
+    "menu_nw": 177,
+    "menu_n": 178,
+    "menu_ne": 179,
+    "menu_sw": 180,
+    "menu_s": 181,
+    "menu_se": 182,
+    "clock_top": 183,
+    "clock_bottom": 184,
+    "festival_top": 185,
+    "festival_bottom": 186,
+    "cupshelf_top": 187,
+    "cupshelf_bottom": 188,
+    "bar_urn": 189,
+    "bar_cups": 190,
+    "bar_jars": 191,
+    "bar_plain": 192,
+    "bar_end": 193,
+    "marble_table": 194,
+    "marble_table_cups": 195,
+    "marble_table_paper": 196,
+    "marble_table_note": 197,
+    "wood_stool": 198,
+    "cooler_top": 199,
+    "cooler_bottom": 200,
+    "bottle_crate": 201,
+    "lobby_board_top": 202,
+    "lobby_board_bottom": 203,
+    "stairs_nw": 204,
+    "stairs_ne": 205,
+    "stairs_w": 206,
+    "stairs_e": 207,
+    "stairs_sw": 208,
+    "stairs_se": 209,
+    "sofa_l": 210,
+    "sofa_m": 211,
+    "sofa_r": 212,
+    "low_table": 213,
+    "long_table_l": 214,
+    "long_table_m": 215,
+    "long_table_r": 216,
+    "form_l": 217,
+    "form_m": 218,
+    "form_r": 219,
+    "snack_top": 220,
+    "snack_bottom": 221,
+    "hatch_nw": 222,
+    "hatch_n": 223,
+    "hatch_ne": 224,
+    "hatch_sw": 225,
+    "hatch_s": 226,
+    "hatch_se": 227,
+    "board_office_top": 228,
+    "board_office_bottom": 229,
+    "desk": 230,
+    "desk_files": 231,
+    "desk_screen": 232,
+    "desk_window": 233,
+    "queue_chair": 234,
+    "queue_post": 235,
+    "pamphlet_rack": 236,
+    "number_machine": 237,
+    "cabinet_top": 238,
+    "cabinet_bottom": 239
   },
   "sprites": {
     "townsperson01": {
@@ -163,17 +266,20 @@
     "townsperson08": {
       "row": 7
     },
-    "player0": {
+    "townsperson09": {
       "row": 8
     },
-    "player1": {
+    "player0": {
       "row": 9
     },
-    "player2": {
+    "player1": {
       "row": 10
     },
-    "player3": {
+    "player2": {
       "row": 11
+    },
+    "player3": {
+      "row": 12
     }
   },
   "portraits": {
@@ -185,10 +291,11 @@
     "townsperson06": 5,
     "townsperson07": 6,
     "townsperson08": 7,
-    "player0": 8,
-    "player1": 9,
-    "player2": 10,
-    "player3": 11
+    "townsperson09": 8,
+    "player0": 9,
+    "player1": 10,
+    "player2": 11,
+    "player3": 12
   },
   "ui": {
     "textbox": {
@@ -286,6 +393,26 @@
       "y": 50,
       "w": 16,
       "h": 16
+    }
+  },
+  "animals": {
+    "cat_orange": {
+      "row": 0
+    },
+    "cat_black": {
+      "row": 1
+    },
+    "cat_white": {
+      "row": 2
+    },
+    "dog": {
+      "row": 3
+    },
+    "chicken": {
+      "row": 4
+    },
+    "mynah": {
+      "row": 5
     }
   }
 }

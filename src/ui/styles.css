@@ -305,3 +305,9 @@ button.lang span:not(.on) { opacity: .65; }
   .guide:has(.coach) .field { order: -1; }
   .guide:has(.coach) .field .change { display: none; }
 }
+
+/* A few words from the town: a passer-by, a notice, an animal. */
+.chatter { top: auto; bottom: 6%; max-width: 480px; height: max-content; max-height: calc(100dvh - 40px); }
+.chatter .dialog-body { font-size: 15px; line-height: 1.5; }
+.said + .said { margin-top: 10px; }
+.said .source { margin-top: 4px; }

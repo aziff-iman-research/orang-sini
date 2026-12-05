@@ -1,0 +1,45 @@
+{
+  "doors": [
+    {"map": "slice", "x": 6, "y": 19, "to": {"map": "kopitiam", "x": 7, "y": 10, "facing": "up"}},
+    {"map": "kopitiam", "x": 7, "y": 11, "to": {"map": "slice", "x": 6, "y": 20, "facing": "down"}},
+    {"map": "slice", "x": 30, "y": 6, "to": {"map": "hostel", "x": 6, "y": 10, "facing": "up"}},
+    {"map": "slice", "x": 31, "y": 6, "to": {"map": "hostel", "x": 7, "y": 10, "facing": "up"}},
+    {"map": "hostel", "x": 6, "y": 11, "to": {"map": "slice", "x": 30, "y": 7, "facing": "down"}},
+    {"map": "hostel", "x": 7, "y": 11, "to": {"map": "slice", "x": 31, "y": 7, "facing": "down"}},
+    {"map": "slice", "x": 12, "y": 6, "to": {"map": "admissions", "x": 6, "y": 10, "facing": "up"}},
+    {"map": "slice", "x": 13, "y": 6, "to": {"map": "admissions", "x": 7, "y": 10, "facing": "up"}},
+    {"map": "admissions", "x": 6, "y": 11, "to": {"map": "slice", "x": 12, "y": 7, "facing": "down"}},
+    {"map": "admissions", "x": 7, "y": 11, "to": {"map": "slice", "x": 13, "y": 7, "facing": "down"}}
+  ],
+  "people": [
+    {"id": "p-job-seeker", "map": "slice", "x": 2, "y": 23, "facing": "down", "sprite": "townsperson09"},
+    {"id": "p-bus-traveller", "map": "slice", "x": 3, "y": 25, "facing": "down", "sprite": "townsperson07"},
+    {"id": "p-kopitiam-regular", "map": "kopitiam", "x": 8, "y": 5, "facing": "down", "sprite": "townsperson06"},
+    {"id": "p-canteen-student", "map": "hostel", "x": 8, "y": 7, "facing": "right", "sprite": "townsperson08"},
+    {"id": "p-dorm-senior", "map": "hostel", "x": 10, "y": 3, "facing": "down", "sprite": "townsperson02"},
+    {"id": "p-dancer", "map": "slice", "x": 30, "y": 22, "facing": "down", "sprite": "townsperson01"}
+  ],
+  "things": [
+    {"id": "t-hall-board", "map": "slice", "x": 3, "y": 9},
+    {"id": "t-kiosk-screen", "map": "slice", "x": 32, "y": 24},
+    {"id": "t-hostel-board", "map": "hostel", "x": 5, "y": 1},
+    {"id": "t-festival-poster", "map": "kopitiam", "x": 12, "y": 1},
+    {"id": "t-pamphlets", "map": "admissions", "x": 13, "y": 6},
+    {"id": "t-newspaper", "map": "kopitiam", "x": 3, "y": 6},
+    {"id": "t-stall-sign", "map": "slice", "x": 24, "y": 22},
+    {"id": "t-quiet-note", "map": "kopitiam", "x": 2, "y": 9},
+    {"id": "t-court-signup", "map": "slice", "x": 36, "y": 9},
+    {"id": "t-timetable", "map": "slice", "x": 4, "y": 23},
+    {"id": "t-counter", "map": "admissions", "x": 7, "y": 3}
+  ],
+  "animals": [
+    {"id": "a-cat-stall", "map": "slice", "x": 18, "y": 22, "sprite": "cat_orange", "roam": 1},
+    {"id": "a-cat-kopitiam", "map": "kopitiam", "x": 5, "y": 8, "sprite": "cat_black", "roam": 2},
+    {"id": "a-cat-hostel", "map": "slice", "x": 31, "y": 9, "sprite": "cat_white", "roam": 2},
+    {"id": "a-dog", "map": "slice", "x": 2, "y": 20, "sprite": "dog", "roam": 0},
+    {"id": "a-chicken-1", "map": "slice", "x": 11, "y": 29, "sprite": "chicken", "roam": 2},
+    {"id": "a-chicken-2", "map": "slice", "x": 3, "y": 29, "sprite": "chicken", "roam": 1},
+    {"id": "a-mynah-1", "map": "slice", "x": 9, "y": 9, "sprite": "mynah", "roam": 1},
+    {"id": "a-mynah-2", "map": "slice", "x": 28, "y": 9, "sprite": "mynah", "roam": 1}
+  ]
+}

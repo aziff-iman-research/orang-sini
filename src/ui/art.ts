@@ -3,6 +3,7 @@
 export interface Rect { x: number; y: number; w: number; h: number }
 export interface Atlas {
   sprites: Record<string, { row: number }>;
+  animals: Record<string, { row: number }>;
   portraits: Record<string, number>;
   ui: Record<string, Rect>;
 }

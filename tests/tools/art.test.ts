@@ -6,10 +6,10 @@ import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 import { buildAssets } from '../../tools/art/build.ts';
 import { PALETTE } from '../../tools/art/palette.ts';
 
-const PNGS = ['tiles.png', 'sprites.png', 'portraits.png', 'ui.png'];
+const PNGS = ['tiles.png', 'sprites.png', 'portraits.png', 'ui.png', 'animals.png'];
 const GENERATED = [...PNGS, 'atlas.json'];
 const PEOPLE = [
-  ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `townsperson0${n}`),
+  ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => `townsperson0${n}`),
   ...[0, 1, 2, 3].map((n) => `player${n}`),
 ];
 const ASSETS = join(import.meta.dirname, '../../public/assets');
@@ -19,6 +19,7 @@ interface Atlas {
   sprites: Record<string, { row: number }>;
   portraits: Record<string, number>;
   ui: Record<string, { x: number; y: number; w: number; h: number }>;
+  animals: Record<string, { row: number }>;
 }
 
 let out = '';
@@ -101,12 +102,12 @@ describe('tiles', () => {
 
   test.each([
     'tree_nw', 'palm_nw', 'lights_h', 'kiosk_sign_l', 'bus_stop_sign', 'bus_0_0',
-    'lecture_window', 'noticeboard_l', 'admissions_door_l',
+    'lecture_window', 'noticeboard_l', 'admissions_door_l', 'hostel_door_l', 'kopi_door', 'exit_mat',
   ])('includes %s', (name) => expect(atlas.tiles).toHaveProperty(name));
 });
 
 describe('people', () => {
-  test('atlas lists exactly the twelve characters for sprites and portraits', () => {
+  test('atlas lists exactly the thirteen characters for sprites and portraits', () => {
     expect(Object.keys(atlas.sprites).sort()).toEqual([...PEOPLE].sort());
     expect(Object.keys(atlas.portraits).sort()).toEqual([...PEOPLE].sort());
   });
@@ -141,6 +142,23 @@ describe('people', () => {
   });
 });
 
+describe('animals', () => {
+  const NAMES = ['cat_orange', 'cat_black', 'cat_white', 'dog', 'chicken', 'mynah'];
+
+  test('sheet is 4 frames of 16x16 per animal, one row each', () => {
+    expect(Object.keys(atlas.animals)).toEqual(NAMES);
+    expect(Object.values(atlas.animals).map((a) => a.row)).toEqual(NAMES.map((_, i) => i));
+    expect([image('animals.png').width, image('animals.png').height]).toEqual([4 * 16, NAMES.length * 16]);
+  });
+
+  test.each(NAMES)('%s has two idle and two walking frames, each drawn and distinct', (name) => {
+    const { row } = atlas.animals[name]!;
+    const frames = [0, 1, 2, 3].map((c) => crop(image('animals.png'), c * 16, row * 16, 16, 16));
+    for (const f of frames) expect(painted(f)).toBeGreaterThan(50);
+    expect(new Set(frames.map((f) => f.join())).size).toBe(4);
+  });
+});
+
 describe('interface pieces', () => {
   const piece = (name: string) => {
     const r = atlas.ui[name]!;
@@ -164,8 +182,10 @@ describe('interface pieces', () => {
 });
 
 describe('committed assets', () => {
-  test('LICENSES.md states there are no third-party files', () => {
-    expect(readFileSync(join(ASSETS, 'LICENSES.md'), 'utf8')).toMatch(/no third-party files/i);
+  test('LICENSES.md states there are no third-party files and lists every drawn sheet', () => {
+    const text = readFileSync(join(ASSETS, 'LICENSES.md'), 'utf8');
+    expect(text).toMatch(/no third-party files/i);
+    for (const f of GENERATED) expect(text).toContain(f);
   });
 
   test('the files in public/assets are what the art build writes today', () => {

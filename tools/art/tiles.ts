@@ -1,10 +1,12 @@
 /**
- * The slice's tiles: ground and road, trees, night market, bus station, campus and painted shopfronts.
+ * The town's tiles: ground and road, trees, night market, bus station, campus and painted shopfronts.
+ * Open doors, readable objects and the three interiors are in rooms.ts.
  * Ground tiles are opaque; everything else is drawn on transparency and laid over ground.
  * Light comes from the upper left.
  */
 import { Canvas, inEllipse, scatter } from './canvas.ts';
 import type { ColourName } from './palette.ts';
+import { drawRooms, openDoor } from './rooms.ts';
 
 export const TILE = 16;
 export const TILE_COLUMNS = 16;
@@ -797,7 +799,7 @@ addBig([['noticeboard_l', 'noticeboard_r']], (c) => {
   paper(26, 2, 4, 6, 'skyLight', 'red');
 });
 
-/** Admissions office door, with a plaque above showing a folder. */
+/** Admissions office door, standing open, with a plaque above showing a form and a tick. */
 addBig([['admissions_sign_l', 'admissions_sign_r'], ['admissions_door_l', 'admissions_door_r']], (c) => {
   c.rect(0, 0, 32, 32, 'cream');
   c.box(3, 2, 26, 12, 'navy');
@@ -805,16 +807,8 @@ addBig([['admissions_sign_l', 'admissions_sign_r'], ['admissions_door_l', 'admis
   // an application form with a tick beside it
   c.stamp(['kkkkkkkk', 'kwwwwwwk', 'kwgggwwk', 'kwwwwwwk', 'kwggggwk', 'kwwwwwwk', 'kwgggwwk', 'kwwwwwwk', 'kkkkkkkk'], { k: 'ink', w: 'white', g: 'grey' }, 7, 4);
   c.stamp(['.......kk', '......kyk', 'kk...kyk.', 'kyk.kyk..', '.kykyk...', '..kyk....', '...k.....'], { k: 'ink', y: 'yellow' }, 17, 5);
-  c.box(4, 15, 24, 18, 'wood');
-  c.rect(5, 16, 22, 1, 'tan');
-  c.box(7, 18, 8, 7, 'skyLight');
-  c.box(17, 18, 8, 7, 'skyLight');
-  c.line(8, 23, 12, 19, 'white');
-  c.rect(15, 16, 2, 16, 'woodDark');
-  c.box(12, 26, 3, 3, 'yellow');
-  c.box(17, 26, 3, 3, 'yellow');
-  c.rect(0, 29, 4, 3, 'peach');
-  c.rect(28, 29, 4, 3, 'peach');
+  c.rect(0, 29, 32, 3, 'peach');
+  openDoor(c, 2, 16, 28, 'wood', 'tan');
 });
 
 addBig([['campus_sign_l', 'campus_sign_r']], (c) => {
@@ -902,6 +896,8 @@ for (const [name, wall, shade, trim] of SHOPS) {
     c.rect(15, 5, 1, 11, shade);
   });
 }
+
+drawRooms({ add, addBig });
 
 export const TILES: readonly NamedTile[] = tiles;
 

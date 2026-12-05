@@ -104,6 +104,13 @@ export const PEOPLE: readonly Person[] = [
     build: 0, height: 0, glasses: true, lanyard: 'red',
   },
   {
+    key: 'townsperson09',
+    note: 'Chinese woman: black hair tied up, sage green blouse and slate trousers',
+    skin: s1, hair: 'bun', ...black,
+    garment: 'blouse', top: ['sage', 'sageDark'], bottom: ['slate', 'ink'], shoes: 'woodDark', trim: 'cream',
+    build: 0, height: 0,
+  },
+  {
     key: 'player0',
     note: 'Fieldworker: teal tudung, cream long-sleeved top, jeans, satchel',
     skin: s3, hair: 'tudung', ...black, cloth: ['teal', 'tealDark'],

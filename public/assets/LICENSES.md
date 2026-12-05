@@ -4,10 +4,11 @@ There are no third-party files in this folder. Nothing was downloaded.
 
 | File | Made by |
 |---|---|
-| `tiles.png` | drawn as pixel data in `tools/art/tiles.ts` |
+| `tiles.png` | drawn as pixel data in `tools/art/tiles.ts` and `tools/art/rooms.ts` |
 | `sprites.png` | drawn as pixel data in `tools/art/sprites.ts` |
 | `portraits.png` | drawn as pixel data in `tools/art/portraits.ts` |
 | `ui.png` | drawn as pixel data in `tools/art/ui.ts` |
+| `animals.png` | drawn as pixel data in `tools/art/animals.ts` |
 | `atlas.json` | written by `tools/art/build.ts` |
 
 All art is original to this project. Rebuild with `npm run art`; do not edit these files by hand.

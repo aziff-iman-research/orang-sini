@@ -1,10 +1,12 @@
-/** `npm run map`: turns maps/slice.layout.ts into the Tiled-format public/maps/slice.json. */
+/** `npm run map`: turns each maps/<id>.layout.ts into the Tiled-format public/maps/<id>.json. */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import type { Layout } from '../maps/slice.layout.ts';
 import type { TiledLayer, TiledMap } from '../src/game/map.ts';
 
 export interface TileAtlas { tiles: Record<string, number> }
+
+export const MAP_IDS = ['slice', 'kopitiam', 'hostel', 'admissions'] as const;
 
 const FIRST_GID = 1, TILE = 16, SHEET_COLUMNS = 16;
 
@@ -39,6 +41,13 @@ export function buildMap(layout: Layout, atlas: TileAtlas): TiledMap {
       if (j >= stamp.rows.length - (stamp.solidRows ?? stamp.rows.length)) solid[at] = marker;
     }));
   }
+  for (const { x, y, tile } of layout.doorways ?? []) {
+    if (x < 0 || x >= width || y < 0 || y >= height) throw new Error(`${tile} at ${x},${y} is off the map`);
+    const at = y * width + x;
+    if (objects[at]) throw new Error(`the doorway at ${x},${y} is covered by an object`);
+    // Drawn with the ground and left open: a person on it is never drawn behind it.
+    ground[at] = gid(tile);
+  }
   const layer = (id: number, name: string, data: number[], visible = true): TiledLayer =>
     ({ id, name, type: 'tilelayer', data, width, height, x: 0, y: 0, opacity: 1, visible });
   const tilecount = Object.keys(atlas.tiles).length;
@@ -65,9 +74,11 @@ export const serialiseMap = (map: TiledMap): string => JSON.stringify(map) + '\n
 if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
   const root = join(import.meta.dirname, '..');
   const atlas = JSON.parse(readFileSync(join(root, 'public/assets/atlas.json'), 'utf8')) as TileAtlas;
-  const { layout } = await import('../maps/slice.layout.ts');
-  const out = join(root, 'public/maps/slice.json');
-  mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, serialiseMap(buildMap(layout, atlas)));
-  console.log(`map written to ${out}`);
+  mkdirSync(join(root, 'public/maps'), { recursive: true });
+  for (const id of MAP_IDS) {
+    const { layout } = (await import(`../maps/${id}.layout.ts`)) as { layout: Layout };
+    const out = join(root, `public/maps/${id}.json`);
+    writeFileSync(out, serialiseMap(buildMap(layout, atlas)));
+    console.log(`map written to ${out}`);
+  }
 }

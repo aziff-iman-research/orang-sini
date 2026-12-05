@@ -2,14 +2,19 @@
  * The slice's town, 40 by 30 tiles. College campus in the north, one road, bus station (south-west)
  * and night market (south-east). The ground is a character grid; things standing on it are stamps.
  * Anything stamped blocks the way, except the rows above `solidRows`, which hang overhead.
+ * Doorways are the gaps left in the buildings that can be walked into.
  */
 import type { Dir } from '../src/game/grid.ts';
 
 export interface Stamp { x: number; y: number; rows: (string | null)[][]; solidRows?: number }
+/** A walkable tile with its own picture, drawn with the ground so that a person stands in front of it. */
+export interface Doorway { x: number; y: number; tile: string }
 export interface Layout {
   ground: string[];
   legend: Record<string, string>;
   objects: Stamp[];
+  /** Ways in and out. Nothing may be stamped on them. Where they lead is in content/world.json. */
+  doorways?: Doorway[];
   spawn: { x: number; y: number; facing: Dir };
 }
 
@@ -70,7 +75,7 @@ const across = (width: number, left: string, middle: string, right: string): str
   [left, ...Array<string>(width - 2).fill(middle), right];
 
 /** A campus block: two rows of tiled roof over two storeys of louvred windows. */
-function block(x: number, y: number, ground: string[], upper?: string[]): Stamp {
+function block(x: number, y: number, ground: (string | null)[], upper?: string[]): Stamp {
   const width = ground.length;
   return {
     x, y,
@@ -115,14 +120,18 @@ const bus = (x: number, y: number): Stamp => ({
 const campus: Stamp[] = [
   // lecture block, west: an open walkway of columns with a door in the middle
   block(2, 3, ['lecture_column', 'lecture_window', 'lecture_column', 'lecture_door_l', 'lecture_door_r', 'lecture_window', 'lecture_column']),
-  // admissions office: sign over the door
+  // admissions office: sign over the open door
   block(
     10, 3,
-    ['lecture_wall_l', 'lecture_window', 'admissions_door_l', 'admissions_door_r', 'lecture_window', 'lecture_window', 'lecture_wall_r'],
+    ['lecture_wall_l', 'lecture_window', null, null, 'lecture_window', 'lecture_window', 'lecture_wall_r'],
     ['lecture_wall_l', 'lecture_window', 'admissions_sign_l', 'admissions_sign_r', 'lecture_window', 'lecture_window', 'lecture_wall_r'],
   ),
-  // hostel
-  block(23, 3, ['lecture_wall_l', 'lecture_window', 'lecture_window', 'lecture_window', 'lecture_window', 'lecture_window', 'lecture_window', 'lecture_door_l', 'lecture_door_r', 'lecture_window', 'lecture_wall_r']),
+  // hostel: a bed on the plaque over the open door
+  block(
+    23, 3,
+    ['lecture_wall_l', 'lecture_window', 'lecture_window', 'lecture_window', 'lecture_window', 'lecture_window', 'lecture_window', null, null, 'lecture_window', 'lecture_wall_r'],
+    ['lecture_wall_l', 'lecture_window', 'lecture_window', 'lecture_window', 'lecture_window', 'lecture_window', 'lecture_window', 'hostel_sign_l', 'hostel_sign_r', 'lecture_window', 'lecture_wall_r'],
+  ),
   row(25, 7, 'noticeboard_l', 'noticeboard_r'),
   one('pot_plant', 11, 7), one('pot_plant', 16, 7), one('bush', 9, 6),
   row(32, 7, 'bicycle', 'bicycle'),
@@ -130,6 +139,8 @@ const campus: Stamp[] = [
   row(15, 12, 'campus_sign_l', 'campus_sign_r'),
   row(1, 12, ...Array<string>(14).fill('fence')),
   row(24, 12, ...Array<string>(15).fill('fence')),
+  // a community hall's board by the west block; a sign-up sheet and a ball on the east lawn
+  one('hall_board', 3, 9), one('court_signup', 36, 9), one('ball', 37, 10),
   lamp(17, 11), lamp(22, 11), lamp(17, 5), lamp(22, 5),
   row(9, 11, 'flower_bed', 'flower_bed', 'flower_bed'), row(26, 11, 'flower_bed', 'flower_bed', 'flower_bed'),
   tree(1, 0), tree(4, 0), tree(8, 0), tree(18, 0), tree(34, 0), tree(37, 1),
@@ -141,7 +152,9 @@ const campus: Stamp[] = [
 // ---------------------------------------------------------------- the south half
 
 const busStation: Stamp[] = [
-  shop(1, 18, 'peach'), shop(3, 18, 'mint'), shop(5, 18, 'lilac'), shop(7, 18, 'rose'), shop(9, 18, 'peach'),
+  shop(1, 18, 'peach'), shop(3, 18, 'mint'), shop(7, 18, 'rose'), shop(9, 18, 'peach'),
+  // the kopitiam: a cup on the sign, a window, and its door left open
+  { x: 5, y: 18, rows: [['kopi_sign_l', 'kopi_sign_r'], ['kopi_front', null]] },
   { x: 2, y: 21, rows: [['ticket_roof_l', 'ticket_roof_r'], ['ticket_window_l', 'ticket_window_r']] },
   {
     x: 5, y: 22,
@@ -158,6 +171,7 @@ const busStation: Stamp[] = [
 const nightMarket: Stamp[] = [
   stall(16, 19, 'red', 'satay'), stall(22, 19, 'blue', 'drinks'), stall(27, 19, 'green', 'fruit'), stall(33, 19, 'yellow', 'kuih'),
   stall(17, 24, 'yellow', 'clothes'), stall(22, 24, 'green', 'kuih'), stall(27, 24, 'red', 'drinks'),
+  one('stall_sign', 24, 22), one('kiosk_screen', 32, 24),
   // phone-repair kiosk
   { x: 33, y: 23, rows: [['kiosk_sign_l', 'kiosk_sign_m', 'kiosk_sign_r'], ['kiosk_counter_l', 'kiosk_counter_m', 'kiosk_counter_r']] },
   lights(21, [15, 21, 26, 32, 38]),
@@ -180,5 +194,10 @@ export const layout: Layout = {
   ground,
   legend,
   objects: [...campus, ...busStation, ...nightMarket, ...edges],
+  doorways: [
+    { x: 12, y: 6, tile: 'admissions_door_l' }, { x: 13, y: 6, tile: 'admissions_door_r' },
+    { x: 30, y: 6, tile: 'hostel_door_l' }, { x: 31, y: 6, tile: 'hostel_door_r' },
+    { x: 6, y: 19, tile: 'kopi_door' },
+  ],
   spawn: { x: 11, y: 24, facing: 'left' },
 };

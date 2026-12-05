@@ -1,0 +1,164 @@
+{
+  "people": {
+    "p-job-seeker": {
+      "name": { "en": "Job seeker, interview soon", "ms": "Pencari kerja nak temu duga" },
+      "lines": [
+        { "text": { "en": "Third interview this month. I've ironed this shirt so many times it knows the way there by itself.", "ms": "Temuduga ketiga bulan ni. Dah banyak kali sangat aku gosok baju ni, dia dah hafal jalan ke sana sendiri." } },
+        { "text": { "en": "Everyone I know worries about money. Prices go up, pay stays the same, and out here work is hard to get. So many of my friends start a small business, or pack a bag and go.", "ms": "Semua orang yang aku kenal risau pasal duit. Harga barang naik, gaji tetap sama, kerja pun susah nak dapat kat sini. Ramai sangat kawan aku buka bisnes kecil, atau angkat beg dan pergi." }, "cite": "ok-kedah-wages" },
+        { "text": { "en": "Wish me luck, okay? If the bus comes on time, I'll take that as a good sign.", "ms": "Doakan aku, okay? Kalau bas sampai on time, aku anggap tu petanda baik." } }
+      ]
+    },
+    "p-bus-traveller": {
+      "name": { "en": "Traveller waiting for a bus", "ms": "Musafir tunggu bas" },
+      "lines": [
+        { "text": { "en": "Long ride ahead. My mother packed enough food for the whole bus, so don't be shy.", "ms": "Perjalanan jauh ni. Mak saya bekalkan makanan cukup untuk satu bas, jadi jangan segan." } },
+        { "text": { "en": "Some of us take work overseas because there's less to go around here. The pay is better, yes. But you count it against your safety, your family, and where you feel you belong.", "ms": "Ada antara kami yang ambil kerja luar negara sebab peluang kat sini kurang. Gaji memang lebih, ya. Tapi kena timbang dengan keselamatan, keluarga, dan tempat yang kita rasa rumah sendiri." }, "cite": "ch-fewer-opportunities" },
+        { "text": { "en": "If I could earn enough here, I'd stay. For now I keep the return ticket in my wallet.", "ms": "Kalau gaji kat sini cukup, saya tinggal. Buat masa ni, tiket balik saya simpan dalam dompet." } }
+      ]
+    },
+    "p-kopitiam-regular": {
+      "name": { "en": "Regular at the corner table", "ms": "Pelanggan tetap meja sudut" },
+      "lines": [
+        { "text": { "en": "Sit, sit. The toast here is good, and the gossip is free.", "ms": "Duduk, duduk. Roti bakar sini sedap, gosip pun percuma." } },
+        { "text": { "en": "The young ones do get asked for their views, you know. Dialogue here, feedback there. Then nothing moves. Most of them I talk to don't feel anyone really speaks for them.", "ms": "Budak muda ni memang ada orang tanya pendapat, tau. Dialog sana, maklum balas sini. Lepas tu, satu apa pun tak bergerak. Kebanyakan yang saya borak tak rasa ada sesiapa betul-betul wakili diorang." }, "cite": "ok-water-on-yam-leaf" },
+        { "text": { "en": "You're here to listen, is it? Good. Just don't stop at listening.", "ms": "Awak datang nak dengar, ya? Bagus. Cuma jangan berhenti setakat dengar." } }
+      ]
+    },
+    "p-canteen-student": {
+      "name": { "en": "Student looking for a seat", "ms": "Pelajar cari tempat duduk" },
+      "lines": [
+        { "text": { "en": "Looking for a seat? Take your time. Everybody does that slow walk with the tray.", "ms": "Cari tempat duduk? Ambil masa awak. Semua orang pun jalan slow-slow bawa dulang macam tu." } },
+        { "text": { "en": "Same canteen, but we mostly sit with our own crowd. Nobody plans it. It's a habit from before: old schools, old neighbourhoods, family, language. Sharing a room isn't mixing yet.", "ms": "Kantin sama, tapi kebanyakannya kami duduk dengan geng sendiri. Tak ada siapa rancang. Tabiat dari dulu: sekolah lama, kawasan rumah lama, keluarga, bahasa. Duduk sebumbung belum lagi bercampur." }, "cite": "ch-cafeteria-tables" },
+        { "text": { "en": "I'm trying a different table today. If it goes badly, at least the rice is hot.", "ms": "Hari ni saya cuba meja lain. Kalau tak menjadi, sekurang-kurangnya nasi panas." } }
+      ]
+    },
+    "p-dorm-senior": {
+      "name": { "en": "Final-year hostel senior", "ms": "Senior asrama tahun akhir" },
+      "lines": [
+        { "text": { "en": "New here? Third floor has the good water pressure. You didn't hear that from me.", "ms": "Baru masuk? Tingkat tiga air dia laju. Tapi bukan aku yang cakap, okay." } },
+        { "text": { "en": "Share a dorm long enough and you make close friends across race. I did. But living side by side doesn't make racism go away. You can still meet it outside your own circle.", "ms": "Kongsi dorm cukup lama, kau akan dapat kawan rapat lain bangsa. Aku pun macam tu. Tapi tinggal bersebelahan tak buat perkauman hilang. Kat luar lingkungan sendiri, kau masih boleh terkena." }, "cite": "in-shared-dorms" },
+        { "text": { "en": "My old roommate still sends me photos of his mother's cooking. It's a kind of bullying, honestly.", "ms": "Bekas roommate aku masih hantar gambar masakan mak dia. Ni dah kira buli, sebenarnya." } }
+      ]
+    },
+    "p-dancer": {
+      "name": { "en": "Dancer on the way to class", "ms": "Penari nak ke kelas" },
+      "lines": [
+        { "text": { "en": "Can't stay long, class starts at eight. Come late and Teacher gives you extra warm-ups.", "ms": "Tak boleh lama, kelas mula pukul lapan. Datang lambat, Cikgu tambah warm-up." } },
+        { "text": { "en": "At our dance school we learn Indian, Malay and Chinese dances. It gives us discipline and somewhere to belong, and we get to know other cultures. Schools like ours are rare.", "ms": "Kat sekolah tari kami, kami belajar tarian India, Melayu dan Cina. Dari situ kami dapat disiplin, rasa diterima, dan kenal budaya lain. Sekolah macam kami ni jarang ada." }, "cite": "in-all-multiracial-dances" },
+        { "text": { "en": "Ask me to show you a step one day. Not here. The satay man needs the space.", "ms": "Nanti satu hari, minta saya tunjuk satu langkah. Bukan kat sini. Pakcik satay tu perlukan tempat." } }
+      ]
+    }
+  },
+  "things": {
+    "t-hall-board": {
+      "title": { "en": "Community hall noticeboard", "ms": "Papan notis dewan komuniti" },
+      "body": [
+        { "text": { "en": "HALL CLOSED until further notice. For bookings, please ask at the office during office hours.", "ms": "DEWAN DITUTUP sehingga diberitahu kelak. Untuk tempahan, sila bertanya di pejabat pada waktu pejabat." } },
+        { "text": { "en": "A clipping below: some Malay youths told a study that community spaces once busy with youth activity are now restricted or closely checked, leaving those outside the cities few places to gather.", "ms": "Keratan di bawah: sesetengah belia Melayu beritahu satu kajian, ruang aktiviti belia dulu kini disekat atau ditapis ketat, tinggal sedikit tempat berkumpul untuk yang di luar bandar." }, "cite": "ok-pasar-karat-surau" },
+        { "text": { "en": "Under that, a card in blue pen: \"Anyone got a room to lend on Saturdays? We will sweep after.\"", "ms": "Di bawahnya, sekeping kad berdakwat biru: \"Ada sesiapa boleh pinjamkan bilik hari Sabtu? Nanti kami sapu bersih.\"" } }
+      ]
+    },
+    "t-kiosk-screen": {
+      "title": { "en": "Display phone at the repair kiosk", "ms": "Telefon pameran di kiosk baiki" },
+      "body": [
+        { "text": { "en": "A demo phone plays a feed on loop. A few seconds of somebody shouting, then a share count climbing. A long video explaining the same issue scrolls past, hardly touched.", "ms": "Telefon contoh memainkan feed berulang-ulang. Beberapa saat orang menjerit, lepas tu kiraan share naik mencanak. Video panjang yang menerangkan isu sama lalu begitu saja, hampir tak disentuh." } },
+        { "text": { "en": "A sticker on the glass: some young people in a study of Malay youths said video holds them best. One noticed that short clips that stir feeling spread more easily than explanations.", "ms": "Pelekat pada kaca: ada anak muda dalam kajian belia Melayu kata video paling memikat mereka. Seorang perasan klip pendek yang mengusik perasaan lebih laju merebak daripada penerangan." }, "cite": "ok-sentiment-goes-viral" },
+        { "text": { "en": "Smaller sticker: \"Cracked screens fixed while you wait. Please do not feed the demo phone.\"", "ms": "Pelekat lebih kecil: \"Skrin retak dibaiki, boleh tunggu. Tolong jangan bagi makan telefon contoh.\"" } }
+      ]
+    },
+    "t-hostel-board": {
+      "title": { "en": "Hostel lobby noticeboard", "ms": "Papan notis lobi asrama" },
+      "body": [
+        { "text": { "en": "WELCOME, NEW RESIDENTS. Room lists are final. Not sure about your roommate's food, prayers or festivals? Ask. Most people like being asked.", "ms": "SELAMAT DATANG, PENGHUNI BAHARU. Senarai bilik adalah muktamad. Kurang pasti tentang makanan, ibadat atau perayaan rakan sebilik? Tanya. Kebanyakan orang suka ditanya." } },
+        { "text": { "en": "A clipping pinned beside it: most of the Malay youths in one study said university was where they first really got to know people who were not Malay. Several had little contact before that.", "ms": "Keratan di sebelahnya: kebanyakan belia Melayu dalam satu kajian kata universiti tempat mereka mula betul-betul kenal orang bukan Melayu. Sebelum itu, beberapa orang jarang bercampur dengan mereka." }, "cite": "ok-first-met-at-university" },
+        { "text": { "en": "Someone has written underneath in pencil: \"Same. Took me a whole semester. Worth it.\"", "ms": "Ada orang tulis di bawahnya dengan pensel: \"Sama. Satu semester penuh baru jadi. Berbaloi.\"" } }
+      ]
+    },
+    "t-festival-poster": {
+      "title": { "en": "Mid-Autumn Night poster", "ms": "Poster Malam Kuih Bulan" },
+      "body": [
+        { "text": { "en": "MID-AUTUMN NIGHT at the association hall. Lanterns, mooncakes, tea. Never been to one? Then this one is for you. Bring the neighbours.", "ms": "MALAM PESTA KUIH BULAN di dewan persatuan. Tanglung, kuih bulan, teh. Tak pernah pergi? Yang ini memang untuk anda. Bawa jiran sekali." } },
+        { "text": { "en": "Small print: the idea is borrowed. In a study of Chinese youths, a Buddhist association and five other groups held one mainly for non-Chinese guests. The hall was full, with Malay and Indian guests.", "ms": "Tulisan kecil: idea ini dipinjam. Dalam satu kajian belia Cina, persatuan Buddha dan lima kumpulan lain menganjurkannya terutama untuk tetamu bukan Cina. Dewan penuh, dengan tetamu Melayu dan India." }, "cite": "ch-we-invited-them" }
+      ]
+    },
+    "t-pamphlets": {
+      "title": { "en": "Pamphlet rack", "ms": "Rak risalah" },
+      "body": [
+        { "text": { "en": "Leaflets in a wire rack: \"Registering for courses\", \"Hostel rules\", \"Fees and instalments\" and \"Your first vote: a plain guide\".", "ms": "Risalah dalam rak dawai: \"Pendaftaran kursus\", \"Peraturan asrama\", \"Yuran dan ansuran\" dan \"Undi pertama anda: panduan mudah\"." } },
+        { "text": { "en": "Inside the voting guide: civics was once a school subject, yet none of the 116 Chinese youths in one study could clearly recall what they had learned in it.", "ms": "Dalam panduan mengundi: sivik dulu pernah diajar di sekolah, tetapi tiada seorang pun daripada 116 belia Cina dalam satu kajian dapat mengingat dengan jelas apa yang mereka pelajari." }, "cite": "ch-what-voting-means" },
+        { "text": { "en": "\"So this guide starts from the start: who is in charge of what, and what you can do next.\"", "ms": "\"Jadi panduan ini bermula dari awal: siapa bertanggungjawab atas apa, dan apa yang anda boleh buat seterusnya.\"" } }
+      ]
+    },
+    "t-newspaper": {
+      "title": { "en": "Newspaper on the table", "ms": "Surat khabar di atas meja" },
+      "body": [
+        { "text": { "en": "The front page is about national growth figures. The paper has been left folded open at page nine, with a ring of coffee on it.", "ms": "Muka depan tentang angka pertumbuhan negara. Surat khabar ini ditinggalkan terlipat di muka sembilan, dengan bekas bulat cawan kopi." } },
+        { "text": { "en": "A column there: Chinese youths in one study became far more specific when politics came close to home: housing, wages, local services. National figures often felt far away.", "ms": "Satu kolum di situ: belia Cina dalam satu kajian jadi lebih terperinci apabila politik dekat dengan hidup mereka: perumahan, gaji, khidmat setempat. Angka nasional sering terasa jauh." }, "cite": "ch-what-benefits-today" },
+        { "text": { "en": "The crossword next to it is half done. Seven across is wrong.", "ms": "Teka silang kata di sebelahnya separuh siap. Tujuh melintang salah." } }
+      ]
+    },
+    "t-stall-sign": {
+      "title": { "en": "Hand-painted stall sign", "ms": "Papan tanda gerai cat tangan" },
+      "body": [
+        { "text": { "en": "ALL WELCOME. Bargain nicely. Small change makes the boss happy.", "ms": "SEMUA DIALU-ALUKAN. Tawar elok-elok. Duit kecil buat bos gembira." } },
+        { "text": { "en": "On the back, in marker: at a market everyone bargains in one language at the same stalls. That warmth is real. It still does not settle arguments over politics or religion. Both are true.", "ms": "Di belakang, tulisan marker: di pasar, semua orang tawar-menawar dalam satu bahasa di gerai sama. Mesranya benar. Tapi ia tetap tak selesaikan perbalahan pasal politik atau agama. Kedua-duanya benar." }, "cite": "in-pasar-malam" }
+      ]
+    },
+    "t-quiet-note": {
+      "title": { "en": "A note left under a saucer", "ms": "Nota di bawah piring" },
+      "body": [
+        { "text": { "en": "A page from an exercise book, folded once. Whoever sat here has paid and gone.", "ms": "Sehelai kertas buku latihan, berlipat sekali. Sesiapa yang duduk di sini dah bayar dan pergi." } },
+        { "text": { "en": "\"Asked my parents about the election. They said they have had enough of hoping. I get my politics from them more than from my friends. I think I got the weariness from them too.\"", "ms": "\"Tanya mak ayah pasal pilihan raya. Diorang kata dah penat berharap. Politik aku lebih banyak datang dari diorang berbanding kawan-kawan. Rasanya penat tu pun aku dapat dari diorang.\"" }, "cite": "in-parents-tired" },
+        { "text": { "en": "Below, in different ink: \"Mine too. I'm still going to ask them again.\"", "ms": "Di bawahnya, dakwat lain: \"Aku pun sama. Tapi aku tetap nak tanya diorang lagi.\"" } }
+      ]
+    },
+    "t-court-signup": {
+      "title": { "en": "Court sign-up sheet", "ms": "Borang daftar gelanggang" },
+      "body": [
+        { "text": { "en": "EVENING GAMES. Write your name and come. No trials, and nobody will ask about your grades. Bring water.", "ms": "PERLAWANAN PETANG. Tulis nama, terus datang. Tiada saringan, tak ada siapa tanya pasal gred. Bawa air." } },
+        { "text": { "en": "Printed at the bottom: sport gives young people a place to belong, including those who struggle in class. But it needs courts and mentors, and not every young person gets them.", "ms": "Dicetak di bawah: sukan memberi anak muda tempat untuk rasa diterima, termasuk yang bergelut dalam kelas. Tapi ia perlukan gelanggang dan mentor, dan bukan semua anak muda dapat." }, "cite": "in-sports-fit-in" },
+        { "text": { "en": "Nine names so far. The tenth line says \"coach wanted\" with three question marks.", "ms": "Sembilan nama setakat ini. Baris kesepuluh tertulis \"jurulatih dicari\" dengan tiga tanda soal." } }
+      ]
+    },
+    "t-timetable": {
+      "title": { "en": "Bus timetable", "ms": "Jadual bas" },
+      "body": [
+        { "text": { "en": "DEPARTURES. Morning bus: 7.15. Afternoon bus: 1.30. Evening bus: 6.45. Times are approximate. Very approximate.", "ms": "BERTOLAK. Bas pagi: 7.15. Bas tengah hari: 1.30. Bas petang: 6.45. Waktu adalah lebih kurang. Sangat lebih kurang." } },
+        { "text": { "en": "Somebody has added in pen: \"Bring a book.\"", "ms": "Ada orang tambah dengan pen: \"Bawa buku.\"" } }
+      ]
+    },
+    "t-counter": {
+      "title": { "en": "Admissions counter", "ms": "Kaunter kemasukan" },
+      "body": [
+        { "text": { "en": "PLEASE TAKE A NUMBER. Now serving: 041. The machine is out of paper.", "ms": "SILA AMBIL NOMBOR. Sedang dilayan: 041. Mesin dah habis kertas." } },
+        { "text": { "en": "A small bell sits on the counter with a note: \"Ring once. Twice is rude. Back after lunch.\"", "ms": "Ada loceng kecil atas kaunter dengan nota: \"Bunyikan sekali. Dua kali tak sopan. Balik lepas makan tengah hari.\"" } }
+      ]
+    }
+  },
+  "animals": {
+    "a-cat-stall": {
+      "line": { "en": "The orange cat looks at you, then at the fried chicken, then at you again.", "ms": "Kucing oren memandang anda, kemudian ayam goreng, kemudian anda semula." }
+    },
+    "a-cat-kopitiam": {
+      "line": { "en": "The black cat has a favourite chair. You were about to sit on it.", "ms": "Kucing hitam ada kerusi kegemarannya. Anda baru nak duduk di situ." }
+    },
+    "a-cat-hostel": {
+      "line": { "en": "The white cat lets you pat it exactly twice, then leaves for a meeting.", "ms": "Kucing putih benarkan anda usap tepat dua kali, kemudian pergi ke mesyuarat." }
+    },
+    "a-dog": {
+      "line": { "en": "The dog opens one eye, decides you are fine, and goes back to sleep.", "ms": "Anjing itu membuka sebelah mata, rasa anda tak apa-apa, dan sambung tidur." }
+    },
+    "a-chicken-1": {
+      "line": { "en": "The chicken walks as if it has a bus to catch. It does not.", "ms": "Ayam ni berjalan macam nak kejar bas. Padahal tidak." }
+    },
+    "a-chicken-2": {
+      "line": { "en": "This chicken has found something in the grass and will not be sharing.", "ms": "Ayam ni jumpa sesuatu dalam rumput dan tak berniat nak berkongsi." }
+    },
+    "a-mynah-1": {
+      "line": { "en": "The mynah hops away sideways and keeps one eye on your shoes.", "ms": "Burung tiong melompat ke tepi, sebelah mata terus memerhati kasut anda." }
+    },
+    "a-mynah-2": {
+      "line": { "en": "The mynah is telling the whole lawn something. You are not sure it is kind.", "ms": "Burung tiong sedang bercerita kepada seluruh padang. Anda tak pasti ia baik-baik." }
+    }
+  }
+}

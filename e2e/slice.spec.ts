@@ -2,15 +2,23 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test, type Page } from '@playwright/test';
-import { findPath, type Point } from '../src/game/grid.ts';
+import { DIRS, step, type Point } from '../src/game/grid.ts';
 import { solidGrid, type TiledMap } from '../src/game/map.ts';
+import { MAPS, route, type MapId } from '../src/game/places.ts';
+import type { World } from '../src/content/types.ts';
 
 const json = <T>(path: string): T => JSON.parse(readFileSync(join(import.meta.dirname, '..', path), 'utf8')) as T;
-const map = json<TiledMap>('public/maps/slice.json');
+const world = json<World>('content/world.json');
+const grids = Object.fromEntries(MAPS.map((m) => [m, solidGrid(json<TiledMap>(`public/maps/${m}.json`))])) as Record<MapId, boolean[][]>;
 const npcs = json<{ npcs: (Point & { voiceId: string })[] }>('content/town.json').npcs;
 const bible = json<{ id: string; quote: string }[]>('content/bible/bible.json');
 const quoteOf = (id: string) => bible.find((e) => e.id === id)!.quote;
-const solid = solidGrid(map);
+/** Who and what holds a tile on a map. Animals do not. */
+const holding = (map: string): Point[] => [
+  ...(map === 'slice' ? npcs : []), ...world.people.filter((p) => p.map === map), ...world.things.filter((t) => t.map === map),
+];
+const wayTo = (map: MapId, from: Point, to: Point) =>
+  route(grids[map], holding(map), world.doors.filter((d) => d.map === map), from, to);
 
 const HUI_MIN = 'ch-wrong-logo', HAFIZ = 'ok-ptptn-debt', KAVITHA = 'in-matriculation-quota';
 
@@ -36,7 +44,7 @@ async function walkTo(page: Page, to: Point) {
   for (let presses = 0; presses < 200; presses++) {
     const at = await here();
     if (at.x === to.x && at.y === to.y) return;
-    const next = findPath(solid, npcs, at, to)?.[0];
+    const next = wayTo((await readSave(page)).pos.map, at, to)?.[0];
     expect(next, `a way from ${at.x},${at.y} to ${to.x},${to.y}`).toBeDefined();
     await page.keyboard.press(KEY[`${next!.x - at.x},${next!.y - at.y}` as keyof typeof KEY]);
     await expect.poll(async () => { const p = await here(); return p.x !== at.x || p.y !== at.y; }, { intervals: [20] })
@@ -290,5 +298,85 @@ test.describe('arrival', () => {
     await meet(page, HAFIZ, 'below');
     await expect(page.locator('button.consent')).toHaveCount(0);
     await expect(page.locator('button[data-move]')).toHaveCount(5);
+  });
+});
+
+/** Walks to a free tile beside something and uses the action key, facing it. */
+async function visit(page: Page, spot: Point & { map: string }) {
+  const here = (await readSave(page)).pos;
+  expect(here.map).toBe(spot.map);
+  const beside = DIRS.map((d) => ({ d, at: step(spot, d) }))
+    .map((s) => ({ ...s, way: wayTo(spot.map as MapId, here, s.at) }))
+    .filter((s) => s.way && !world.doors.some((door) => door.map === spot.map && door.x === s.at.x && door.y === s.at.y))
+    .sort((a, b) => a.way!.length - b.way!.length)[0]!;
+  await walkTo(page, beside.at);
+  const toward = { x: spot.x - beside.at.x, y: spot.y - beside.at.y };
+  await page.keyboard.press(KEY[`${toward.x},${toward.y}` as keyof typeof KEY]); // turns to it
+  await page.keyboard.press('Space');
+}
+
+const mapOf = async (page: Page) => (await readSave(page)).pos.map;
+
+async function goThrough(page: Page, from: MapId, to: MapId) {
+  const door = world.doors.find((d) => d.map === from && d.to.map === to)!;
+  const here: Point = (await readSave(page)).pos;
+  const isDoor = (p: Point) => world.doors.some((d) => d.map === from && d.x === p.x && d.y === p.y);
+  const beside = DIRS.map((d) => step(door, d)).filter((p) => !isDoor(p))
+    .map((p) => ({ p, way: wayTo(from, here, p) }))
+    .filter((s) => s.way !== null)
+    .sort((a, b) => a.way!.length - b.way!.length)[0]!.p;
+  await walkTo(page, beside);
+  await page.keyboard.press(KEY[`${door.x - beside.x},${door.y - beside.y}` as keyof typeof KEY]);
+  await expect.poll(() => mapOf(page)).toBe(to);
+  await expect(page.locator('.wipe')).toHaveCount(0);
+}
+
+test.describe('the town', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  for (const inside of ['kopitiam', 'hostel', 'admissions'] as const) {
+    test(`the ${inside} can be entered, looked round, reloaded in and left`, async ({ page }) => {
+      test.setTimeout(150_000);
+      await start(page);
+      await goThrough(page, 'slice', inside);
+      await wholeScale(page);
+      await fits(page);
+      const things = world.things.filter((t) => t.map === inside);
+      const people = world.people.filter((p) => p.map === inside);
+      for (const spot of [...people, ...things]) {
+        await visit(page, spot);
+        await expect(page.locator('.chatter')).toBeVisible();
+        await fits(page);
+        await closeSheet(page);
+      }
+      await page.reload();
+      await page.click('button.continue');
+      await expect(page.locator('.notebook-button')).toBeVisible();
+      expect(await mapOf(page)).toBe(inside);
+      await goThrough(page, inside, 'slice');
+    });
+  }
+
+  test('a passer-by, a notice and an animal outdoors', async ({ page }) => {
+    test.setTimeout(150_000);
+    await start(page);
+    for (const id of ['p-job-seeker', 'p-bus-traveller', 't-timetable']) {
+      await visit(page, [...world.people, ...world.things].find((s) => s.id === id)!);
+      await expect(page.locator('.chatter')).toBeVisible();
+      await closeSheet(page);
+    }
+    await visit(page, world.animals.find((a) => a.id === 'a-dog')!);
+    await expect(page.locator('.chatter.animal')).toBeVisible();
+  });
+
+  test('a saved spot that someone now stands on puts the player back at the start', async ({ page }) => {
+    const taken = world.people.find((p) => p.map === 'slice')!;
+    await page.goto('./');
+    await page.evaluate((pos) => localStorage.setItem('orang-sini-save', JSON.stringify({
+      version: 1, name: 'A', look: 0, lang: 'en', sound: false, held: [], attempted: {}, pos, briefed: true,
+    })), { map: 'slice', x: taken.x, y: taken.y });
+    await page.reload();
+    await page.click('button.continue');
+    await expect.poll(async () => { const p = (await readSave(page)).pos; return `${p.x},${p.y}`; }).toBe('11,24');
   });
 });

@@ -1,5 +1,6 @@
 // Loads everything the town needs, once, before anything is shown.
 import Phaser from 'phaser';
+import { MAPS } from './places.ts';
 
 export class BootScene extends Phaser.Scene {
   constructor(private readonly ready: (scene: Phaser.Scene) => void) {
@@ -12,7 +13,8 @@ export class BootScene extends Phaser.Scene {
     this.load.image('ui', 'assets/ui.png');
     this.load.image('portraits', 'assets/portraits.png');
     this.load.spritesheet('people', 'assets/sprites.png', { frameWidth: 16, frameHeight: 24 });
-    this.load.tilemapTiledJSON('slice', 'maps/slice.json');
+    this.load.spritesheet('animals', 'assets/animals.png', { frameWidth: 16, frameHeight: 16 });
+    for (const map of MAPS) this.load.tilemapTiledJSON(map, `maps/${map}.json`);
   }
 
   create(): void {
