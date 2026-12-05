@@ -345,11 +345,20 @@ test.describe('arrival', () => {
     await expect(screen).toHaveCount(0);
     const before = await readSave(page);
     expect(before.briefed).toBe(true);
+    // the contact has the most to say: it stays on the screen, under the banner
+    await visit(page, world.people.find((p) => p.id === 'p-contact')!);
+    const box = (await page.locator('.contact').boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(20);
+    expect(box.y + box.height).toBeLessThanOrEqual(568);
+    await closeSheet(page);
+    await expect.poll(async () => (await readSave(page)).met).toBe(true);
     expect(requests, 'the bus window was loaded with everything else').toEqual([]);
+    const stood = (await readSave(page)).pos;
     await page.tap('button.read-briefing');
     await page.keyboard.press('ArrowLeft');
     await page.click('.briefing button.skip');
-    expect((await readSave(page)).pos).toEqual(before.pos);
+    expect((await readSave(page)).pos).toEqual(stood);
+    expect(before.pos.map).toBe('slice');
   });
 
   test('a save from the last release is not sent back to the advert', async ({ page }) => {

@@ -231,6 +231,8 @@ button.lang span:not(.on) { opacity: .65; }
 .contact .portrait, .message .portrait { float: left; margin: 0 8px 4px 0; }
 .contact .dialog-body > button { clear: both; display: block; margin: 8px auto 0; }
 .next-hint { font-weight: 700; }
+/* These two can run long: they stay under the banner and scroll. */
+.notice.contact, .notice.message { bottom: 4px; max-height: calc(100dvh - 28px); }
 .contact .dialog-body p + p, .message .dialog-body p + p, .ending p + p { margin-top: 8px; }
 
 /* ---------------------------------------------------------------- title */
@@ -332,7 +334,7 @@ button.lang span:not(.on) { opacity: .65; }
 }
 
 /* A few words from the town: a passer-by, a notice, an animal. */
-.chatter { top: auto; bottom: 6%; max-width: 480px; height: max-content; max-height: calc(100dvh - 40px); }
+.chatter { top: auto; bottom: 6%; max-width: 480px; height: max-content; max-height: calc(94dvh - 26px); }
 .chatter .dialog-body { font-size: 15px; line-height: 1.5; }
 .said + .said { margin-top: 10px; }
 .finding { display: grid; gap: 4px; padding: 8px 10px; background: #fff; border: 2px solid var(--ink); border-left: 8px solid var(--teal); border-radius: 6px; }
