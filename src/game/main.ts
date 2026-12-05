@@ -20,6 +20,7 @@ import { showTitle } from '../ui/title.ts';
 import { BootScene } from './BootScene.ts';
 import { BRIEFING, CITATIONS, COACH, EXTRAS, SCRIPTS, STORY, TOWNSFOLK, VOICES, WORLD } from './content.ts';
 import { listenToKeyboard, lock, unlock } from './control.ts';
+import { fallBack, renderType, watchDrawing } from './drawing.ts';
 import { TownScene } from './TownScene.ts';
 
 const stage = document.getElementById('stage')!;
@@ -77,23 +78,36 @@ function begin(boot: Phaser.Scene, data: SaveData): void {
 }
 
 function ready(boot: Phaser.Scene): void {
+  drawn();
   const sheet = (key: string) => boot.textures.get(key).getSourceImage() as HTMLImageElement;
   const names = ['ui', 'portraits', 'people', ...PICTURES] as const;
   cutArt(Object.fromEntries(names.map((n) => [n, sheet(n)])) as Sheets, boot.cache.json.get('atlas') as Atlas);
   showTitle(overlay, { storage, begin: (data) => begin(boot, data) });
 }
 
-const game = new Phaser.Game({
-  type: Phaser.AUTO,
-  parent: stage,
-  width: view().w,
-  height: view().h,
-  pixelArt: true,
-  banner: false,
-  audio: { noAudio: true },
-  scale: { mode: Phaser.Scale.NONE, zoom: view().zoom },
-  scene: [new BootScene(ready), TownScene],
-});
+function startGame(): Phaser.Game {
+  try {
+    return new Phaser.Game({
+      type: renderType,
+      parent: stage,
+      width: view().w,
+      height: view().h,
+      pixelArt: true,
+      banner: false,
+      audio: { noAudio: true },
+      scale: { mode: Phaser.Scale.NONE, zoom: view().zoom },
+      scene: [new BootScene(ready), TownScene],
+  });
+  } catch (error) {
+    // The game can fail the moment it asks for WebGL; the page then loads again to draw plainly.
+    fallBack();
+    throw error;
+  }
+}
+
+const game = startGame();
+
+const drawn = watchDrawing(game);
 
 const resize = () => {
   const { zoom, w, h } = view();

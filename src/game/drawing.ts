@@ -1,0 +1,68 @@
+// How the town is drawn. WebGL where it works; where a browser hands over a context that is lost or
+// never arrives (seen in Firefox on an iPhone), the page loads once more and draws on a plain canvas.
+// Plain drawing has no tints, so the market's dusk and the night after the report are left out.
+import Phaser from 'phaser';
+
+const FLAG = 'orang-sini-plain';
+const BOOT_MS = 12_000, LOST_MS = 1_500;
+
+const asked = new URLSearchParams(location.search).get('draw');
+
+function remembered(): boolean {
+  try { return sessionStorage.getItem(FLAG) === '1'; } catch { return false; }
+}
+
+/** True when this page draws on a plain canvas. `?draw=plain` and `?draw=webgl` choose by hand. */
+export const plain = asked === 'plain' || (asked !== 'webgl' && remembered());
+
+export const renderType = plain ? Phaser.CANVAS : Phaser.AUTO;
+
+/** How lamplight is laid on. Adding light needs WebGL: on a plain canvas it bleaches whatever is drawn next. */
+export const GLOW = plain ? Phaser.BlendModes.NORMAL : Phaser.BlendModes.ADD;
+
+/** Loads the page again to draw plainly. Does nothing when it already does. */
+export function fallBack(): void {
+  if (plain) return;
+  try {
+    sessionStorage.setItem(FLAG, '1');
+    location.reload();
+  } catch {
+    // Nowhere to remember the choice: carry it in the address instead.
+    const to = new URL(location.href);
+    to.searchParams.set('draw', 'plain');
+    location.replace(to);
+  }
+}
+
+/**
+ * Watches for the three ways WebGL lets the town down: an error or a long silence before the game
+ * is ready, and a context that is lost and does not come back. Returns what to call once ready.
+ */
+export function watchDrawing(game: Phaser.Game): () => void {
+  document.documentElement.dataset.draw = plain ? 'plain' : 'webgl';
+  if (plain) return () => {};
+  let ready = false;
+  const early = () => { if (!ready) fallBack(); };
+  window.addEventListener('error', early);
+  const slow = window.setTimeout(early, BOOT_MS);
+
+  const lost = () => {
+    const gl = (game.renderer as Phaser.Renderer.WebGL.WebGLRenderer | undefined)?.gl;
+    return !!gl && gl.isContextLost();
+  };
+  /** A hidden tab may lose its context and be given it back; only a loss in view counts. */
+  const check = () => {
+    if (document.hidden) return;
+    window.setTimeout(() => { if (!document.hidden && lost()) fallBack(); }, LOST_MS);
+  };
+  const listen = () => game.canvas?.addEventListener('webglcontextlost', check);
+  if (game.canvas) listen(); else game.events.once(Phaser.Core.Events.READY, listen);
+  document.addEventListener('visibilitychange', () => { if (lost()) check(); });
+
+  return () => {
+    ready = true;
+    window.clearTimeout(slow);
+    window.removeEventListener('error', early);
+    if (lost()) check();
+  };
+}

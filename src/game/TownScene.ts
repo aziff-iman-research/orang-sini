@@ -1,5 +1,6 @@
 // The walking town: one tile per step, people standing about, and meeting them.
 import Phaser from 'phaser';
+import { GLOW } from './drawing.ts';
 import { current, update } from '../state/store.ts';
 import { isLocked, lock, takeAction, takeDir, unlock } from './control.ts';
 import { WORLD } from './content.ts';
@@ -278,14 +279,14 @@ export class TownScene extends Phaser.Scene {
   /** A warm round of light from a lamp, a pane or an open door. */
   private shine(x: number, y: number): void {
     for (const [size, strength] of [[46, 0.1], [28, 0.12], [14, 0.14]] as const) {
-      this.add.ellipse(x, y, size, size * 0.8, LAMPLIGHT, strength).setBlendMode(Phaser.BlendModes.ADD).setDepth(OVERHEAD + 1);
+      this.add.ellipse(x, y, size, size * 0.8, LAMPLIGHT, strength).setBlendMode(GLOW).setDepth(OVERHEAD + 1);
     }
   }
 
   /** A pool of lamplight on the ground under a string of bulbs. */
   private glow(x: number, y: number): void {
     for (const [w, h] of [[26, 20], [16, 12]] as const) {
-      this.add.ellipse(x, y, w, h, LAMPLIGHT, 0.09).setBlendMode(Phaser.BlendModes.ADD).setDepth(-2);
+      this.add.ellipse(x, y, w, h, LAMPLIGHT, 0.09).setBlendMode(GLOW).setDepth(-2);
     }
   }
 

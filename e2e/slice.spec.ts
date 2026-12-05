@@ -534,3 +534,45 @@ test.describe('the town', () => {
     await expect.poll(async () => { const p = (await readSave(page)).pos; return `${p.x},${p.y}`; }).toBe('11,24');
   });
 });
+
+test.describe('a browser whose WebGL fails', () => {
+  const drawing = (page: Page) => page.evaluate(() => document.documentElement.dataset.draw);
+
+  test('the town can be drawn on a plain canvas', async ({ page }) => {
+    await page.goto('./?draw=plain');
+    await expect(page.locator('.title')).toBeVisible();
+    expect(await drawing(page)).toBe('plain');
+    await page.click('button[data-lang="en"]');
+    await enterName(page);
+    await readOpening(page);
+    await greeted(page);
+    await expect(page.locator('.notebook-button')).toBeVisible();
+  });
+
+  test('a context lost in town loads the game again, drawn plainly, with the save kept', async ({ page }) => {
+    await start(page);
+    expect(await drawing(page)).toBe('webgl');
+    await page.evaluate(() => {
+      const canvas = document.querySelector<HTMLCanvasElement>('#stage canvas')!;
+      canvas.getContext('webgl')!.getExtension('WEBGL_lose_context')!.loseContext();
+    });
+    await expect(page.locator('button.continue')).toBeVisible({ timeout: 10_000 });
+    expect(await drawing(page)).toBe('plain');
+    expect((await readSave(page)).name).toBe('Aina');
+  });
+
+  test('a context that never arrives starts the game drawn plainly', async ({ page }) => {
+    // The first request is the engine's own check that WebGL exists; the game's request is refused.
+    await page.addInitScript(() => {
+      const real = HTMLCanvasElement.prototype.getContext;
+      let asked = 0;
+      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+        if (type.includes('webgl') && asked++ > 0) return null;
+        return (real as (...a: unknown[]) => unknown).call(this, type, ...rest);
+      } as typeof real;
+    });
+    await page.goto('./');
+    await expect(page.locator('.title')).toBeVisible();
+    expect(await drawing(page)).toBe('plain');
+  });
+});

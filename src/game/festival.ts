@@ -1,6 +1,7 @@
 // The late evening at the market once the report is in: lanterns under the bulb strings and, for those
 // who do not mind movement, a few fireworks.
 import Phaser from 'phaser';
+import { GLOW } from './drawing.ts';
 
 const T = 16;
 /** The two strings of bulbs, by row, from one end of the market to the other. */
@@ -13,7 +14,7 @@ export function festival(scene: Phaser.Scene, depth: number): void {
       const at = { x: x * T + T / 2, y: row * T + 9 };
       scene.add.ellipse(at.x, at.y, 7, 9, 0xe0403c).setStrokeStyle(1, 0x1f1830).setDepth(depth + 1);
       scene.add.rectangle(at.x, at.y + 6, 1, 3, 0xf5ac1f).setDepth(depth + 1);
-      scene.add.ellipse(at.x, at.y, 18, 16, 0xffb347, 0.18).setBlendMode(Phaser.BlendModes.ADD).setDepth(depth);
+      scene.add.ellipse(at.x, at.y, 18, 16, 0xffb347, 0.18).setBlendMode(GLOW).setDepth(depth);
     }
   }
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
