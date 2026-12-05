@@ -1,4 +1,4 @@
-import { beforeEach, expect, test } from 'vitest';
+import { beforeEach, describe, expect, it, test } from 'vitest';
 import { clear, load, newSave, sanitiseName, save, SAVE_KEY } from '../../src/state/save.ts';
 
 // A plain in-memory Storage: Node 25's own localStorage global shadows jsdom's and does not work.
@@ -108,4 +108,16 @@ test.each(['briefed', 'coached', 'voiceTaught'])('%s, when present, must be true
   const bad = JSON.stringify({ ...newSave('en'), [key]: 'yes' });
   expect(load({ getItem: () => good } as unknown as Storage)).not.toBeNull();
   expect(load({ getItem: () => bad } as unknown as Storage)).toBeNull();
+});
+
+describe('story fields', () => {
+  const kept = (extra: object) => {
+    const storage = { getItem: () => JSON.stringify({ ...newSave('en'), ...extra }) } as unknown as Storage;
+    return load(storage);
+  };
+  it('loads a save with and without them', () => {
+    expect(kept({})).not.toBeNull();
+    expect(kept({ met: true, finished: false, read: 2, themes: { a: ['work'] } })).not.toBeNull();
+  });
+  it('rejects broken themes', () => expect(kept({ themes: { a: 'work' } })).toBeNull());
 });

@@ -1,6 +1,6 @@
 // Schema and rule checks for the game's content files. `npm run validate` runs this file.
 import {
-  COACH_KEYS, type BibleEntry, type Briefing, type Citation, type Coach, type InterviewScript, type L10n,
+  COACH_KEYS, CONTACT_ID, type Screen, type Story, type BibleEntry, type Briefing, type Citation, type Coach, type InterviewScript, type L10n,
   type Move, type Said, type TownData, type Townsfolk, type Voice, type World,
 } from './types.ts';
 
@@ -16,12 +16,13 @@ export interface Content {
   world?: World;
   townsfolk?: Townsfolk;
   citations?: Citation[];
+  story?: Story;
 }
 
 const blank = (s: unknown) => typeof s !== 'string' || s.trim() === '';
 
 /** Returns one message per problem; empty when the content is valid. */
-export function validateContent({ voices, interviews, town, bible, briefing, coach, world, townsfolk, citations = [] }: Content): string[] {
+export function validateContent({ voices, interviews, town, bible, briefing, coach, world, townsfolk, story, citations = [] }: Content): string[] {
   const problems: string[] = [];
   const byId = new Map(voices.map((v) => [v.id, v]));
   const text = (where: string, field: string, value: L10n | undefined) => {
@@ -135,7 +136,13 @@ export function validateContent({ voices, interviews, town, bible, briefing, coa
         if (!spots.some((s) => s.id === id)) problems.push(`${kind} ${id}: has words but is not placed`);
       }
     };
-    pair('person', world.people ?? [], townsfolk.people ?? {}, (where, p) => { text(where, 'name', p.name); said(where, 'lines', p.lines); });
+    for (const p of world.people ?? []) {
+      if (p.behind && townsfolk.people?.[p.id]?.lines?.some((l) => l.cite !== undefined)) {
+        problems.push(`person ${p.id}: a stall holder carries no study finding`);
+      }
+    }
+    // The contact's words are part of the story.
+    pair('person', (world.people ?? []).filter((p) => p.id !== CONTACT_ID), townsfolk.people ?? {}, (where, p) => { text(where, 'name', p.name); said(where, 'lines', p.lines); });
     pair('thing', world.things ?? [], townsfolk.things ?? {}, (where, t) => { text(where, 'title', t.title); said(where, 'body', t.body); });
     pair('animal', world.animals ?? [], townsfolk.animals ?? {}, (where, a) => text(where, 'line', a.line));
     const doors = world.doors ?? [];
@@ -144,6 +151,48 @@ export function validateContent({ voices, interviews, town, bible, briefing, coa
         problems.push(`world: door ${d.map} ${d.x},${d.y} leads to ${d.to.map} with no way back`);
       }
     }
+  }
+
+  if (story) {
+    const screen = (where: string, s: Screen | undefined) => {
+      text(where, 'title', s?.title);
+      if (!s?.body?.length) problems.push(`${where}: has no body`);
+      (s?.body ?? []).forEach((para, i) => text(where, `body[${i}]`, para));
+    };
+    const lines = (where: string, field: string, list: L10n[] | undefined) => {
+      if (!list?.length) problems.push(`${where}: has no ${field}`);
+      (list ?? []).forEach((l, i) => text(where, `${field}[${i}]`, l));
+    };
+    screen('story advert', story.advert);
+    text('story advert', 'apply', story.advert?.apply);
+    text('story hiring', 'opening', story.hiring?.opening);
+    text('story hiring', 'closing', story.hiring?.closing);
+    if (!story.hiring?.questions?.length) problems.push('story hiring: has no questions');
+    (story.hiring?.questions ?? []).forEach((q, i) => {
+      text('story hiring', `questions[${i}].ask`, q.ask);
+      if (!(q.replies?.length >= 2)) problems.push(`story hiring: questions[${i}] needs two replies`);
+      (q.replies ?? []).forEach((r, j) => {
+        text('story hiring', `questions[${i}].replies[${j}].says`, r.says);
+        text('story hiring', `questions[${i}].replies[${j}].answer`, r.answer);
+      });
+    });
+    screen('story bus', story.bus);
+    text('story lead', 'name', story.lead?.name);
+    text('story contact', 'name', story.contact?.name);
+    lines('story contact', 'arrival', story.contact?.arrival);
+    for (const key of ['waiting', 'ready', 'after'] as const) text('story contact', key, story.contact?.[key]);
+    for (const v of voices) text('story hints', v.id, story.hints?.[v.id]);
+    for (const id of Object.keys(story.hints ?? {})) {
+      if (!byId.has(id)) problems.push(`story hints: ${id} names no voice`);
+    }
+    (story.messages ?? []).forEach((m, i) => lines('story messages', `[${i}].body`, m.body));
+    if (!(story.themes?.length >= 4)) problems.push('story themes: needs at least 4');
+    (story.themes ?? []).forEach((th) => text('story themes', th.id, th.label));
+    screen('story writeup', story.writeup);
+    text('story writeup', 'pick', story.writeup?.pick);
+    text('story writeup', 'filed', story.writeup?.filed);
+    for (const key of ['title', 'intro', 'shared', 'apart'] as const) text('story report', key, story.report?.[key]);
+    lines('story ending', 'lines', story.ending?.lines);
   }
 
   return problems;
@@ -194,7 +243,8 @@ export async function validateRoot(root: string): Promise<string[]> {
   const world = read<World>('content/world.json', { doors: [], people: [], things: [], animals: [] });
   const townsfolk = read<Townsfolk>('content/townsfolk.json', { people: {}, things: {}, animals: {} });
   const citations = read<Citation[]>('content/citations.json', []);
-  return [...problems, ...validateContent({ voices, interviews, town, bible, briefing, coach, world, townsfolk, citations })];
+  const story = existsSync(join(root, 'content/story.json')) ? read<Story>('content/story.json', {} as Story) : undefined;
+  return [...problems, ...validateContent({ voices, interviews, town, bible, briefing, coach, world, townsfolk, citations, story })];
 }
 
 async function main(): Promise<void> {

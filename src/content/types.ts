@@ -53,7 +53,8 @@ export type Facing = 'up' | 'down' | 'left' | 'right';
 export interface Spot { id: string; map: string; x: number; y: number }
 export interface World {
   doors: { map: string; x: number; y: number; to: { map: string; x: number; y: number; facing: Facing } }[];
-  people: (Spot & { facing: Facing; sprite: string })[];
+  /** `behind`: a stall holder, drawn standing behind their counter. */
+  people: (Spot & { facing: Facing; sprite: string; behind?: boolean })[];
   things: Spot[];                                        // the tile holds a visible object and blocks
   animals: (Spot & { sprite: string; roam: number })[];  // roam: tiles it may wander from x,y
 }
@@ -66,4 +67,28 @@ export interface Townsfolk {
 /** A finding the town may paraphrase: where it is printed, with no quote. */
 export interface Citation {
   id: string; report: ReportId; section: string; printedPage: number; pdfPage: number; hard: boolean;
+}
+
+/** The person at the bus station who is not an interview: they greet the player and see the story through. */
+export const CONTACT_ID = 'p-contact';
+/** Voices held before the report can be written up. */
+export const WRITE_UP_AT = 5;
+
+export interface Source { report: ReportId; printedPage: number; pdfPage: number }
+export interface Screen { title: L10n; body: L10n[]; sources: Source[] }
+export interface Teller { name: L10n; portrait: string }
+export interface Story {
+  advert: Screen & { apply: L10n };
+  hiring: { opening: L10n; questions: { ask: L10n; replies: { says: L10n; answer: L10n }[] }[]; closing: L10n };
+  bus: Screen;
+  lead: Teller;
+  contact: Teller & { arrival: L10n[]; waiting: L10n; ready: L10n; after: L10n };
+  /** Where to find each person, by voice id, in the order the story suggests them. */
+  hints: Record<string, L10n>;
+  /** The team lead writing to the player, once that many voices are held. */
+  messages: { after: number; body: L10n[]; sources: Source[] }[];
+  themes: { id: string; label: L10n }[];
+  writeup: Screen & { pick: L10n; filed: L10n };
+  report: { title: L10n; intro: L10n; shared: L10n; apart: L10n };
+  ending: { lines: L10n[] };
 }

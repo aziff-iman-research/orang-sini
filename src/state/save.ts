@@ -8,6 +8,8 @@ export interface SaveData {
   held: string[]; attempted: Record<string, number>; pos: { map: string; x: number; y: number };
   /** Added after the first release, so a save may lack them. */
   briefed?: boolean; coached?: boolean; voiceTaught?: boolean;
+  /** The story: the contact met, themes picked per voice, the report written, voices when the lead last wrote. */
+  met?: boolean; themes?: Record<string, string[]>; finished?: boolean; read?: number;
 }
 
 const NAME_LENGTH = 12;
@@ -35,7 +37,10 @@ function isSaveData(d: unknown): d is SaveData {
     && isRecord(d.attempted) && Object.values(d.attempted).every(Number.isFinite)
     && isRecord(d.pos) && typeof d.pos.map === 'string'
     && Number.isFinite(d.pos.x) && Number.isFinite(d.pos.y)
-    && [d.briefed, d.coached, d.voiceTaught].every((v) => v === undefined || typeof v === 'boolean');
+    && [d.briefed, d.coached, d.voiceTaught, d.met, d.finished].every((v) => v === undefined || typeof v === 'boolean')
+    && (d.read === undefined || Number.isInteger(d.read))
+    && (d.themes === undefined || (isRecord(d.themes) && Object.values(d.themes)
+      .every((ids) => Array.isArray(ids) && ids.every((id) => typeof id === 'string'))));
 }
 
 /** Null when there is no save or it cannot be used. Never throws. */
