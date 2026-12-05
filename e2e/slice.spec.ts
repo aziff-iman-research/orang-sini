@@ -16,6 +16,7 @@ const quoteOf = (id: string) => bible.find((e) => e.id === id)!.quote;
 /** Who and what holds a tile on a map. Animals do not. */
 const holding = (map: string): Point[] => [
   ...(map === 'slice' ? npcs : []), ...world.people.filter((p) => p.map === map), ...world.things.filter((t) => t.map === map),
+  ...world.animals.filter((a) => a.map === map && a.roam === 0),
 ];
 const wayTo = (map: MapId, from: Point, to: Point) =>
   route(grids[map], holding(map), world.doors.filter((d) => d.map === map), from, to);
