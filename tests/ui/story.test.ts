@@ -148,6 +148,11 @@ describe('in town', () => {
     choose(root, '.write-now');
     choose(root, '.writeup .next');
     for (let i = 0; i < five.length; i++) {
+      // the hard quote is gone over only beside its pair
+      if (root.querySelector('.writeup [data-voice-id="second"]')) {
+        expect(root.querySelector('.writeup .pair [data-voice-id="first"]')).not.toBeNull();
+        expect(root.querySelector('.writeup .heard')).toBeNull();
+      }
       if (i === 1) choose(root, '[data-theme-id="work"]');
       if (i >= 2) choose(root, '[data-theme-id="home"]');
       if (i === 4) choose(root, '[data-theme-id="vote"]');
@@ -163,4 +168,12 @@ describe('in town', () => {
     meet();
     expect(root.querySelector('.read-report')).not.toBeNull();
   });
+});
+
+test('a hard quote whose pair is not held is written up with its framing and the other-side marker', async () => {
+  const { openWriteup } = await import('../../src/ui/story/writeup.ts');
+  openWriteup(root, story, [voices[2]!], () => {}, () => {});
+  choose(root, '.writeup .next');
+  expect(root.querySelector('.writeup .card .other-side')).not.toBeNull();
+  expect(text(root, '.writeup .card .framing')).toContain('framing second');
 });

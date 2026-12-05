@@ -257,8 +257,8 @@
           "ms": "Tiga. Perhatikan cara awak jumpa orang: Zura tunjuk arah, dan satu perbualan membawa kepada yang seterusnya."
         },
         {
-          "en": "The studies found people in similar ways. Orang Kita and the Chinese youth study went through youth and community organisations, the Indian youth study often relied on community liaisons, and the Chinese youth study adds referrals from earlier interviewees.",
-          "ms": "Kajian-kajian itu mencari peserta dengan cara yang serupa. Orang Kita dan kajian belia Cina melalui pertubuhan belia dan komuniti, kajian belia India sering bergantung pada penghubung komuniti, dan kajian belia Cina turut menambah rujukan daripada peserta yang ditemu bual lebih awal."
+          "en": "The studies found people in similar ways. All three went through youth organisations and community networks. The Indian youth study also relied on local community liaisons, Orang Kita describes snowball sampling, and the Chinese youth study names referrals from earlier interviewees.",
+          "ms": "Kajian-kajian itu mencari peserta dengan cara yang serupa. Ketiga-tiganya melalui pertubuhan belia dan rangkaian komuniti. Kajian belia India turut bergantung pada penghubung komuniti tempatan, Orang Kita menyebut pensampelan bola salji, dan kajian belia Cina menyebut rujukan daripada peserta yang ditemu bual lebih awal."
         }
       ],
       "sources": [
@@ -276,6 +276,16 @@
           "report": "kosj-indian",
           "printedPage": 13,
           "pdfPage": 13
+        },
+        {
+          "report": "kosj-indian",
+          "printedPage": 10,
+          "pdfPage": 10
+        },
+        {
+          "report": "orang-kita",
+          "printedPage": 8,
+          "pdfPage": 9
         }
       ]
     },
@@ -390,8 +400,8 @@
         "ms": "Rumah tumpangan itu ada sebuah meja, sebuah lampu dan kipas yang berbunyi tik-tik. Anda membuka buku nota dan meneliti semula apa yang dikatakan oleh setiap orang."
       },
       {
-        "en": "All three studies transcribed their recordings for analysis. Orang Kita and the Chinese youth study describe coding the interviews into themes, and the Chinese youth study also noted where participants differed from one another.",
-        "ms": "Ketiga-tiga kajian mentranskripsi rakaman mereka untuk dianalisis. Orang Kita dan kajian belia Cina menerangkan pengekodan temu bual kepada tema, dan kajian belia Cina juga mencatat di mana peserta berbeza antara satu sama lain."
+        "en": "All three studies transcribed their recordings and analysed them by theme. Orang Kita and the Chinese youth study describe coding the interviews, and the Chinese youth study also noted where participants differed from one another.",
+        "ms": "Ketiga-tiga kajian mentranskripsi rakaman mereka dan menganalisisnya mengikut tema. Orang Kita dan kajian belia Cina menerangkan pengekodan temu bual, dan kajian belia Cina juga mencatat di mana peserta berbeza antara satu sama lain."
       },
       {
         "en": "Your turn, in a game's small way. For each voice, pick the themes you hear in it, then see the section its report printed it under. No choice is right or wrong.",
@@ -423,6 +433,11 @@
         "report": "kosj-indian",
         "printedPage": 13,
         "pdfPage": 13
+      },
+      {
+        "report": "kosj-indian",
+        "printedPage": 10,
+        "pdfPage": 10
       }
     ],
     "pick": {
@@ -440,8 +455,8 @@
       "ms": "Laporan lapangan: Seri Singgah"
     },
     "intro": {
-      "en": "Voices heard in Seri Singgah, an invented town. Each quote is printed in a published study and shown with its report and page. The themes are this fieldworker's own reading.",
-      "ms": "Suara-suara yang didengar di Seri Singgah, sebuah pekan rekaan. Setiap petikan dicetak dalam kajian terbitan dan ditunjukkan bersama laporan dan halamannya. Tema-temanya ialah bacaan penyelidik lapangan ini sendiri."
+      "en": "Voices heard in Seri Singgah, an invented town. Each quote is printed in a published study and shown with its report and page. The themes are this fieldworker's own reading. The names are the game's, for invented people. The studies name no participant.",
+      "ms": "Suara-suara yang didengar di Seri Singgah, sebuah pekan rekaan. Setiap petikan dicetak dalam kajian terbitan dan ditunjukkan bersama laporan dan halamannya. Tema-temanya ialah bacaan penyelidik lapangan ini sendiri. Nama-nama ini rekaan permainan, untuk watak rekaan. Kajian-kajian itu tidak menamakan mana-mana peserta."
     },
     "shared": {
       "en": "Themes you heard in more than one voice",
