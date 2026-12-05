@@ -5,7 +5,7 @@ import { isLocked, lock, takeAction, takeDir, unlock } from './control.ts';
 import { WORLD } from './content.ts';
 import { CONTACT_ID } from '../content/types.ts';
 import { festival } from './festival.ts';
-import { inMarket, isLamp, spriteTint, tileTint } from './light.ts';
+import { inMarket, isLamp, spriteTint, tileTint, unlit } from './light.ts';
 import { isFriend } from '../ui/story/extras.ts';
 import type { Atlas } from '../ui/art.ts';
 import { canEnter, DIRS, dirTo, SCREEN, step, type Dir, type Point } from './grid.ts';
@@ -257,7 +257,7 @@ export class TownScene extends Phaser.Scene {
       layer.forEachTile((tile) => {
         const name = names.get(tile.index);
         tile.tint = tileTint(this.map, tile.x, tile.y, true, name);
-        if (layer !== this.layers[0] && isLamp(name)) this.shine(tile.pixelX + T / 2, tile.pixelY + T / 2);
+        if (layer !== this.layers[0] && isLamp(name) && !unlit(this.map, tile.x, tile.y)) this.shine(tile.pixelX + T / 2, tile.pixelY + T / 2);
       });
     }
     for (const lifted of this.overhead) {
@@ -267,7 +267,7 @@ export class TownScene extends Phaser.Scene {
       });
     }
     if (this.map === 'slice') {
-      for (const door of this.doors) this.shine(door.x * T + T / 2, door.y * T + T);
+      for (const door of this.doors) if (!unlit(this.map, door.x, door.y)) this.shine(door.x * T + T / 2, door.y * T + T);
       festival(this, OVERHEAD);
     }
     for (const person of this.people) person.body.setTint(this.lit(person));

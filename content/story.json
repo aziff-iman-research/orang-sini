@@ -235,8 +235,8 @@
       ],
       "detail": [
         {
-          "en": "The easing in is from the reports: Orang Kita and the Chinese youth study began with rapport and simpler questions and kept harder ones for later. The Indian youth study kept its questions mainly open-ended and let their order vary with the answers. All three asked follow-up questions where something mattered.",
-          "ms": "Cara beransur itu datang daripada laporan: Orang Kita dan kajian belia Cina bermula dengan membina hubungan dan soalan yang lebih mudah, dan menyimpan soalan yang lebih sukar untuk kemudian. Soalan kajian belia India kebanyakannya terbuka, dan susunannya berubah mengikut jawapan. Ketiga-tiganya bertanya soalan susulan apabila sesuatu itu penting."
+          "en": "The easing in is from the reports: all three studies began with rapport and simpler questions, kept harder ones for later, and asked follow-up questions where something mattered.",
+          "ms": "Cara beransur itu datang daripada laporan: ketiga-tiga kajian bermula dengan membina hubungan dan soalan yang lebih mudah, menyimpan soalan yang lebih sukar untuk kemudian, dan bertanya soalan susulan apabila sesuatu itu penting."
         }
       ],
       "sources": [
@@ -267,8 +267,8 @@
       ],
       "detail": [
         {
-          "en": "The studies found people in similar ways. All three went through youth organisations and community networks. The Indian youth study also relied on local community liaisons, Orang Kita describes snowball sampling, and the Chinese youth study names referrals from earlier interviewees.",
-          "ms": "Kajian-kajian itu mencari peserta dengan cara yang serupa. Ketiga-tiganya melalui pertubuhan belia dan rangkaian komuniti. Kajian belia India turut bergantung pada penghubung komuniti tempatan, Orang Kita menyebut pensampelan bola salji, dan kajian belia Cina menyebut rujukan daripada peserta yang ditemu bual lebih awal."
+          "en": "The studies found people in similar ways: all three went through youth organisations and community networks, and one contact led to another.",
+          "ms": "Kajian-kajian itu mencari peserta dengan cara yang serupa: ketiga-tiganya melalui pertubuhan belia dan rangkaian komuniti, dan seorang kenalan membawa kepada yang lain."
         }
       ],
       "sources": [
@@ -309,11 +309,16 @@
       ],
       "detail": [
         {
-          "en": "The Chinese youth study says that when certain groups or perspectives were missing, the team deliberately looked for people who could fill those gaps. The Indian youth study separately held a roundtable to follow up on its findings: some who came had been interviewed before, and others were included to offer a different perspective.",
-          "ms": "Kajian belia Cina menyatakan bahawa apabila kumpulan atau perspektif tertentu tiada, pasukannya sengaja mencari orang yang boleh mengisi jurang itu. Kajian belia India secara berasingan mengadakan sesi meja bulat untuk membuat susulan terhadap dapatannya: sebahagian yang hadir pernah ditemu bual sebelum ini, dan yang lain disertakan untuk memberi perspektif berbeza."
+          "en": "In all three studies, when certain groups or perspectives were missing, the team looked for people who could fill those gaps.",
+          "ms": "Dalam ketiga-tiga kajian, apabila kumpulan atau perspektif tertentu tiada, pasukan mencari orang yang boleh mengisi jurang itu."
         }
       ],
       "sources": [
+        {
+          "report": "orang-kita",
+          "printedPage": 9,
+          "pdfPage": 10
+        },
         {
           "report": "kosj-chinese",
           "printedPage": 10,
@@ -417,8 +422,8 @@
         "ms": "Rumah tumpangan itu ada sebuah meja, sebuah lampu dan kipas yang berbunyi tik-tik. Anda membuka buku nota dan meneliti semula apa yang dikatakan oleh setiap orang."
       },
       {
-        "en": "All three studies transcribed their recordings and analysed them by theme.",
-        "ms": "Ketiga-tiga kajian mentranskripsi rakaman mereka dan menganalisisnya mengikut tema."
+        "en": "All three studies transcribed their recordings, coded the interviews and grouped them into themes, noting where participants differed from one another.",
+        "ms": "Ketiga-tiga kajian mentranskripsi rakaman mereka, mengekod temu bual dan mengelompokkannya mengikut tema, sambil mencatat di mana peserta berbeza antara satu sama lain."
       },
       {
         "en": "Your turn, in a game's small way. For each voice, pick the themes you hear in it, then see the section its report printed it under. No choice is right or wrong.",
