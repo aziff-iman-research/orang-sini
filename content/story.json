@@ -192,8 +192,14 @@
           "ms": "Suara pertama awak. Syabas."
         },
         {
-          "en": "Keep starting the way you did: say what the study is for, ask, and keep names out. All three studies recorded only with consent, and kept people anonymous or their identities confidential.",
-          "ms": "Teruskan mula macam tadi: terangkan tujuan kajian, minta izin, dan jangan sebut nama. Ketiga-tiga kajian merakam hanya dengan persetujuan, dan sama ada tidak menamakan peserta atau merahsiakan identiti mereka."
+          "en": "Keep starting the way you did: say what the study is for, ask, and keep names out.",
+          "ms": "Teruskan mula macam tadi: terangkan tujuan kajian, minta izin, dan jangan sebut nama."
+        }
+      ],
+      "detail": [
+        {
+          "en": "All three studies recorded only with consent, and kept people anonymous or their identities confidential.",
+          "ms": "Ketiga-tiga kajian merakam hanya dengan persetujuan, dan sama ada tidak menamakan peserta atau merahsiakan identiti mereka."
         }
       ],
       "sources": [
@@ -225,7 +231,9 @@
         {
           "en": "Two. You're reading the field notes well. Those, like the bars, are only the game's way of showing what a listener picks up.",
           "ms": "Dua. Awak pandai membaca nota lapangan. Nota itu, macam bar juga, cuma cara permainan ini menunjukkan apa yang dapat ditangkap oleh seorang pendengar."
-        },
+        }
+      ],
+      "detail": [
         {
           "en": "The easing in is from the reports: Orang Kita and the Chinese youth study began with rapport and simpler questions and kept harder ones for later. All three asked follow-up questions where something mattered.",
           "ms": "Cara beransur itu datang daripada laporan: Orang Kita dan kajian belia Cina bermula dengan membina hubungan dan soalan yang lebih mudah, dan menyimpan soalan yang lebih sukar untuk kemudian. Ketiga-tiganya bertanya soalan susulan apabila sesuatu itu penting."
@@ -255,7 +263,9 @@
         {
           "en": "Three. Notice how you've been finding people: Zura pointed, and one conversation led to the next.",
           "ms": "Tiga. Perhatikan cara awak jumpa orang: Zura tunjuk arah, dan satu perbualan membawa kepada yang seterusnya."
-        },
+        }
+      ],
+      "detail": [
         {
           "en": "The studies found people in similar ways. All three went through youth organisations and community networks. The Indian youth study also relied on local community liaisons, Orang Kita describes snowball sampling, and the Chinese youth study names referrals from earlier interviewees.",
           "ms": "Kajian-kajian itu mencari peserta dengan cara yang serupa. Ketiga-tiganya melalui pertubuhan belia dan rangkaian komuniti. Kajian belia India turut bergantung pada penghubung komuniti tempatan, Orang Kita menyebut pensampelan bola salji, dan kajian belia Cina menyebut rujukan daripada peserta yang ditemu bual lebih awal."
@@ -295,7 +305,9 @@
         {
           "en": "Four. Now look at who is not in your notebook yet.",
           "ms": "Empat. Sekarang tengok siapa yang belum ada dalam buku nota awak."
-        },
+        }
+      ],
+      "detail": [
         {
           "en": "The Chinese youth study says that when certain groups or perspectives were missing, the team deliberately looked for people who could fill those gaps.",
           "ms": "Kajian belia Cina menyatakan bahawa apabila kumpulan atau perspektif tertentu tiada, pasukannya sengaja mencari orang yang boleh mengisi jurang itu."
@@ -441,8 +453,8 @@
       }
     ],
     "pick": {
-      "en": "Which themes do you hear in this voice?",
-      "ms": "Tema apa yang anda dengar dalam suara ini?"
+      "en": "Pick any themes you hear in this voice, as many as feel right.",
+      "ms": "Pilih mana-mana tema yang anda dengar dalam suara ini, seberapa banyak yang anda rasa sesuai."
     },
     "filed": {
       "en": "The report printed it under",
@@ -474,8 +486,8 @@
         "ms": "Saya dah baca. Dua kali."
       },
       {
-        "en": "You let each of them say it their own way, and you kept every name out. That is the job.",
-        "ms": "Awak biarkan setiap seorang bercakap dengan cara mereka sendiri, dan awak tak sebut satu nama pun. Itulah kerjanya."
+        "en": "You let each of them say it their own way, and nobody real can be picked out from a word of it. That is the job.",
+        "ms": "Awak biarkan setiap seorang bercakap dengan cara mereka sendiri, dan tak ada orang sebenar yang boleh dikenal pasti daripada satu perkataan pun. Itulah kerjanya."
       },
       {
         "en": "One invented town can't speak for a country, and it doesn't need to. The three reports hold far more voices than you could carry. Go and read them.",

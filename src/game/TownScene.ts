@@ -3,6 +3,7 @@ import Phaser from 'phaser';
 import { current, update } from '../state/store.ts';
 import { isLocked, lock, takeAction, takeDir, unlock } from './control.ts';
 import { WORLD } from './content.ts';
+import { CONTACT_ID } from '../content/types.ts';
 import { festival } from './festival.ts';
 import { isFriend } from '../ui/story/extras.ts';
 import type { Atlas } from '../ui/art.ts';
@@ -51,6 +52,7 @@ export class TownScene extends Phaser.Scene {
   /** Everyday things already in the way, which can be wondered at. */
   private thoughts: Target[] = [];
   private festive = false;
+  private marker: Phaser.GameObjects.Container | null = null;
   private friend: Phaser.GameObjects.Sprite | null = null;
   private friendRow = 0;
   private people: Standing[] = [];
@@ -83,6 +85,7 @@ export class TownScene extends Phaser.Scene {
     this.walking = false;
     this.festive = false;
     this.friend = null;
+    this.marker = null;
     this.thoughts = (WORLD.thoughts ?? []).filter((s) => s.map === this.map).map((s): Target => ({ kind: 'thought', id: s.id, x: s.x, y: s.y }));
 
     const data = this.cache.tilemap.get(this.map).data as TiledMap;
@@ -108,6 +111,8 @@ export class TownScene extends Phaser.Scene {
     }
     const things = WORLD.things.filter((t) => t.map === this.map).map((t): Target => ({ kind: 'thing', id: t.id, x: t.x, y: t.y }));
     this.standing = [...this.people, ...things];
+    const contact = this.people.find((p) => p.id === CONTACT_ID);
+    if (contact && !current().met) this.marker = this.mark(contact);
     for (const a of WORLD.animals.filter((a) => a.map === this.map)) this.addAnimal(a, atlas);
     // One asleep stays where it is, and is walked round like anything else.
     this.standing.push(...this.animals.filter((a) => a.roam === 0));
@@ -149,6 +154,10 @@ export class TownScene extends Phaser.Scene {
   }
 
   override update(time: number): void {
+    if (this.marker && current().met) {
+      this.marker.destroy();
+      this.marker = null;
+    }
     this.afterwards(time);
     this.stir(time);
     if (this.walking || isLocked()) return;
@@ -253,6 +262,18 @@ export class TownScene extends Phaser.Scene {
     return this.add.sprite(at.x * T + T / 2, (at.y + 1) * T, 'people', row * 12 + FACING_COLUMN[facing])
       .setOrigin(0.5, 1)
       .setDepth((at.y + 1) * T);
+  }
+
+  /** A bobbing mark over the one to go to first. */
+  private mark(at: Point): Phaser.GameObjects.Container {
+    const x = at.x * T + T / 2, y = at.y * T - 12;
+    const sign = this.add.container(x, y, [
+      this.add.rectangle(0, 0, 9, 12, 0xf5ac1f).setStrokeStyle(1, 0x1f1830),
+      this.add.rectangle(0, -2, 2, 5, 0x1f1830),
+      this.add.rectangle(0, 3, 2, 2, 0x1f1830),
+    ]).setDepth(OVERHEAD + 3);
+    this.tweens.add({ targets: sign, y: y - 3, duration: 450, yoyo: true, repeat: -1 });
+    return sign;
   }
 
   /** A stall holder stands behind the counter: raised, cut off at the waist, and shifting their weight. */

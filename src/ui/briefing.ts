@@ -8,8 +8,10 @@ import { reveal, sourceList } from './source.ts';
 import { say } from './words.ts';
 
 /** The first time through, the briefing is read to its end; read again later it can be left from any page. */
-export function showBriefing(root: HTMLElement, briefing: Briefing, onDone: () => void, skippable = true): void {
-  let at = 0;
+export function showBriefing(
+  root: HTMLElement, briefing: Briefing, onDone: () => void, skippable = true, from?: string,
+): void {
+  let at = Math.max(0, briefing.pages.findIndex((p) => p.id === from));
   const lang = langToggle();
   const count = h('p', { class: 'page-count' });
   const title = h('h2');
@@ -38,7 +40,7 @@ export function showBriefing(root: HTMLElement, briefing: Briefing, onDone: () =
     title.textContent = t(page.title);
     el.setAttribute('aria-label', title.textContent);
     body.replaceChildren(...page.body.map((p) => h('p', {}, t(p))));
-    if (page.sources.length) body.append(reveal([sourceList(page.sources)]));
+    if (page.sources.length) body.append(reveal([...(page.detail ?? []).map((p) => h('p', {}, t(p))), sourceList(page.sources)]));
     const hadFocus = nav.contains(document.activeElement);
     const back = button(say('briefing.back'), 'back', () => turn(-1));
     back.disabled = at === 0;

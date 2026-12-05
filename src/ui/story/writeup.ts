@@ -6,7 +6,7 @@ import { current, update } from '../../state/store.ts';
 import { withPortrait } from '../art.ts';
 import { button, h } from '../dom.ts';
 import { printed } from '../source.ts';
-import { renderEntry } from '../voiceCard.ts';
+import { renderCard, sectionLines } from '../voiceCard.ts';
 import { say } from '../words.ts';
 import { paragraphs } from './prologue.ts';
 import { openSheet } from './sheet.ts';
@@ -21,6 +21,22 @@ const bare = (voice: Voice): Node[] => [
   ...(voice.quoteLang === getLang() ? [] : [h('p', { class: 'heard-gloss' }, `${say('card.translation')}: ${voice.quoteGloss}`)]),
   h('p', { class: 'source' }, `${say('card.source')}: `, ...printed(voice)),
 ];
+
+/**
+ * A hard quote never travels alone: its pair stands above it, or its framing round it. The cards are
+ * stacked, and the one being filed is marked and comes last, next to the themes.
+ */
+function framed(voice: Voice, held: Voice[]): Node[] {
+  const ids = held.map((v) => v.id);
+  const pair = held.find((v) => v.id === voice.pairId);
+  const marked = (v: Voice, label: 'writeup.tagging' | 'writeup.beside') => {
+    const card = renderCard(v, ids, held);
+    card.classList.add(label === 'writeup.tagging' ? 'tagging' : 'beside');
+    card.prepend(h('p', { class: 'card-role' }, say(label)));
+    return card;
+  };
+  return [h('div', { class: 'stacked' }, ...(pair ? [marked(pair, 'writeup.beside')] : []), marked(voice, 'writeup.tagging'))];
+}
 
 /** `held` in the order heard. `done` runs when every voice is filed; `leave` when the player puts it off. */
 export function openWriteup(root: HTMLElement, story: Story, held: Voice[], done: () => void, leave: () => void): void {
@@ -58,14 +74,12 @@ export function openWriteup(root: HTMLElement, story: Story, held: Voice[], done
         button(t(th.label), 'theme', () => toggle(voice.id, th.id),
           { 'data-theme-id': th.id, 'data-key': `theme-${th.id}`, 'aria-pressed': String(mine.includes(th.id)) }))),
       ...(mine.length
-        ? [h('div', { class: 'filed' }, h('p', {}, t(story.writeup.filed)), h('p', { class: 'section', lang: 'en' }, voice.section))]
+        ? [h('div', { class: 'filed' }, h('p', {}, t(story.writeup.filed)), ...sectionLines(voice))]
         : []),
     ];
     return {
       title: `${voice.character.name} · ${at + 1}/${held.length}`,
-      // A hard quote never travels alone: it is shown as the notebook shows it, beside its pair or framed.
-      // That makes a long card, so the themes come before it, where they cannot be missed.
-      body: voice.hard ? [...filing, renderEntry(voice, held.map((v) => v.id), held)] : [...bare(voice), ...filing],
+      body: [...(voice.hard ? framed(voice, held) : bare(voice)), ...filing],
       buttons: [later(), button(say('briefing.back'), 'back', () => go(at - 1), { 'data-key': 'back' }), next],
     };
   });

@@ -104,6 +104,10 @@
           "ms": "Ada orang cakap macam tu kat awak? Bagi saya sekejap. Saya nak tengok sama ada ia jawab apa yang saya tertanya-tanya, pasal mereka yang habis belajar kat sini."
         }
       },
+      "wrongVoice": {
+        "en": "Thank you for telling me. That's a different matter, though. I was wondering about the ones who finished here. Perhaps you'll hear from one of them.",
+        "ms": "Terima kasih sebab beritahu. Tapi itu perkara lain. Saya tertanya-tanya pasal mereka yang dah habis belajar kat sini. Mungkin awak akan dengar daripada salah seorang daripada mereka."
+      },
       "says": {
         "listen": {
           "en": "(You nod and wait for her to go on.)",
@@ -251,5 +255,9 @@
   "realStory": {
     "en": "All right. Write it down, then, the way it happened to me. And keep that other voice beside mine. They belong on the same page.",
     "ms": "Baiklah. Tulislah, macam mana ia berlaku pada saya. Dan letak suara yang satu lagi tu di sebelah suara saya. Dua-dua patut ada dalam halaman yang sama."
+  },
+  "again": {
+    "en": "I'm sorry, that's what you did a moment ago, and it still isn't what I was hoping for. Perhaps something different?",
+    "ms": "Maaf, itu yang awak buat tadi, dan masih bukan yang saya harapkan. Mungkin cuba sesuatu yang lain?"
   }
 }

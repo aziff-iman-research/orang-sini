@@ -7,6 +7,7 @@ import { current, replace, storage, update } from '../state/store.ts';
 import { cutArt, PICTURES, type Atlas, type Sheets } from '../ui/art.ts';
 import { mountChatter } from '../ui/chatter.ts';
 import { showBriefing } from '../ui/briefing.ts';
+import { CONTACT_ID } from '../content/types.ts';
 import { openEnd } from '../ui/story/end.ts';
 import { mountExtras } from '../ui/story/extras.ts';
 import { mountStory } from '../ui/story/mount.ts';
@@ -50,11 +51,17 @@ function begin(boot: Phaser.Scene, data: SaveData): void {
     unlock('briefing');
     update({ briefed: true });
   };
-  const brief = () => {
+  const brief = (from?: string) => {
     lock('briefing');
-    showBriefing(overlay, BRIEFING, arrived);
+    showBriefing(overlay, BRIEFING, arrived, true, from);
   };
-  mountHud(overlay, { voices: VOICES, touch: hasTouch(), brief, story: STORY, end, farewell: EXTRAS.farewell });
+  /** Off the bus: the contact speaks first, so nobody has to guess who they are. */
+  const greeted = () => {
+    arrived();
+    lock('meet');
+    window.dispatchEvent(new CustomEvent('os:look', { detail: { kind: 'person', id: CONTACT_ID } }));
+  };
+  mountHud(overlay, { voices: VOICES, touch: hasTouch(), brief: () => brief('how'), story: STORY, end, farewell: EXTRAS.farewell });
   window.addEventListener('os:meet', () => play('meet'));
   window.addEventListener('os:voice', () => play('voice'));
   boot.scene.start('Town');
@@ -63,7 +70,7 @@ function begin(boot: Phaser.Scene, data: SaveData): void {
     if (current().held.length) brief();
     else {
       lock('briefing');
-      showPrologue(overlay, STORY, BRIEFING, arrived);
+      showPrologue(overlay, STORY, BRIEFING, greeted);
     }
   }
 }

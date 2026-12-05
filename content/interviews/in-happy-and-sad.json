@@ -216,6 +216,10 @@
           "ms": "Orang sini cakap macam tu? Bagi saya seminit. Saya tengah fikir sama ada tu jawab soalan saya, pasal orang yang senyum kat saya."
         }
       },
+      "wrongVoice": {
+        "en": "Hm. That's worth hearing, but it's about something else. I was asking about the smiles, and whether anyone sees past them. Maybe someone in town will say.",
+        "ms": "Hm. Itu berbaloi didengar, tapi pasal benda lain. Saya tanya pasal senyuman tu, dan sama ada ada orang nampak apa di sebaliknya. Mungkin ada orang kat pekan ni akan cakap."
+      },
       "says": {
         "listen": {
           "en": "(You nod and wait.)",
@@ -251,5 +255,9 @@
   "realStory": {
     "en": "All right. Both halves, then: the easy one and the other one. I say it short, the way I say it to myself in the van. Write it like that.",
     "ms": "Okay lah. Dua-dua bahagian, kalau macam tu: yang senang, dan yang satu lagi. Saya cakap pendek, macam saya cakap dengan diri sendiri dalam van. Tulis macam tu."
+  },
+  "again": {
+    "en": "Same as just now, boss. I heard you the first time. It's something else I'm after. Take your time and think.",
+    "ms": "Sama macam tadi, boss. Saya dah dengar kali pertama. Benda lain yang saya cari. Ambil masa, fikir dulu."
   }
 }

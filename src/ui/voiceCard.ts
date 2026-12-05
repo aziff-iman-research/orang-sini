@@ -7,6 +7,15 @@ import { h } from './dom.ts';
 import { printed, reveal } from './source.ts';
 import { say } from './words.ts';
 
+/** The report's section heading as printed, with the game's translation beneath for a reader in BM. */
+export function sectionLines(voice: Voice): Node[] {
+  return [
+    h('p', { class: 'section', lang: 'en' }, voice.section),
+    ...(getLang() === 'ms' && voice.sectionGloss
+      ? [h('p', { class: 'section-gloss' }, `${say('card.sectionGloss')}: ${voice.sectionGloss}`)] : []),
+  ];
+}
+
 export function renderCard(voice: Voice, held: string[], voices: Voice[]): HTMLElement {
   const who = voice.character;
   const alone = showsAlone(held, voice);
@@ -32,7 +41,7 @@ export function renderCard(voice: Voice, held: string[], voices: Voice[]): HTMLE
     !alone && framing,
     partner && h('p', { class: 'paired' }, `${say('ui.beside')} ${partner.character.name}`),
     h('p', { class: 'source' }, `${say('card.source')}: `, ...printed(voice)),
-    reveal([h('p', { class: 'section', lang: 'en' }, voice.section)], 'source.section'));
+    reveal(sectionLines(voice), 'source.section'));
 }
 
 /** A voice as the notebook holds it: on its own, or, once both are heard, with its pair in one block. */

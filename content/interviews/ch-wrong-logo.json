@@ -249,5 +249,9 @@
   "realStory": {
     "en": "Okay. I'll say it once, properly, and you can write it down. No name, okay. Here's what happened that day.",
     "ms": "Okay. Saya cakap sekali, betul-betul, awak boleh tulis. Jangan letak nama, ah. Ni apa yang jadi hari tu."
+  },
+  "again": {
+    "en": "Um. That's the same as just now, and I'm still stuck in the same place. Sorry. Maybe there's another way to help me along?",
+    "ms": "Erm. Tu sama macam tadi, dan saya masih tersangkut kat tempat yang sama. Sorry. Mungkin ada cara lain nak tolong saya teruskan?"
   }
 }

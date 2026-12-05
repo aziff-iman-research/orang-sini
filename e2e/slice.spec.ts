@@ -38,11 +38,18 @@ async function readOpening(page: Page) {
   await expect(screen).toHaveCount(0);
 }
 
+/** Off the bus, the contact speaks first. */
+const greeted = async (page: Page) => {
+  await page.click('.contact button.close');
+  await expect(page.locator('.dialog')).toHaveCount(0);
+};
+
 async function start(page: Page, lang: 'en' | 'ms' = 'en') {
   await page.goto('./');
   await page.click(`button[data-lang="${lang}"]`);
   await page.click('button.start');
   await readOpening(page);
+  await greeted(page);
   await expect(page.locator('.notebook-button')).toBeVisible();
   await expect.poll(async () => (await readSave(page))?.pos.map).toBe('slice');
 }
@@ -391,8 +398,8 @@ test.describe('arrival', () => {
     await expect(screen).toHaveCount(0);
     const before = await readSave(page);
     expect(before.briefed).toBe(true);
-    // the contact has the most to say: it stays on the screen, under the banner
-    await visit(page, world.people.find((p) => p.id === 'p-contact')!);
+    // the contact speaks first, has the most to say, and stays on the screen under the banner
+    await expect(page.locator('.contact')).toBeVisible();
     const box = (await page.locator('.contact').boundingBox())!;
     expect(box.y).toBeGreaterThanOrEqual(20);
     expect(box.y + box.height).toBeLessThanOrEqual(568);

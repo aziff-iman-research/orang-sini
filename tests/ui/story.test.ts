@@ -143,9 +143,10 @@ describe('in town', () => {
     choose(root, '.write-now');
     choose(root, '.writeup .next');
     for (let i = 0; i < five.length; i++) {
-      // the hard quote is gone over only beside its pair
+      // the hard quote is gone over only under its pair, and marked as the one being filed
       if (root.querySelector('.writeup [data-voice-id="second"]')) {
-        expect(root.querySelector('.writeup .pair [data-voice-id="first"]')).not.toBeNull();
+        expect([...root.querySelectorAll('.writeup .stacked .card')].map((c) => c.getAttribute('data-voice-id'))).toEqual(['first', 'second']);
+        expect(root.querySelector('.writeup .tagging[data-voice-id="second"]')).not.toBeNull();
         expect(root.querySelector('.writeup .heard')).toBeNull();
       }
       if (i === 1) choose(root, '[data-theme-id="work"]');
@@ -175,4 +176,16 @@ test('a hard quote whose pair is not held is written up with its framing and the
   choose(root, '.writeup .next');
   expect(root.querySelector('.writeup .card .other-side')).not.toBeNull();
   expect(text(root, '.writeup .card .framing')).toContain('framing second');
+});
+
+test('the report folds translations away but keeps quote, name and source', async () => {
+  const { openReport } = await import('../../src/ui/story/report.ts');
+  setLang('en');
+  openReport(root, story, [voices[0]!], voices, { town: () => {}, finish: () => {} });
+  expect(root.querySelector('.field-report .card blockquote')).not.toBeNull();
+  expect(root.querySelector('.field-report .card > .source')).not.toBeNull();
+  expect(root.querySelector('.field-report .card > .framing')).toBeNull();
+  expect($(root, '.field-report .card .reveal .framing').closest('.source')).not.toBeNull();
+  const body = $(root, '.field-report .briefing-body');
+  expect([...body.children].indexOf($(root, '.field-report .ending'))).toBeLessThan([...body.children].indexOf($(root, '.field-report .entries')));
 });

@@ -73,6 +73,8 @@ export function mountHud(root: HTMLElement, { voices, touch, brief, story, end, 
   sound.append(h('span', { class: 'icon', 'aria-hidden': 'true' }));
 
   const hint = h('p', { class: 'hint' });
+  // On a keyboard the controls are said until the first interview is behind the player.
+  const keys = h('p', { class: 'controls-hint' });
   const reread = button('?', 'read-briefing', () => {
     if (!isLocked()) brief?.();
   });
@@ -85,7 +87,7 @@ export function mountHud(root: HTMLElement, { voices, touch, brief, story, end, 
   const controls = touch ? [h('div', { class: 'pad' }, ...arrows), act] : [];
 
   const bar = h('nav', { id: 'hud', class: touch ? 'touch' : 'keys' },
-    h('div', { class: 'toolbar' }, notebook, brief ? reread : null, end ? over : null, lang, sound), hint, ...controls);
+    h('div', { class: 'toolbar' }, notebook, brief ? reread : null, end ? over : null, lang, sound), hint, touch ? null : keys, ...controls);
   // A pointer click should not leave the button holding Enter and Space.
   bar.addEventListener('click', (e) => {
     if (e.detail > 0) (e.target as Element).closest('button')?.blur();
@@ -99,6 +101,8 @@ export function mountHud(root: HTMLElement, { voices, touch, brief, story, end, 
     sound.title = say('hud.sound');
     markLang(lang);
     hint.textContent = goal(story, voices, farewell);
+    keys.textContent = say('hud.controls');
+    keys.hidden = current().coached === true || current().held.length > 0;
     const finished = current().finished === true;
     over.hidden = !finished;
     reread.hidden = finished && end !== undefined;

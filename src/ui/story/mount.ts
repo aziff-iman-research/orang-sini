@@ -82,7 +82,7 @@ export function mountStory(root: HTMLElement, { story, voices, extras, toTitle }
       body: () => [
         withPortrait(h('span', { class: 'portrait', 'aria-hidden': 'true' }), story.lead.portrait),
         ...due.body.map((l) => h('p', {}, t(l))),
-        ...(due.sources.length ? [reveal([sourceList(due.sources)])] : []),
+        ...(due.sources.length ? [reveal([...(due.detail ?? []).map((l) => h('p', {}, t(l))), sourceList(due.sources)])] : []),
       ],
     });
   };

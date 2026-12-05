@@ -250,6 +250,14 @@ button.lang span:not(.on) { opacity: .65; }
 .contact .portrait, .message .portrait { float: left; margin: 0 8px 4px 0; }
 .contact .dialog-body > button { clear: both; display: block; margin: 8px auto 0; }
 .next-hint { font-weight: 700; }
+.controls-hint { font-size: 11px; text-align: center; opacity: .8; }
+@media (orientation: landscape) { #hud .controls-hint { position: fixed; left: 50%; bottom: 26px; translate: -50% 0; white-space: nowrap; } }
+.stacked { display: grid; gap: 8px; }
+.stacked .blurb, .stacked .paired, .stacked .reveal { display: none; }
+.card-role { font: 700 11px var(--pixel); text-transform: uppercase; color: var(--slate); }
+.card.tagging { border: 4px solid var(--teal-dark); }
+.card.tagging .card-role { color: var(--teal-dark); }
+.section-gloss { font-size: 11px; font-style: italic; }
 /* These two can run long: they stay under the banner and scroll. */
 .notice.contact, .notice.message { bottom: 4px; max-height: calc(100dvh - 28px); }
 .contact .dialog-body p + p, .message .dialog-body p + p, .ending p + p { margin-top: 8px; }
