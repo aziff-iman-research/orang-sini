@@ -17,6 +17,7 @@ export interface Voice {
   quote: string;                       // verbatim, as printed
   quoteLang: Lang;                     // the language the quote is printed in
   quoteGloss: string;                  // the game's own translation into the other language
+  sectionGloss?: string;               // the game's BM translation of the section heading
   framing: L10n;
   character: { name: string; place: L10n; blurb: L10n; sprite: string; portrait: string };
   hard: boolean; pairId: string | null;
@@ -28,6 +29,7 @@ export interface Beat {
   replies: Record<Move, L10n>;         // the character's reply to each move
   says: Record<Move, L10n>;            // what the player says when picking each move here
   note: L10n;                          // field note: what the person seems to need
+  wrongVoice?: L10n;                   // on a beat a voice opens: the reply to the wrong one
 }
 export interface InterviewScript {
   voiceId: string; guard: number; patience: number;
@@ -35,6 +37,7 @@ export interface InterviewScript {
   consent: { ask: L10n; answer: L10n }; // the player explains the study; the person agrees
   beats: Beat[];                       // at least 3
   politeAnswer: L10n; realStory: L10n;
+  again?: L10n;                        // said when an approach that missed is tried again at once
 }
 export interface TownData {
   name: L10n;
@@ -43,6 +46,7 @@ export interface TownData {
 export interface Briefing {
   pages: {
     id: string; title: L10n; body: L10n[];
+    detail?: L10n[];                   // what the studies did, kept with the sources
     sources: { report: ReportId; printedPage: number; pdfPage: number }[];
   }[];
 }
@@ -88,7 +92,7 @@ export interface Story {
   /** Where to find each person, by voice id, in the order the story suggests them. */
   hints: Record<string, L10n>;
   /** The team lead writing to the player, once that many voices are held. */
-  messages: { after: number; body: L10n[]; sources: Source[] }[];
+  messages: { after: number; body: L10n[]; detail?: L10n[]; sources: Source[] }[];
   themes: { id: string; label: L10n }[];
   writeup: Screen & { pick: L10n; filed: L10n };
   report: { title: L10n; intro: L10n; shared: L10n; apart: L10n };

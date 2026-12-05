@@ -80,7 +80,9 @@ async function settle(page: Page) {
   if (await page.locator('.interview button.consent').count()) await page.click('.interview button.consent');
   while (await page.locator('.interview button.tip').count()) await page.click('.interview button.tip');
 }
-const move = (page: Page, name: string) => page.click(`.interview button[data-move="${name}"]`);
+/** Taps hard on the heels of a move are ignored, so the playthrough waits as a person would. */
+const settled = (page: Page) => expect(page.locator('.interview .menu[data-settling]')).toHaveCount(0);
+const move = async (page: Page, name: string) => { await settled(page); await page.click(`.interview button[data-move="${name}"]`); };
 /** After a move the talk shows the newest exchange from its start, or has no further to scroll. */
 const newestFromTop = (page: Page) => expect.poll(() => page.locator('.interview .chat').evaluate((chat) => {
   const said = [...chat.querySelectorAll('.turn.you')].at(-1)!;

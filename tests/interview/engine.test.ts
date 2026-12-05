@@ -37,7 +37,7 @@ function play(s: InterviewScript, ...moves: Move[]): InterviewState {
 test('starts at rapport 2, guard 6, patience 7, beat 0, ongoing', () => {
   const s = script();
   expect(startInterview(s)).toEqual({
-    rapport: 2, guard: 6, patience: 7, beat: 0, lastLine: s.opening, outcome: 'ongoing',
+    rapport: 2, guard: 6, patience: 7, beat: 0, lastLine: s.opening, outcome: 'ongoing', tried: [],
   });
 });
 

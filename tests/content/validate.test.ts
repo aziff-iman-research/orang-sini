@@ -34,11 +34,12 @@ function interview(voiceId: string): InterviewScript {
     replies: { listen: l('a'), probe: l('b'), share: l('c'), reassure: l('d'), voice: l('e') },
     says: { listen: l('f'), probe: l('g'), share: l('h'), reassure: l('i'), voice: l('j') },
     note: l('note'),
+    wrongVoice: l('wrong'),
   });
   return {
     voiceId, guard: 6, patience: 7,
     opening: l('opening'), consent: { ask: l('ask'), answer: l('answer') }, beats: [beat(), beat(), beat()],
-    politeAnswer: l('polite'), realStory: l('story'),
+    politeAnswer: l('polite'), realStory: l('story'), again: l('again'),
   };
 }
 

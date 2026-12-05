@@ -1,7 +1,7 @@
 // The interview: two bars and a patience count, the character's last line with its tell, and five moves.
 import type { Coach, InterviewScript, L10n, Move, Voice } from '../content/types.ts';
 import { onLangChange, t } from '../i18n/i18n.ts';
-import { applyMove, BAR_MAX, startInterview } from '../interview/engine.ts';
+import { applyMove, BAR_MAX, isRepeat, replyTo, startInterview } from '../interview/engine.ts';
 import { addVoice, isResting } from '../state/progress.ts';
 import { current, update } from '../state/store.ts';
 import { withPortrait } from './art.ts';
@@ -11,8 +11,10 @@ import { button, h } from './dom.ts';
 import { renderEntries, showFrom, type Entry } from './transcript.ts';
 import { typeInto } from './typing.ts';
 import { renderEntry } from './voiceCard.ts';
-import { say, type Word } from './words.ts';
+import { say, word, type Word } from './words.ts';
 
+/** How long after a tapped move further taps are taken to be the same impatience. */
+export const SETTLE_MS = 450;
 const MOVES: Move[] = ['listen', 'probe', 'share', 'reassure', 'voice'];
 const BARS = [
   { id: 'guard', label: 'bar.guarded' },
@@ -32,7 +34,7 @@ export interface InterviewOptions {
 export function openInterview(
   root: HTMLElement, voice: Voice, script: InterviewScript, held: string[], voices: Voice[],
   { coach, coached = false, teachVoice = false }: InterviewOptions = {},
-): Promise<'story' | 'polite'> {
+): Promise<'story' | 'polite' | 'left'> {
   const heard = voices.filter((v) => held.includes(v.id) && v.id !== voice.id);
   const guided = coached && coach !== undefined;
   const lessons = lesson(guided);
@@ -60,6 +62,9 @@ export function openInterview(
   const name = h('h2', { class: 'who-name' }, voice.character.name);
   const place = h('p', { class: 'who-place' });
   const lang = langToggle();
+  // Taking part is voluntary on both sides: the talk can be thanked and left at any time.
+  let quit = () => {};
+  const away = button('', 'leave', () => quit());
   const bars = BARS.map((b) => {
     const text = h('span', { class: 'bar-label' });
     const fill = h('span', { class: 'bar-fill', 'data-pattern': b.id });
@@ -75,7 +80,7 @@ export function openInterview(
   const announce = h('p', { class: 'sr-only', 'aria-live': 'polite' });
   const menu = h('div', { class: 'menu' });
   const panel = h('section', { class: 'interview frame', role: 'dialog', 'aria-modal': 'true', tabindex: '-1', 'aria-label': voice.character.name },
-    h('header', {}, portrait, h('div', { class: 'namebox' }, name, place), lang),
+    h('header', {}, portrait, h('div', { class: 'namebox' }, name, place), away, lang),
     h('div', { class: 'bars' }, ...bars.map((b) => b.el)),
     chat,
     guide,
@@ -84,22 +89,35 @@ export function openInterview(
   chat.addEventListener('click', () => finishTyping());
 
   return new Promise((resolve) => {
-    const leave = () => {
+    const leave = (early = false) => {
       stop();
       stopSpace();
       finishTyping();
       panel.remove();
-      resolve(state.outcome === 'story' ? 'story' : 'polite');
+      if (state.outcome === 'story') resolve('story');
+      // Leaving before a word has been tried costs nothing.
+      else resolve(early === true && state.patience === script.patience ? 'left' : 'polite');
     };
 
-    const play = (move: Move, usedVoiceId?: string) => {
+    quit = () => leave(true);
+    let settling = false;
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    const play = (move: Move, usedVoiceId?: string, pointer = false) => {
+      if (pointer && settling) return;
+      if (pointer) {
+        settling = true;
+        menu.setAttribute('data-settling', '');
+        clearTimeout(settle);
+        settle = setTimeout(() => { settling = false; menu.removeAttribute('data-settling'); }, SETTLE_MS);
+      }
       const before = state;
       const beat = script.beats[before.beat]!;
       state = applyMove(script, state, move, usedVoiceId);
       choosing = false;
       change = state.guard < before.guard ? 'chat.opens' : state.guard > before.guard ? 'chat.closes' : 'chat.same';
       const from = entries.length;
-      entries.push({ who: 'you', text: beat.says[move] }, { who: 'them', text: beat.replies[move] });
+      const said = isRepeat(before, move) && script.again ? word('chat.again') : beat.says[move];
+      entries.push({ who: 'you', text: said }, { who: 'them', text: replyTo(script, before, move, usedVoiceId) });
       if (state.outcome !== 'ongoing') {
         entries.push({ who: 'them', text: state.lastLine });
         if (guided) lessons.teach(state.outcome === 'story' ? 'won' : 'lost');
@@ -123,7 +141,7 @@ export function openInterview(
     const drawMenu = () => {
       if (state.outcome !== 'ongoing') {
         menu.className = 'menu ended';
-        menu.replaceChildren(button(say(state.outcome === 'story' ? 'ui.seeCard' : 'ui.toTown'), 'finish primary', leave));
+        menu.replaceChildren(button(say(state.outcome === 'story' ? 'ui.seeCard' : 'ui.toTown'), 'finish primary', () => leave()));
       } else if (!asked) {
         menu.className = 'menu ended';
         menu.replaceChildren(button(say('chat.consent'), 'consent primary', explain));
@@ -134,16 +152,22 @@ export function openInterview(
         menu.className = 'menu choosing';
         menu.replaceChildren(
           h('p', {}, say('ui.chooseVoice')),
-          ...heard.map((v) => button(`${v.character.name} · ${t(v.character.place)}`, 'pick', () => play('voice', v.id), { 'data-voice': v.id })),
+          ...heard.map((v) => {
+            const pick = button(`${v.character.name} · ${t(v.character.place)}`, 'pick', () => {}, { 'data-voice': v.id });
+            pick.addEventListener('click', (e) => play('voice', v.id, e.detail > 0));
+            return pick;
+          }),
           button(say('ui.back'), 'back', () => { choosing = false; draw(undefined, false); }));
       } else {
         menu.className = 'menu';
         menu.replaceChildren(...MOVES.map((move) => {
-          const el = button(say(`move.${move}`), 'move', () => {
-            if (move !== 'voice') return play(move);
+          const el = button(say(`move.${move}`), 'move', () => {}, { 'data-move': move });
+          el.addEventListener('click', (e) => {
+            if (move !== 'voice') return play(move, undefined, e.detail > 0);
+            if (e.detail > 0 && settling) return;
             choosing = true;
             draw(undefined, false);
-          }, { 'data-move': move });
+          });
           el.disabled = move === 'voice' && heard.length === 0;
           return el;
         }));
@@ -183,6 +207,9 @@ export function openInterview(
       panel.setAttribute('data-beat', String(state.beat));
       place.textContent = t(voice.character.place);
       markLang(lang);
+      away.textContent = say('chat.leave');
+      away.setAttribute('aria-label', say('chat.leaveLong'));
+      away.hidden = state.outcome !== 'ongoing';
       for (const b of bars) {
         const value = state[b.id];
         const full = b.id === 'patience' ? script.patience : BAR_MAX;
@@ -211,6 +238,7 @@ export function openInterview(
     const stop = onLangChange(() => draw(undefined, false));
     panel.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && choosing) { choosing = false; draw(undefined, false); }
+      else if (e.key === 'Escape' && state.outcome === 'ongoing') leave(true);
       if (e.key === 'Enter' && e.repeat) e.preventDefault(); // a held key must not play move after move
     });
     // Where there is only one way on, Space takes it.
@@ -264,7 +292,7 @@ export function mountInterviews(root: HTMLElement, content: InterviewContent): (
       window.dispatchEvent(new CustomEvent('os:voice'));
       return showCard(voice, () => say('outcome.story'));
     }
-    update({ attempted: { ...current().attempted, [voiceId]: held.length } });
+    if (outcome === 'polite') update({ attempted: { ...current().attempted, [voiceId]: held.length } });
   };
 
   const onMeet = (e: Event) => {

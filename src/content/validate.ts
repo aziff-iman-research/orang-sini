@@ -68,11 +68,13 @@ export function validateContent({ voices, interviews, town, bible, briefing, coa
     text(where, 'consent.answer', s.consent?.answer);
     text(where, 'politeAnswer', s.politeAnswer);
     text(where, 'realStory', s.realStory);
+    text(where, 'again', s.again);
 
     beats.forEach((beat, i) => {
       const field = `beats[${i}]`;
       text(where, `${field}.line`, beat.line);
       text(where, `${field}.note`, beat.note);
+      if (beat.fits === 'voice') text(where, `${field}.wrongVoice`, beat.wrongVoice);
       for (const move of MOVES) {
         text(where, `${field}.replies.${move}`, beat.replies?.[move]);
         text(where, `${field}.says.${move}`, beat.says?.[move]);
@@ -104,6 +106,7 @@ export function validateContent({ voices, interviews, town, bible, briefing, coa
       text(where, 'title', page.title);
       if (!page.body?.length) problems.push(`${where}: has no body`);
       (page.body ?? []).forEach((para, i) => text(where, `body[${i}]`, para));
+      (page.detail ?? []).forEach((para, i) => text(where, `detail[${i}]`, para));
     }
   }
   if (coach) for (const key of COACH_KEYS) text('coach', key, coach[key]);
@@ -186,7 +189,10 @@ export function validateContent({ voices, interviews, town, bible, briefing, coa
     for (const id of Object.keys(story.hints ?? {})) {
       if (!byId.has(id)) problems.push(`story hints: ${id} names no voice`);
     }
-    (story.messages ?? []).forEach((m, i) => lines('story messages', `[${i}].body`, m.body));
+    (story.messages ?? []).forEach((m, i) => {
+      lines('story messages', `[${i}].body`, m.body);
+      (m.detail ?? []).forEach((d, j) => text('story messages', `[${i}].detail[${j}]`, d));
+    });
     if (!(story.themes?.length >= 4)) problems.push('story themes: needs at least 4');
     (story.themes ?? []).forEach((th) => text('story themes', th.id, th.label));
     screen('story writeup', story.writeup);

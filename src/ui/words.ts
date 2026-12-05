@@ -44,6 +44,14 @@ const EXTRA = {
   'ui.thought': { en: 'You think', ms: 'Anda terfikir' },
   'story.down': { en: 'Go back down', ms: 'Turun semula' },
   'errand.item': { en: 'Satay order', ms: 'Pesanan satay' },
+  'chat.again': { en: '(You try the same approach again.)', ms: '(Anda cuba cara yang sama sekali lagi.)' },
+  'chat.leave': { en: 'Leave', ms: 'Pamit' },
+  'chat.leaveLong': { en: 'Thank them and go', ms: 'Ucap terima kasih dan beredar' },
+  'writeup.tagging': { en: 'You are filing this voice', ms: 'Anda sedang memfailkan suara ini' },
+  'writeup.beside': { en: 'Heard beside it', ms: 'Didengar di sisinya' },
+  'report.more': { en: 'Translation and background', ms: 'Terjemahan dan latar' },
+  'hud.controls': { en: 'Walk: arrow keys or click. Talk: Space.', ms: 'Jalan: kekunci anak panah atau klik. Borak: Space.' },
+  'card.sectionGloss': { en: "The game's translation of the heading", ms: 'Terjemahan tajuk oleh permainan' },
   'ui.up': { en: 'Walk up', ms: 'Jalan ke atas' },
   'ui.down': { en: 'Walk down', ms: 'Jalan ke bawah' },
   'ui.left': { en: 'Walk left', ms: 'Jalan ke kiri' },
@@ -52,6 +60,9 @@ const EXTRA = {
 
 const ALL = { ...strings, ...EXTRA };
 export type Word = keyof typeof ALL;
+
+/** The label in both languages, for lines that must follow a change of language. */
+export const word = (key: Word): L10n => ALL[key];
 
 /** The label in the current language. */
 export const say = (key: Word): string => t(ALL[key]);

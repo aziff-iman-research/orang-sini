@@ -17,7 +17,14 @@ export function renderEntries(list: HTMLElement, entries: Entry[], name: string)
   return turns;
 }
 
-/** Brings the start of the newest exchange to the top of the box, or the end of the talk into view. */
+/**
+ * Brings the start of the newest exchange to the top of the box. Where the box is too short to reach the
+ * last line from there (a coaching note takes room), the last line wins: it is the one being answered.
+ */
 export function showFrom(list: HTMLElement, turn: HTMLElement | undefined): void {
-  list.scrollTop = turn ? turn.offsetTop - 4 : 0; // the list is the offset parent
+  if (!turn) { list.scrollTop = 0; return; }
+  const top = turn.offsetTop - 4; // the list is the offset parent
+  const last = list.lastElementChild as HTMLElement;
+  const needed = last.offsetTop + last.offsetHeight + 4 - list.clientHeight;
+  list.scrollTop = needed > top ? Math.min(needed, last.offsetTop - 4) : top;
 }
