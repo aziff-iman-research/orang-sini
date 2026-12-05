@@ -2,9 +2,9 @@
 // skippable from any of them and readable again from the controls bar.
 import type { Briefing } from '../content/types.ts';
 import { onLangChange, t } from '../i18n/i18n.ts';
-import { langToggle, markLang } from './dialog.ts';
+import { langToggle, markLang, onSpace } from './dialog.ts';
 import { button, h } from './dom.ts';
-import { REPORT_TITLES } from './reports.ts';
+import { reveal, sourceList } from './source.ts';
 import { say } from './words.ts';
 
 export function showBriefing(root: HTMLElement, briefing: Briefing, onDone: () => void): void {
@@ -20,6 +20,7 @@ export function showBriefing(root: HTMLElement, briefing: Briefing, onDone: () =
   const finish = () => {
     if (!el.isConnected) return;
     stop();
+    stopSpace();
     el.remove();
     onDone();
   };
@@ -36,10 +37,7 @@ export function showBriefing(root: HTMLElement, briefing: Briefing, onDone: () =
     title.textContent = t(page.title);
     el.setAttribute('aria-label', title.textContent);
     body.replaceChildren(...page.body.map((p) => h('p', {}, t(p))));
-    if (page.sources.length) {
-      body.append(h('ul', { class: 'sources' }, ...page.sources.map((s) =>
-        h('li', {}, `${say('briefing.source')}: `, h('cite', { lang: 'en' }, REPORT_TITLES[s.report]), `, ${say('ui.page')} ${s.printedPage}`))));
-    }
+    if (page.sources.length) body.append(reveal([sourceList(page.sources)]));
     const hadFocus = nav.contains(document.activeElement);
     const back = button(say('briefing.back'), 'back', () => turn(-1));
     back.disabled = at === 0;
@@ -53,6 +51,7 @@ export function showBriefing(root: HTMLElement, briefing: Briefing, onDone: () =
 
   const stop = onLangChange(draw);
   el.addEventListener('keydown', (e) => { if (e.key === 'Escape') finish(); });
+  const stopSpace = onSpace(el, () => body, () => nav.querySelector<HTMLButtonElement>('.next, .begin')?.click());
   draw();
   root.append(el);
   el.focus();

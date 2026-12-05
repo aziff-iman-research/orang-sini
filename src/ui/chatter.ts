@@ -4,7 +4,7 @@ import type { Citation, Said, Townsfolk } from '../content/types.ts';
 import { t } from '../i18n/i18n.ts';
 import { openDialog } from './dialog.ts';
 import { h } from './dom.ts';
-import { REPORT_TITLES } from './reports.ts';
+import { printed, reveal } from './source.ts';
 import { say, type Word } from './words.ts';
 
 /** An animal is named by its kind, which its id carries: a-cat-stall, a-mynah-2. */
@@ -14,12 +14,14 @@ const kindOf = (id: string): Word | undefined => ANIMAL[id.split('-')[1] ?? ''];
 export interface TownTalk { townsfolk: Townsfolk; citations: Citation[] }
 export type Look = { kind: 'person' | 'thing' | 'animal'; id: string };
 
+/** Town talk is plain text. A line that carries a finding stands on a card of its own, its source behind a button. */
 function paragraph(line: Said, citations: Citation[]): Node {
   const from = citations.find((c) => c.id === line.cite);
-  return h('div', { class: from ? 'said cited' : 'said' },
+  if (!from) return h('div', { class: 'said' }, h('p', {}, t(line.text)));
+  return h('div', { class: 'said cited finding' },
+    h('h3', { class: 'finding-label' }, say('finding.label')),
     h('p', {}, t(line.text)),
-    from ? h('p', { class: 'source' }, `${say('briefing.source')}: `,
-      h('cite', { lang: 'en' }, REPORT_TITLES[from.report]), `, ${say('ui.page')} ${from.printedPage}`) : null);
+    reveal([h('p', {}, ...printed(from))]));
 }
 
 /** Opens the sheet for one passer-by, thing or animal. Returns false when there is nothing to show. */

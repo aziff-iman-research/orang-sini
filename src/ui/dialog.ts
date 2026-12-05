@@ -16,6 +16,25 @@ export function markLang(el: HTMLElement): void {
   el.setAttribute('aria-label', getLang() === 'en' ? 'Tukar ke Bahasa Malaysia' : 'Switch to English');
 }
 
+/**
+ * Space does what `act` does while `el` is up, unless a control has the focus and wants the key for itself.
+ * It listens on the window, after the town's own listener, so the press that closes cannot also reopen.
+ */
+export function onSpace(el: HTMLElement, scroller: () => HTMLElement | null, act: () => void): () => void {
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key !== ' ' || e.ctrlKey || e.metaKey || e.altKey || !el.isConnected) return;
+    if (e.target instanceof Element && e.target.closest('button, a, input, textarea, select')) return;
+    e.preventDefault();
+    if (e.repeat) return;
+    const box = scroller();
+    // A long sheet is read to the end first.
+    if (box && box.scrollTop + box.clientHeight < box.scrollHeight - 2) box.scrollTop += box.clientHeight * 0.85;
+    else act();
+  };
+  window.addEventListener('keydown', onKey);
+  return () => window.removeEventListener('keydown', onKey);
+}
+
 export interface DialogOptions {
   className: string;
   title: () => string;
@@ -40,10 +59,12 @@ export function openDialog(root: HTMLElement, options: DialogOptions): { close: 
   const stop = onLangChange(draw);
   const close = () => {
     stop();
+    stopSpace();
     el.remove();
     options.onClose?.();
   };
   el.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  const stopSpace = onSpace(el, () => body, () => close());
   draw();
   root.append(el);
   el.focus();

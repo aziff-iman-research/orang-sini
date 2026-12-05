@@ -6,7 +6,7 @@ import { addVoice, isResting } from '../state/progress.ts';
 import { current, update } from '../state/store.ts';
 import { withPortrait } from './art.ts';
 import { coaching, lesson } from './coach.ts';
-import { langToggle, markLang, openDialog } from './dialog.ts';
+import { langToggle, markLang, onSpace, openDialog } from './dialog.ts';
 import { button, h } from './dom.ts';
 import { renderEntries, showFrom, type Entry } from './transcript.ts';
 import { typeInto } from './typing.ts';
@@ -86,6 +86,7 @@ export function openInterview(
   return new Promise((resolve) => {
     const leave = () => {
       stop();
+      stopSpace();
       finishTyping();
       panel.remove();
       resolve(state.outcome === 'story' ? 'story' : 'polite');
@@ -212,6 +213,8 @@ export function openInterview(
       if (e.key === 'Escape' && choosing) { choosing = false; draw(undefined, false); }
       if (e.key === 'Enter' && e.repeat) e.preventDefault(); // a held key must not play move after move
     });
+    // Where there is only one way on, Space takes it.
+    const stopSpace = onSpace(panel, () => null, () => menu.querySelector<HTMLButtonElement>('.consent, .tip, .finish')?.click());
     root.append(panel);
     draw(0, true);
     panel.focus();

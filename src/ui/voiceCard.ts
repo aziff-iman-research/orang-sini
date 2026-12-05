@@ -4,7 +4,7 @@ import { getLang, t } from '../i18n/i18n.ts';
 import { pairComplete, showsAlone } from '../state/progress.ts';
 import { withPortrait } from './art.ts';
 import { h } from './dom.ts';
-import { REPORT_TITLES } from './reports.ts';
+import { printed, reveal } from './source.ts';
 import { say } from './words.ts';
 
 export function renderCard(voice: Voice, held: string[], voices: Voice[]): HTMLElement {
@@ -31,11 +31,8 @@ export function renderCard(voice: Voice, held: string[], voices: Voice[]): HTMLE
     voice.quote.includes('[') && h('p', { class: 'brackets' }, say('card.brackets')),
     !alone && framing,
     partner && h('p', { class: 'paired' }, `${say('ui.beside')} ${partner.character.name}`),
-    h('p', { class: 'source' },
-      `${say('card.source')}: `,
-      h('cite', { lang: 'en' }, REPORT_TITLES[voice.report]),
-      `, ${say('ui.page')} ${voice.printedPage}. `,
-      h('span', { class: 'section', lang: 'en' }, voice.section)));
+    h('p', { class: 'source' }, `${say('card.source')}: `, ...printed(voice)),
+    reveal([h('p', { class: 'section', lang: 'en' }, voice.section)], 'source.section'));
 }
 
 /** A voice as the notebook holds it: on its own, or, once both are heard, with its pair in one block. */
