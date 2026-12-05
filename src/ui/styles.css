@@ -131,6 +131,9 @@ button.lang span:not(.on) { opacity: .65; }
 .dialog footer { display: flex; justify-content: center; flex: none; }
 .dialog footer button { min-width: 160px; }
 .notice, .card-sheet { height: max-content; }
+/* A sheet as tall as what is in it must size its body from the content. With a zero basis Safari gives
+   the body no height at all, and the sheet shows only its heading and Close. */
+.notice .dialog-body, .card-sheet .dialog-body, .chatter .dialog-body { flex: 0 1 auto; }
 .card-sheet { max-height: calc(100dvh - 28px); margin-block: auto; }
 .notice { top: auto; bottom: 20%; max-width: 420px; }
 .notice .dialog-body { font-size: 15px; line-height: 1.5; }
