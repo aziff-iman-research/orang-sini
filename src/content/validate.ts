@@ -1,5 +1,8 @@
 // Schema and rule checks for the game's content files. `npm run validate` runs this file.
-import { COACH_KEYS, type BibleEntry, type Briefing, type Coach, type InterviewScript, type L10n, type Move, type TownData, type Voice } from './types.ts';
+import {
+  COACH_KEYS, type BibleEntry, type Briefing, type Citation, type Coach, type InterviewScript, type L10n,
+  type Move, type Said, type TownData, type Townsfolk, type Voice, type World,
+} from './types.ts';
 
 const MOVES: Move[] = ['listen', 'probe', 'share', 'reassure', 'voice'];
 
@@ -10,12 +13,15 @@ export interface Content {
   bible: BibleEntry[];
   briefing?: Briefing;
   coach?: Coach;
+  world?: World;
+  townsfolk?: Townsfolk;
+  citations?: Citation[];
 }
 
 const blank = (s: unknown) => typeof s !== 'string' || s.trim() === '';
 
 /** Returns one message per problem; empty when the content is valid. */
-export function validateContent({ voices, interviews, town, bible, briefing, coach }: Content): string[] {
+export function validateContent({ voices, interviews, town, bible, briefing, coach, world, townsfolk, citations = [] }: Content): string[] {
   const problems: string[] = [];
   const byId = new Map(voices.map((v) => [v.id, v]));
   const text = (where: string, field: string, value: L10n | undefined) => {
@@ -105,6 +111,41 @@ export function validateContent({ voices, interviews, town, bible, briefing, coa
     if (!byId.has(npc.voiceId)) problems.push(`town: npc names unknown voice ${npc.voiceId}`);
   }
 
+  if (world && townsfolk) {
+    const said = (where: string, field: string, lines: Said[] | undefined) => {
+      if (!lines?.length) problems.push(`${where}: has no ${field}`);
+      (lines ?? []).forEach((line, i) => {
+        text(where, `${field}[${i}]`, line.text);
+        if (line.cite === undefined) return;
+        const entry = citations.find((c) => c.id === line.cite);
+        if (!entry) problems.push(`${where}: cites ${line.cite}, which is not on the citation list`);
+        else if (entry.hard) problems.push(`${where}: cites a hard finding, ${line.cite}`);
+      });
+    };
+    const seen = new Set<string>();
+    const pair = <T>(kind: string, spots: { id: string }[], words: Record<string, T>, check: (where: string, w: T) => void) => {
+      for (const { id } of spots) {
+        if (seen.has(id)) problems.push(`world: id ${id} is used twice`);
+        seen.add(id);
+        const entry = words[id];
+        if (entry === undefined) problems.push(`${kind} ${id}: has no words`);
+        else check(`${kind} ${id}`, entry);
+      }
+      for (const id of Object.keys(words)) {
+        if (!spots.some((s) => s.id === id)) problems.push(`${kind} ${id}: has words but is not placed`);
+      }
+    };
+    pair('person', world.people ?? [], townsfolk.people ?? {}, (where, p) => { text(where, 'name', p.name); said(where, 'lines', p.lines); });
+    pair('thing', world.things ?? [], townsfolk.things ?? {}, (where, t) => { text(where, 'title', t.title); said(where, 'body', t.body); });
+    pair('animal', world.animals ?? [], townsfolk.animals ?? {}, (where, a) => text(where, 'line', a.line));
+    const doors = world.doors ?? [];
+    for (const d of doors) {
+      if (!doors.some((back) => back.map === d.to.map && back.to.map === d.map)) {
+        problems.push(`world: door ${d.map} ${d.x},${d.y} leads to ${d.to.map} with no way back`);
+      }
+    }
+  }
+
   return problems;
 }
 
@@ -150,7 +191,10 @@ export async function validateRoot(root: string): Promise<string[]> {
   const bible = read<BibleEntry[]>('content/bible/bible.json', []);
   const briefing = read<Briefing>('content/briefing.json', { pages: [] });
   const coach = read<Coach>('content/coach.json', {} as Coach);
-  return [...problems, ...validateContent({ voices, interviews, town, bible, briefing, coach })];
+  const world = read<World>('content/world.json', { doors: [], people: [], things: [], animals: [] });
+  const townsfolk = read<Townsfolk>('content/townsfolk.json', { people: {}, things: {}, animals: {} });
+  const citations = read<Citation[]>('content/citations.json', []);
+  return [...problems, ...validateContent({ voices, interviews, town, bible, briefing, coach, world, townsfolk, citations })];
 }
 
 async function main(): Promise<void> {

@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, expect, test } from 'vitest';
-import type { BibleEntry, InterviewScript, L10n, TownData, Voice } from '../../src/content/types.ts';
+import type { BibleEntry, Citation, InterviewScript, L10n, TownData, Townsfolk, Voice, World } from '../../src/content/types.ts';
 import { validateContent, validateRoot } from '../../src/content/validate.ts';
 
 const l = (s: string): L10n => ({ en: s, ms: `${s} (ms)` });
@@ -197,6 +197,9 @@ test('reads content files from disk', async () => {
     'content/bible/bible.json': c.bible,
     'content/briefing.json': briefing(),
     'content/coach.json': coach(),
+    'content/world.json': world(),
+    'content/townsfolk.json': townsfolk(),
+    'content/citations.json': citations(),
   });
   expect(await validateRoot(dir)).toEqual([]);
 });
@@ -231,4 +234,43 @@ test('the briefing and the coach must be complete in both languages', () => {
   expect(validateContent({ ...fixture(), briefing: { pages: [] } })).toEqual(mentions(/briefing: has no pages/));
   const short = coach() as Partial<Record<string, L10n>>; delete short.bars;
   expect(validateContent({ ...fixture(), coach: short as ReturnType<typeof coach> })).toEqual(mentions(/coach: bars\.en/));
+});
+
+const world = (): World => ({
+  doors: [
+    { map: 'slice', x: 1, y: 1, to: { map: 'in', x: 1, y: 2, facing: 'up' } },
+    { map: 'in', x: 1, y: 3, to: { map: 'slice', x: 1, y: 2, facing: 'down' } },
+  ],
+  people: [{ id: 'p', map: 'slice', x: 4, y: 4, facing: 'down', sprite: 's' }],
+  things: [{ id: 't', map: 'in', x: 5, y: 5 }],
+  animals: [{ id: 'a', map: 'in', x: 6, y: 6, sprite: 'dog', roam: 0 }],
+});
+const townsfolk = (): Townsfolk => ({
+  people: { p: { name: l('n'), lines: [{ text: l('x'), cite: 'c' }] } },
+  things: { t: { title: l('t'), body: [{ text: l('y') }] } },
+  animals: { a: { line: l('woof') } },
+});
+const citations = (): Citation[] => [{ id: 'c', report: 'orang-kita', section: 'S', printedPage: 1, pdfPage: 2, hard: false }];
+const townProblems = (change: (w: World, f: Townsfolk, c: Citation[]) => void) => {
+  const w = world(), f = townsfolk(), c = citations();
+  change(w, f, c);
+  return validateContent({ ...fixture(), world: w, townsfolk: f, citations: c });
+};
+
+test('a complete town passes', () => expect(townProblems(() => {})).toEqual([]));
+
+test('a town finding must be on the citation list and not a hard one', () => {
+  expect(townProblems((_w, f) => { f.people.p!.lines[0]!.cite = 'other'; })).toEqual(mentions(/person p.*cites other/));
+  expect(townProblems((_w, _f, c) => { c[0]!.hard = true; })).toEqual(mentions(/person p.*hard/));
+});
+
+test('everyone placed needs words, and all words a place', () => {
+  expect(townProblems((_w, f) => { delete f.things.t; })).toEqual(mentions(/thing t.*no words/));
+  expect(townProblems((w) => { w.animals = []; })).toEqual(mentions(/animal a.*not placed/));
+  expect(townProblems((_w, f) => { f.people.p!.lines[0]!.text.ms = ''; })).toEqual(mentions(/person p.*lines\[0\]\.ms/));
+});
+
+test('ids are not shared and every door leads somewhere with a way back', () => {
+  expect(townProblems((w) => { w.things.push({ id: 'p', map: 'in', x: 7, y: 7 }); })).toEqual(mentions(/id p is used twice/));
+  expect(townProblems((w) => { w.doors.pop(); })).toEqual(mentions(/door slice 1,1.*no way back/));
 });

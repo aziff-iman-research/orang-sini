@@ -66,6 +66,19 @@ describe('checkContent', () => {
     const root = project({ ...text, 'content/voices.json': JSON.stringify([entry('off-by-one', 'by someone')]) });
     expect(checkContent(root)[0]).toMatch(/off-by-one.*13/);
   });
+  const cited = { id: 'a', report: 'orang-kita', section: 'S', printedPage: 11, pdfPage: 12, hard: false };
+  const full = JSON.stringify([{ ...cited, quote: 'to be heard' }]);
+  test('checks the citation list against the full bible when it is here', () => {
+    const good = { ...text, 'content/bible/bible.full.json': full, 'content/citations.json': JSON.stringify([cited]) };
+    expect(checkContent(project(good))).toEqual([]);
+    const wrongPage = { ...good, 'content/citations.json': JSON.stringify([{ ...cited, printedPage: 10 }, { ...cited, id: 'ghost' }]) };
+    expect(checkContent(project(wrongPage))).toEqual([
+      expect.stringMatching(/citations.*a: printedPage differs/), expect.stringMatching(/citations.*ghost: not in the full bible/),
+    ]);
+  });
+  test('without the full bible the citation list is left to the validator', () => {
+    expect(checkContent(project({ 'content/citations.json': JSON.stringify([cited]) }))).toEqual([]);
+  });
   test('fails an entry whose page text is missing', () => {
     const root = project({ 'content/voices.json': JSON.stringify([entry('no-source', 'to be heard')]) });
     expect(checkContent(root)[0]).toContain('no-source');

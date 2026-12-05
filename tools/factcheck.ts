@@ -88,7 +88,26 @@ export function checkContent(root: string): string[] {
       else if (onPage !== entry.pdfPage) failures.push(`${where}: quote is on PDF page ${onPage}`);
     }
   }
-  return failures;
+  return [...failures, ...checkCitations(root, reports)];
+}
+
+interface Cited extends Quoted { section: string; printedPage: number; hard: boolean }
+
+/** The public citation list carries no quotes; the full bible, kept on disk, says whether it is true. */
+function checkCitations(root: string, reports: Map<string, Map<number, string>>): string[] {
+  const list = join(root, 'content/citations.json'), full = join(root, 'content/bible/bible.full.json');
+  if (!existsSync(list) || !existsSync(full)) return [];
+  const entries = JSON.parse(readFileSync(full, 'utf8')) as Cited[];
+  return (JSON.parse(readFileSync(list, 'utf8')) as Omit<Cited, 'quote'>[]).flatMap((cited) => {
+    const where = `content/citations.json ${cited.id}`;
+    const entry = entries.find((e) => e.id === cited.id);
+    if (!entry) return [`${where}: not in the full bible`];
+    const wrong = (['report', 'section', 'printedPage', 'pdfPage', 'hard'] as const).filter((k) => entry[k] !== cited[k]);
+    if (wrong.length) return [`${where}: ${wrong.join(', ')} differs from the full bible`];
+    const pages = reports.get(entry.report) ?? readPages(join(root, 'sources/text', entry.report));
+    reports.set(entry.report, pages);
+    return findQuote(entry.quote, pages, entry.pdfPage).onPage === entry.pdfPage ? [] : [`${where}: its quote is not on that page`];
+  });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

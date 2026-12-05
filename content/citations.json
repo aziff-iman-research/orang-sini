@@ -1,0 +1,122 @@
+[
+  {
+    "id": "ok-kedah-wages",
+    "report": "orang-kita",
+    "section": "Section 1: What Malay youths are worried about — An uncertain economic future",
+    "printedPage": 10,
+    "pdfPage": 11,
+    "hard": false
+  },
+  {
+    "id": "ok-pasar-karat-surau",
+    "report": "orang-kita",
+    "section": "Section 2: Democracy and Governance — How the government is performing",
+    "printedPage": 22,
+    "pdfPage": 23,
+    "hard": false
+  },
+  {
+    "id": "ok-sentiment-goes-viral",
+    "report": "orang-kita",
+    "section": "Section 4: How youths are involved in democracy and politics — Social media and building political literacy",
+    "printedPage": 38,
+    "pdfPage": 39,
+    "hard": false
+  },
+  {
+    "id": "ok-water-on-yam-leaf",
+    "report": "orang-kita",
+    "section": "Section 4: How youths are involved in democracy and politics — Youths (don’t) feel represented",
+    "printedPage": 42,
+    "pdfPage": 43,
+    "hard": false
+  },
+  {
+    "id": "ok-first-met-at-university",
+    "report": "orang-kita",
+    "section": "Section 5: Belonging and Multiculturalism — Shades of multiculturalism, and “kita jaga kita”",
+    "printedPage": 52,
+    "pdfPage": 53,
+    "hard": false
+  },
+  {
+    "id": "ch-cafeteria-tables",
+    "report": "kosj-chinese",
+    "section": "Chapter 2: Malaysian Chinese Identity — 2.3 Education: Proximity is not Integration",
+    "printedPage": 25,
+    "pdfPage": 25,
+    "hard": false
+  },
+  {
+    "id": "ch-we-invited-them",
+    "report": "kosj-chinese",
+    "section": "Chapter 3: Chinese Pragmatism — 3.3 What Community Institutions Provide Now",
+    "printedPage": 38,
+    "pdfPage": 38,
+    "hard": false
+  },
+  {
+    "id": "ch-what-voting-means",
+    "report": "kosj-chinese",
+    "section": "Chapter 5: Politics — 5.1 Civic Education",
+    "printedPage": 58,
+    "pdfPage": 58,
+    "hard": false
+  },
+  {
+    "id": "ch-what-benefits-today",
+    "report": "kosj-chinese",
+    "section": "Chapter 5: Politics — 5.2 What is Politics to Chinese Youth",
+    "printedPage": 61,
+    "pdfPage": 61,
+    "hard": false
+  },
+  {
+    "id": "ch-fewer-opportunities",
+    "report": "kosj-chinese",
+    "section": "Chapter 6: Expectation of Governance — 6.1 Material Security and Quality of Life",
+    "printedPage": 72,
+    "pdfPage": 72,
+    "hard": false
+  },
+  {
+    "id": "in-shared-dorms",
+    "report": "kosj-indian",
+    "section": "Chapter 3: Identity and belonging — 3.6 Relationship with other races",
+    "printedPage": 51,
+    "pdfPage": 51,
+    "hard": false
+  },
+  {
+    "id": "in-pasar-malam",
+    "report": "kosj-indian",
+    "section": "Chapter 3: Identity and belonging — 3.6 Relationship with other races",
+    "printedPage": 52,
+    "pdfPage": 52,
+    "hard": false
+  },
+  {
+    "id": "in-parents-tired",
+    "report": "kosj-indian",
+    "section": "Chapter 4: Political frustrations and aspirations — 4.4 Sources of political efficacy",
+    "printedPage": 60,
+    "pdfPage": 60,
+    "hard": false
+  },
+  {
+    "id": "in-all-multiracial-dances",
+    "report": "kosj-indian",
+    "section": "Chapter 4: Political frustrations and aspirations — 4.6 Alternative pathways",
+    "printedPage": 69,
+    "pdfPage": 69,
+    "hard": false
+  },
+  {
+    "id": "in-sports-fit-in",
+    "report": "kosj-indian",
+    "section": "Chapter 4: Political frustrations and aspirations — 4.6 Alternative pathways",
+    "printedPage": 70,
+    "pdfPage": 70,
+    "hard": false
+  }
+]
