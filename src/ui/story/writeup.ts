@@ -38,8 +38,11 @@ function framed(voice: Voice, held: Voice[]): Node[] {
   return [h('div', { class: 'stacked' }, ...(pair ? [marked(pair, 'writeup.beside')] : []), marked(voice, 'writeup.tagging'))];
 }
 
-/** `held` in the order heard. `done` runs when every voice is filed; `leave` when the player puts it off. */
-export function openWriteup(root: HTMLElement, story: Story, held: Voice[], done: () => void, leave: () => void): void {
+/**
+ * `held` are the voices to file, in the order heard, out of `all` those heard. `done` runs when each is
+ * filed; `leave` when the player puts it off.
+ */
+export function openWriteup(root: HTMLElement, story: Story, held: Voice[], done: () => void, leave: () => void, all = held): void {
   let at = -1;
   const go = (to: number) => { at = to; sheet.redraw(true); };
   const toggle = (voiceId: string, theme: string) => {
@@ -79,7 +82,8 @@ export function openWriteup(root: HTMLElement, story: Story, held: Voice[], done
     ];
     return {
       title: `${voice.character.name} · ${at + 1}/${held.length}`,
-      body: [...(voice.hard ? framed(voice, held) : bare(voice)), ...filing],
+      // Two blocks, so that a screen wider than tall can set them side by side.
+      body: [h('div', { class: 'quoted' }, ...(voice.hard ? framed(voice, all) : bare(voice))), h('div', { class: 'picks' }, ...filing)],
       buttons: [later(), button(say('briefing.back'), 'back', () => go(at - 1), { 'data-key': 'back' }), next],
     };
   });

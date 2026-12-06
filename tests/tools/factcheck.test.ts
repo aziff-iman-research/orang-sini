@@ -48,7 +48,7 @@ describe('checkContent', () => {
     return root;
   };
   const entry = (id: string, quote: string, pdfPage = 12) => ({ id, report: 'orang-kita', pdfPage, quote });
-  const text = { 'sources/text/orang-kita/p012.txt': 'we want to be heard', 'sources/text/orang-kita/p013.txt': 'by someone' };
+  const text = { 'sources/text/orang-kita/p012.txt': 'One said, “to be heard” and left.', 'sources/text/orang-kita/p013.txt': 'by someone' };
 
   test('passes when there is no content yet', () => expect(checkContent(project({}))).toEqual([]));
   test('checks the bible and the voices, naming each failure by id', () => {
@@ -76,8 +76,37 @@ describe('checkContent', () => {
       expect.stringMatching(/citations.*a: printedPage differs/), expect.stringMatching(/citations.*ghost: not in the full bible/),
     ]);
   });
-  test('without the full bible the citation list is left to the validator', () => {
-    expect(checkContent(project({ 'content/citations.json': JSON.stringify([cited]) }))).toEqual([]);
+  test('without the full bible a citation list cannot be passed', () => {
+    expect(checkContent(project({ 'content/citations.json': JSON.stringify([cited]) })))
+      .toEqual([expect.stringMatching(/bible\.full\.json is missing/)]);
+    expect(checkContent(project({ 'content/citations.json': '[]' }))).toEqual([]);
+  });
+  const card = (quote: string, printed: string) => checkContent(project({
+    'sources/text/orang-kita/p012.txt': printed,
+    'content/voices.json': JSON.stringify([entry('v', quote)]),
+  }));
+  const printed = 'A participant said: “As I am, I’m happy. But then, I’m sad.” The report adds more.';
+  test('passes a card quote printed whole between quotation marks', () => {
+    expect(card('As I am, I’m happy. But then, I’m sad.', printed)).toEqual([]);
+    expect(card('to be heard', 'she asked "to be heard" twice')).toEqual([]);
+  });
+  test.each([
+    'As I am, I’m happy.', 'I’m happy. But then, I’m sad.', 'As I am, I’m happy. But then, I’m sad', 'happy', 'The report adds more.',
+  ])('fails a card quote that is only part of one, or is narration: %s', (quote) => {
+    expect(card(quote, printed)).toEqual([expect.stringMatching(/v: .*not the whole of a quotation/)]);
+  });
+  test('looks past an earlier unquoted use of the same words', () => {
+    expect(card('to be heard', 'wanting to be heard, as one put it: “to be heard”.')).toEqual([]);
+  });
+  test('fails a source shown to players that points at a page with no text', () => {
+    const source = (pdfPage: number) => ({ report: 'orang-kita', printedPage: 1, pdfPage });
+    const files = (pdfPage: number) => ({
+      ...text,
+      'content/briefing.json': JSON.stringify({ pages: [{ id: 'who', sources: [source(12)] }] }),
+      'content/story.json': JSON.stringify({ messages: [{ sources: [source(pdfPage)] }] }),
+    });
+    expect(checkContent(project(files(13)))).toEqual([]);
+    expect(checkContent(project(files(999)))).toEqual([expect.stringMatching(/story\.json.*orang-kita PDF page 999/)]);
   });
   test('fails an entry whose page text is missing', () => {
     const root = project({ 'content/voices.json': JSON.stringify([entry('no-source', 'to be heard')]) });

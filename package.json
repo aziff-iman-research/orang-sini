@@ -9,6 +9,7 @@
     "test": "vitest run",
     "factcheck": "tsx tools/factcheck.ts",
     "scan": "tsx tools/scan.ts",
+    "check:publish": "npm test && npm run validate && npm run factcheck && npm run build && tsx tools/scan.ts --publish",
     "validate": "tsx src/content/validate.ts",
     "art": "tsx tools/art/build.ts",
     "map": "tsx tools/build-map.ts",

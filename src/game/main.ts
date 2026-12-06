@@ -15,6 +15,7 @@ import { showPrologue } from '../ui/story/prologue.ts';
 import { mountHud } from '../ui/hud.ts';
 import { mountInterviews } from '../ui/interviewPanel.ts';
 import { publishStage, stageView } from '../ui/layout.ts';
+import { loaded, showLoadFailure } from '../ui/loading.ts';
 import { play } from '../ui/sound.ts';
 import { showTitle } from '../ui/title.ts';
 import { BootScene } from './BootScene.ts';
@@ -41,7 +42,7 @@ function begin(boot: Phaser.Scene, data: SaveData): void {
   mountExtras(overlay, { extras: EXTRAS, townsfolk: TOWNSFOLK, animals });
   mountChatter(overlay, { townsfolk: TOWNSFOLK, citations: CITATIONS, thoughts: EXTRAS.thoughts, animals });
   const ending = { extras: EXTRAS, toTitle: () => location.reload() };
-  mountStory(overlay, { story: STORY, voices: VOICES, ...ending, animals });
+  mountStory(overlay, { story: STORY, voices: VOICES, scripts: SCRIPTS, ...ending, animals });
   const end = () => {
     lock('end');
     openEnd(overlay, STORY, EXTRAS, {
@@ -63,7 +64,7 @@ function begin(boot: Phaser.Scene, data: SaveData): void {
     lock('meet');
     window.dispatchEvent(new CustomEvent('os:look', { detail: { kind: 'person', id: CONTACT_ID } }));
   };
-  mountHud(overlay, { voices: VOICES, touch: hasTouch(), brief: () => brief('how'), story: STORY, end, farewell: EXTRAS.farewell });
+  mountHud(overlay, { voices: VOICES, touch: hasTouch(), brief: () => brief('how'), story: STORY, end, farewell: EXTRAS.farewell, scripts: SCRIPTS });
   window.addEventListener('os:meet', () => play('meet'));
   window.addEventListener('os:voice', () => play('voice'));
   boot.scene.start('Town');
@@ -77,8 +78,15 @@ function begin(boot: Phaser.Scene, data: SaveData): void {
   }
 }
 
+function failed(): void {
+  drawn();
+  loaded();
+  showLoadFailure(overlay, () => location.reload());
+}
+
 function ready(boot: Phaser.Scene): void {
   drawn();
+  loaded();
   const sheet = (key: string) => boot.textures.get(key).getSourceImage() as HTMLImageElement;
   const names = ['ui', 'portraits', 'people', ...PICTURES] as const;
   cutArt(Object.fromEntries(names.map((n) => [n, sheet(n)])) as Sheets, boot.cache.json.get('atlas') as Atlas);
@@ -96,7 +104,7 @@ function startGame(): Phaser.Game {
       banner: false,
       audio: { noAudio: true },
       scale: { mode: Phaser.Scale.NONE, zoom: view().zoom },
-      scene: [new BootScene(ready), TownScene],
+      scene: [new BootScene(ready, failed), TownScene],
   });
   } catch (error) {
     // The game can fail the moment it asks for WebGL; the page then loads again to draw plainly.

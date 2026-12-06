@@ -4,6 +4,7 @@ import type { Briefing } from '../content/types.ts';
 import { onLangChange, t } from '../i18n/i18n.ts';
 import { langToggle, markLang, onSpace } from './dialog.ts';
 import { button, h } from './dom.ts';
+import { settler } from './settle.ts';
 import { reveal, sourceList } from './source.ts';
 import { say } from './words.ts';
 
@@ -55,6 +56,7 @@ export function showBriefing(
   const stop = onLangChange(draw);
   el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && skippable) finish(); });
   const stopSpace = onSpace(el, () => body, () => nav.querySelector<HTMLButtonElement>('.next, .begin')?.click());
+  settler(el, 'footer button')();
   draw();
   root.append(el);
   el.focus();

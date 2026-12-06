@@ -3,6 +3,7 @@ import type { Coach, InterviewScript, L10n, Move, Voice } from '../content/types
 import { onLangChange, t } from '../i18n/i18n.ts';
 import { applyMove, BAR_MAX, isRepeat, replyTo, startInterview } from '../interview/engine.ts';
 import { addVoice, isResting } from '../state/progress.ts';
+import { settler } from './settle.ts';
 import { current, update } from '../state/store.ts';
 import { withPortrait } from './art.ts';
 import { coaching, lesson } from './coach.ts';
@@ -13,8 +14,6 @@ import { typeInto } from './typing.ts';
 import { renderEntry } from './voiceCard.ts';
 import { say, word, type Word } from './words.ts';
 
-/** How long after a tapped move further taps are taken to be the same impatience. */
-export const SETTLE_MS = 450;
 const MOVES: Move[] = ['listen', 'probe', 'share', 'reassure', 'voice'];
 const BARS = [
   { id: 'guard', label: 'bar.guarded' },
@@ -29,11 +28,13 @@ export interface InterviewOptions {
   coached?: boolean;
   /** Explain borrowing a voice at the start. */
   teachVoice?: boolean;
+  /** Told as soon as the talk is decided, before it is closed, so a reload cannot lose it. */
+  onOutcome?: (outcome: 'story' | 'polite') => void;
 }
 
 export function openInterview(
   root: HTMLElement, voice: Voice, script: InterviewScript, held: string[], voices: Voice[],
-  { coach, coached = false, teachVoice = false }: InterviewOptions = {},
+  { coach, coached = false, teachVoice = false, onOutcome }: InterviewOptions = {},
 ): Promise<'story' | 'polite' | 'left'> {
   const heard = voices.filter((v) => held.includes(v.id) && v.id !== voice.id);
   const guided = coached && coach !== undefined;
@@ -100,16 +101,8 @@ export function openInterview(
     };
 
     quit = () => leave(true);
-    let settling = false;
-    let settle: ReturnType<typeof setTimeout> | undefined;
-    const play = (move: Move, usedVoiceId?: string, pointer = false) => {
-      if (pointer && settling) return;
-      if (pointer) {
-        settling = true;
-        menu.setAttribute('data-settling', '');
-        clearTimeout(settle);
-        settle = setTimeout(() => { settling = false; menu.removeAttribute('data-settling'); }, SETTLE_MS);
-      }
+    settler(menu, 'button');
+    const play = (move: Move, usedVoiceId?: string) => {
       const before = state;
       const beat = script.beats[before.beat]!;
       state = applyMove(script, state, move, usedVoiceId);
@@ -122,6 +115,7 @@ export function openInterview(
         entries.push({ who: 'them', text: state.lastLine });
         if (guided) lessons.teach(state.outcome === 'story' ? 'won' : 'lost');
         else lessons.teach();
+        onOutcome?.(state.outcome);
       } else {
         // Someone who has not moved on is still waiting on the line already said.
         if (state.beat !== before.beat) entries.push({ who: 'them', text: script.beats[state.beat]!.line });
@@ -158,21 +152,17 @@ export function openInterview(
         menu.replaceChildren(
           h('p', {}, say('ui.chooseVoice')),
           ...heard.map((v) => {
-            const pick = button(`${v.character.name} · ${t(v.character.place)}`, 'pick', () => {}, { 'data-voice': v.id });
-            pick.addEventListener('click', (e) => play('voice', v.id, e.detail > 0));
-            return pick;
+            return button(`${v.character.name} · ${t(v.character.place)}`, 'pick', () => play('voice', v.id), { 'data-voice': v.id });
           }),
           button(say('ui.back'), 'back', () => { choosing = false; draw(undefined, false); }));
       } else {
         menu.className = 'menu';
         menu.replaceChildren(...MOVES.map((move) => {
-          const el = button(say(`move.${move}`), 'move', () => {}, { 'data-move': move });
-          el.addEventListener('click', (e) => {
-            if (move !== 'voice') return play(move, undefined, e.detail > 0);
-            if (e.detail > 0 && settling) return;
+          const el = button(say(`move.${move}`), 'move', () => {
+            if (move !== 'voice') return play(move);
             choosing = true;
             draw(undefined, false);
-          });
+          }, { 'data-move': move });
           el.disabled = move === 'voice' && heard.length === 0;
           return el;
         }));
@@ -289,17 +279,23 @@ export function mountInterviews(root: HTMLElement, content: InterviewContent): (
     if (!voice || !script) return;
     const held = known(current().held);
     if (held.includes(voiceId)) return showCard(voice, () => voice.character.name, true);
-    if (isResting(voiceId, held, current().attempted, content.voices.map((v) => v.id))) return showBrushOff(voice);
+    const people = content.scripts.filter((s) => content.voices.some((v) => v.id === s.voiceId));
+    if (isResting(voiceId, held, current().attempted, people)) return showBrushOff(voice);
     const heard = held.filter((id) => id !== voiceId).length;
-    const options = { coach: content.coach, ...coaching(current(), heard) };
-    const outcome = await openInterview(root, voice, script, held, content.voices, options);
-    update({ coached: true, ...(heard > 0 ? { voiceTaught: true } : {}) });
-    if (outcome === 'story') {
+    let decided = false;
+    const keep = (outcome: 'story' | 'polite') => {
+      decided = true;
+      update({ coached: true, ...(heard > 0 ? { voiceTaught: true } : {}) });
+      if (outcome === 'polite') return void update({ attempted: { ...current().attempted, [voiceId]: held.length } });
       update({ held: addVoice(current().held, voiceId) });
       window.dispatchEvent(new CustomEvent('os:voice'));
-      return showCard(voice, () => say('outcome.story'));
-    }
-    if (outcome === 'polite') update({ attempted: { ...current().attempted, [voiceId]: held.length } });
+    };
+    const options = { coach: content.coach, ...coaching(current(), heard), onOutcome: keep };
+    const outcome = await openInterview(root, voice, script, held, content.voices, options);
+    // Thanked and left before a word was tried: nothing happened, and the lessons are still to come.
+    if (outcome === 'left') return;
+    if (!decided) keep(outcome);
+    if (outcome === 'story') return showCard(voice, () => say('outcome.story'));
   };
 
   const onMeet = (e: Event) => {

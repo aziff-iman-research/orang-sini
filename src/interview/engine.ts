@@ -62,3 +62,20 @@ export function applyMove(
   if (next.patience <= 0) return { ...next, outcome: 'polite', lastLine: s.politeAnswer };
   return next;
 }
+
+const MOVES: Move[] = ['listen', 'probe', 'share', 'reassure', 'voice'];
+
+/** True when some run of moves wins this interview while these other voices are held. */
+export function canWin(s: InterviewScript, held: string[]): boolean {
+  const seen = new Set<string>();
+  const from = (st: InterviewState): boolean => {
+    if (st.outcome !== 'ongoing') return st.outcome === 'story';
+    const key = [st.rapport, st.guard, st.patience, st.beat].join();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return MOVES.some((move) => move === 'voice'
+      ? held.some((id) => from(applyMove(s, st, move, id)))
+      : from(applyMove(s, st, move)));
+  };
+  return from(startInterview(s));
+}

@@ -1,6 +1,7 @@
 // A framed sheet over the town, with the language switch and a way out. It redraws when the language changes.
 import { getLang, onLangChange, setLang } from '../i18n/i18n.ts';
 import { button, h } from './dom.ts';
+import { settler } from './settle.ts';
 import { say } from './words.ts';
 
 /** "BM | EN", with the language in use marked. */
@@ -65,6 +66,7 @@ export function openDialog(root: HTMLElement, options: DialogOptions): { close: 
   };
   el.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   const stopSpace = onSpace(el, () => body, () => close());
+  settler(el, 'footer button, .dialog-body button.primary')();
   draw();
   root.append(el);
   el.focus();

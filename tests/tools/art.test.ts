@@ -33,7 +33,7 @@ beforeAll(() => {
   buildAssets(out);
   for (const f of PNGS) images.set(f, PNG.sync.read(readFileSync(join(out, f))));
   atlas = JSON.parse(readFileSync(join(out, 'atlas.json'), 'utf8')) as Atlas;
-});
+}, 60_000); // drawing every sheet can pass the default 10 s on a busy machine
 afterAll(() => rmSync(out, { recursive: true, force: true }));
 
 /** RGBA bytes of a rectangle, as one string per pixel. */

@@ -5,7 +5,7 @@ import { newSave } from '../../src/state/save.ts';
 import { current, replace } from '../../src/state/store.ts';
 import { coaching } from '../../src/ui/coach.ts';
 import { mountInterviews, openInterview } from '../../src/ui/interviewPanel.ts';
-import { $, choose, flush, move, press, text } from './dom.ts';
+import { $, calm, choose, flush, move, press, tap, text } from './dom.ts';
 import { coach, first, gated, script, scripts, second, solo, voices } from './fixtures.ts';
 
 let root: HTMLElement;
@@ -283,4 +283,96 @@ describe('meeting people', () => {
     setLang('ms');
     expect(text(root, '.card .who-place')).toBe('place first ms');
   });
+});
+
+describe('what is kept if the page goes before the talk is closed', () => {
+  let stop: () => void;
+  let won = 0;
+  const heard = () => { won++; };
+  beforeEach(() => {
+    won = 0;
+    window.addEventListener('os:voice', heard);
+    stop = mountInterviews(root, { voices, scripts, coach });
+  });
+  afterEach(() => { stop(); window.removeEventListener('os:voice', heard); });
+  const meet = (voiceId: string) => window.dispatchEvent(new CustomEvent('os:meet', { detail: { voiceId } }));
+  const learned = () => { while (root.querySelector('button.consent, button.tip')) choose(root, 'button.consent, button.tip'); };
+  const reload = () => { document.body.innerHTML = ''; };
+
+  test('a voice is kept the moment it is won', () => {
+    meet('solo');
+    learned();
+    win();
+    expect(root.querySelector('button.finish')).not.toBeNull();
+    expect(current().held).toEqual(['solo']);
+    expect(current().coached).toBe(true);
+    expect(won).toBe(1);
+    reload();
+  });
+
+  test('a polite end is recorded the moment it is reached', () => {
+    replace({ ...newSave('en'), held: ['first'] });
+    meet('solo');
+    learned();
+    for (let i = 0; i < 7; i++) { learned(); press(root, 'share'); }
+    expect(root.querySelector('button.finish')).not.toBeNull();
+    expect(current().attempted).toEqual({ solo: 1 });
+    reload();
+  });
+});
+
+describe('thanking someone before a word is tried', () => {
+  let stop: () => void;
+  beforeEach(() => { stop = mountInterviews(root, { voices, scripts, coach }); });
+  afterEach(() => stop());
+  const meet = (voiceId: string) => window.dispatchEvent(new CustomEvent('os:meet', { detail: { voiceId } }));
+
+  test('leaves the first lesson to be given', async () => {
+    meet('solo');
+    choose(root, 'button.leave');
+    await flush();
+    expect(current().coached).toBeUndefined();
+    meet('solo');
+    expect(root.querySelector('button.consent')).not.toBeNull();
+  });
+
+  test('leaves the lesson on borrowing a voice to be given', async () => {
+    replace({ ...newSave('en'), coached: true, held: ['first'] });
+    meet('solo');
+    choose(root, 'button.leave');
+    await flush();
+    expect(current().voiceTaught).toBeUndefined();
+    meet('solo');
+    expect($(root, '.coach').getAttribute('data-tip')).toBe('voice');
+  });
+});
+
+describe('a second tap in the same place', () => {
+  test('does not skip the next note', async () => {
+    void openInterview(root, solo, script('solo'), [], voices, { coach, coached: true });
+    const tip = () => $(root, '.coach').getAttribute('data-tip');
+    choose(root, 'button.consent');
+    const before = tip();
+    await calm();
+    tap(root, 'button.tip');
+    const after = tip();
+    tap(root, 'button.tip');
+    expect(after).not.toBe(before);
+    expect(tip()).toBe(after);
+  });
+
+  test('does not close the voice list it opened', () => {
+    void open(['first']);
+    tap(root, 'button[data-move="voice"]');
+    tap(root, '.menu button.back');
+    expect(root.querySelector('.menu.choosing')).not.toBeNull();
+  });
+});
+
+test('someone is not left resting when the only other person cannot yet be won', () => {
+  const stop = mountInterviews(root, { voices: [voices[1]!, voices[2]!], scripts });
+  replace({ ...newSave('en'), attempted: { first: 0 } });
+  window.dispatchEvent(new CustomEvent('os:meet', { detail: { voiceId: 'first' } }));
+  expect(root.querySelector('.interview')).not.toBeNull();
+  stop();
 });

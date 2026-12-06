@@ -2,6 +2,7 @@
 import { onLangChange } from '../../i18n/i18n.ts';
 import { langToggle, markLang, onSpace } from '../dialog.ts';
 import { h } from '../dom.ts';
+import { settler } from '../settle.ts';
 
 export interface Page { title: string; body: Node[]; buttons: HTMLButtonElement[] }
 export interface Sheet {
@@ -19,6 +20,7 @@ export function openSheet(root: HTMLElement, className: string, page: () => Page
   const el = h('section', { class: `briefing story ${className}`, role: 'dialog', 'aria-modal': 'true', tabindex: '-1' },
     h('div', { class: 'briefing-sheet frame' }, h('header', {}, h('span'), lang), title, body, nav));
 
+  const settle = settler(el, 'footer button');
   const redraw = (top = false) => {
     if (!el.isConnected) return;
     const focused = el.contains(document.activeElement) ? document.activeElement!.getAttribute('data-key') : null;
@@ -41,6 +43,7 @@ export function openSheet(root: HTMLElement, className: string, page: () => Page
     el.remove();
   };
   root.append(el);
+  settle();
   redraw(true);
   el.focus();
   return { redraw, close, body };

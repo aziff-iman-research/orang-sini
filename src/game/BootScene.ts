@@ -4,7 +4,7 @@ import { PICTURES } from '../ui/art.ts';
 import { MAPS } from './places.ts';
 
 export class BootScene extends Phaser.Scene {
-  constructor(private readonly ready: (scene: Phaser.Scene) => void) {
+  constructor(private readonly ready: (scene: Phaser.Scene) => void, private readonly failed: () => void) {
     super('Boot');
   }
 
@@ -20,6 +20,8 @@ export class BootScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.ready(this);
+    // The engine has already asked again for anything that did not come. Nothing can be built on a gap.
+    if (this.load.totalFailed > 0) this.failed();
+    else this.ready(this);
   }
 }

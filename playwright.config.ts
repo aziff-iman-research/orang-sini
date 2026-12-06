@@ -20,10 +20,15 @@ function browserPath(): string | undefined {
 }
 
 const executablePath = browserPath();
+const ci = !!process.env.CI;
 
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
+  // A shared runner is slower and has fewer cores than a laptop; one retry there, none here.
+  forbidOnly: ci,
+  retries: ci ? 1 : 0,
+  workers: ci ? 2 : undefined,
   timeout: 90_000,
   reporter: 'list',
   use: {

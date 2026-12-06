@@ -16,6 +16,12 @@ npm run dev
 
 `npm test` runs the unit tests, `npm run e2e` plays the built game in a browser (install one first with `npx playwright install chromium`), and `npm run build` writes the static site to `dist/`.
 
+Before a push, `npm run check:publish` runs the tests, the content checks, the build and a scan of everything that would become public. It needs the report pages and the private term list, which are not in the repository. To have git run it on every push:
+
+```bash
+git config core.hooksPath tools/hooks
+```
+
 ## Sources
 
 - *Orang Kita: Politics of Acknowledgement and Resentment*, IMAN Research.

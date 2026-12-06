@@ -239,6 +239,7 @@ button.lang span:not(.on) { opacity: .65; }
 .heard { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: start; }
 .heard blockquote { margin: 0; padding-left: 8px; border-left: 5px solid var(--amber); font-size: 15px; }
 .heard-gloss { font-size: 13px; color: var(--slate); }
+.quoted, .picks { display: grid; gap: 10px; align-content: start; min-width: 0; }
 .pick-prompt { font-weight: 700; }
 .themes { display: flex; flex-wrap: wrap; gap: 6px; }
 .themes .theme[aria-pressed="true"], .themes .theme[aria-pressed="true"]:hover:not(:disabled) { background: var(--teal-dark); color: var(--cream); }
@@ -388,3 +389,47 @@ button.lang span:not(.on) { opacity: .65; }
 .source-toggle[aria-expanded="true"] { background: var(--glow); }
 .reveal .source { justify-self: stretch; }
 .reveal ul { margin: 0; padding: 0; list-style: none; }
+
+/* A screen that has just changed does not take a tap for a moment: see settle.ts. */
+.briefing[data-settling] footer button,
+.dialog[data-settling] footer button,
+.dialog[data-settling] .dialog-body button.primary,
+.menu[data-settling] button { pointer-events: none; }
+
+/* Before the town: the loading line, and what is said if a file never came. */
+#loading { margin: 24px 12px; text-align: center; font: 700 13px var(--pixel); }
+.load-failed { position: fixed; z-index: 30; top: 30%; left: 12px; right: 12px; max-width: 420px; margin: 0 auto; display: grid; gap: 8px; padding: 8px; text-align: center; font-size: 15px; line-height: 1.5; }
+
+/* A phone held sideways is short: the talk and the sheets give their height to what is read. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .interview { gap: 4px; }
+  .interview .namebox { display: flex; align-items: baseline; gap: 8px; }
+  .interview .who-place { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .interview .bars { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .interview .bar { grid-template-columns: auto 1fr auto; gap: 4px; font-size: 11px; }
+  .interview .chat { min-height: 76px; }
+  .interview .guide { flex-shrink: 1; min-height: 52px; max-height: 45%; }
+  .interview .guide:has(.coach) .field { order: -1; }
+  .interview .guide:has(.coach) .field .change { display: none; }
+  .interview .field { padding-block: 2px; }
+
+  .briefing { padding: 2px 4px; }
+  .briefing-sheet, .story .briefing-sheet { width: min(100%, 760px); height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto minmax(0, 1fr) auto; gap: 4px 8px; padding: 0 4px; }
+  .briefing-sheet > header { grid-area: 1 / 2; gap: 8px; }
+  .briefing-sheet > h2 { grid-area: 1 / 1; align-self: center; font-size: 14px; }
+  .briefing-body { grid-area: 2 / 1 / 3 / 3; }
+  .briefing-sheet > footer { grid-area: 3 / 1 / 4 / 3; }
+  .briefing button { min-height: 34px; }
+
+  /* The voice being filed stays beside the themes it is filed under. */
+  .writeup .briefing-body:has(.picks) { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 10px; }
+  .writeup .picks { position: sticky; top: 0; gap: 4px; font-size: 12px; line-height: 1.35; }
+  .writeup .themes { gap: 4px; }
+  .writeup .themes .theme { min-height: 30px; padding: 3px 7px; font-size: 11px; }
+
+  /* The hiring chat is the page: no portrait above it, and one thing to scroll. */
+  .story.hiring .briefing-body { display: flex; flex-direction: column; }
+  .story.hiring .briefing-body > .portrait { display: none; }
+  .story.hiring .chat { flex: 1; height: auto; min-height: 0; }
+  .story.hiring footer button.reply { flex-basis: 40%; text-transform: none; font-size: 12px; }
+}

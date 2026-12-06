@@ -1,11 +1,11 @@
 // The built slice, played in a real browser.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { expect, test, type Page } from '@playwright/test';
 import { DIRS, step, type Point } from '../src/game/grid.ts';
 import { solidGrid, type TiledMap } from '../src/game/map.ts';
 import { MAPS, route, type MapId } from '../src/game/places.ts';
 import type { InterviewScript, Story, World } from '../src/content/types.ts';
+import { expect, test, type Page } from './fixtures.ts';
 
 const json = <T>(path: string): T => JSON.parse(readFileSync(join(import.meta.dirname, '..', path), 'utf8')) as T;
 const world = json<World>('content/world.json');
@@ -242,7 +242,8 @@ async function interview(page: Page, voiceId: string) {
 
 for (const lang of ['en', 'ms'] as const) {
   test(`playthrough in ${lang}: six voices and the field report`, async ({ page, context }) => {
-    test.setTimeout(240_000);
+    // every new screen is waited on while it settles, and a shared runner is slower still
+    test.setTimeout(420_000);
     await page.setViewportSize({ width: 390, height: 844 });
     await start(page, lang);
     const requests: string[] = [];
@@ -561,18 +562,23 @@ test.describe('a browser whose WebGL fails', () => {
     expect((await readSave(page)).name).toBe('Aina');
   });
 
-  test('a context that never arrives starts the game drawn plainly', async ({ page }) => {
-    // The first request is the engine's own check that WebGL exists; the game's request is refused.
-    await page.addInitScript(() => {
-      const real = HTMLCanvasElement.prototype.getContext;
-      let asked = 0;
-      HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
-        if (type.includes('webgl') && asked++ > 0) return null;
-        return (real as (...a: unknown[]) => unknown).call(this, type, ...rest);
-      } as typeof real;
+  test.describe('from the first moment', () => {
+    // The engine's own throw is what sends the page to plain drawing.
+    test.use({ allowedErrors: /WebGL unsupported/ });
+
+    test('a context that never arrives starts the game drawn plainly', async ({ page }) => {
+      // The first request is the engine's own check that WebGL exists; the game's request is refused.
+      await page.addInitScript(() => {
+        const real = HTMLCanvasElement.prototype.getContext;
+        let asked = 0;
+        HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+          if (type.includes('webgl') && asked++ > 0) return null;
+          return (real as (...a: unknown[]) => unknown).call(this, type, ...rest);
+        } as typeof real;
+      });
+      await page.goto('./');
+      await expect(page.locator('.title')).toBeVisible();
+      expect(await drawing(page)).toBe('plain');
     });
-    await page.goto('./');
-    await expect(page.locator('.title')).toBeVisible();
-    expect(await drawing(page)).toBe('plain');
   });
 });

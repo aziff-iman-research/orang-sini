@@ -47,7 +47,10 @@ function fixture() {
   const voices = [voice('v-a', 'orang-kita', 'v-b'), voice('v-b', 'kosj-indian', 'v-a')];
   const town: TownData = {
     name: l('town'),
-    npcs: [{ voiceId: 'v-a', map: 'slice', x: 1, y: 1, facing: 'down' }],
+    npcs: [
+      { voiceId: 'v-a', map: 'slice', x: 1, y: 1, facing: 'down' },
+      { voiceId: 'v-b', map: 'slice', x: 2, y: 1, facing: 'down' },
+    ],
   };
   return { voices, interviews: voices.map((v) => interview(v.id)), town, bible: voices.map(bibleFor) };
 }

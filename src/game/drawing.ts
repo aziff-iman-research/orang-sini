@@ -13,16 +13,25 @@ function remembered(): boolean {
 }
 
 /** True when this page draws on a plain canvas. `?draw=plain` and `?draw=webgl` choose by hand. */
-export const plain = asked === 'plain' || (asked !== 'webgl' && remembered());
+export let plain = asked === 'plain' || (asked !== 'webgl' && remembered());
 
 export const renderType = plain ? Phaser.CANVAS : Phaser.AUTO;
 
 /** How lamplight is laid on. Adding light needs WebGL: on a plain canvas it bleaches whatever is drawn next. */
-export const GLOW = plain ? Phaser.BlendModes.NORMAL : Phaser.BlendModes.ADD;
+export let GLOW = plain ? Phaser.BlendModes.NORMAL : Phaser.BlendModes.ADD;
 
-/** Loads the page again to draw plainly. Does nothing when it already does. */
+/** Where a browser has no WebGL at all, the engine takes a plain canvas without saying so. */
+function noteRenderer(game: Phaser.Game): void {
+  if (!plain && game.renderer?.type === Phaser.CANVAS) {
+    plain = true;
+    GLOW = Phaser.BlendModes.NORMAL;
+  }
+  document.documentElement.dataset.draw = plain ? 'plain' : 'webgl';
+}
+
+/** Loads the page again to draw plainly. Does nothing when it already does, or when WebGL was asked for by hand. */
 export function fallBack(): void {
-  if (plain) return;
+  if (plain || asked === 'webgl') return;
   try {
     sessionStorage.setItem(FLAG, '1');
     location.reload();
@@ -36,20 +45,31 @@ export function fallBack(): void {
 
 /**
  * Watches for the three ways WebGL lets the town down: an error or a long silence before the game
- * is ready, and a context that is lost and does not come back. Returns what to call once ready.
+ * is ready, and a context that is lost and does not come back. Returns what to call once the art is in.
  */
 export function watchDrawing(game: Phaser.Game): () => void {
   document.documentElement.dataset.draw = plain ? 'plain' : 'webgl';
-  if (plain) return () => {};
-  let ready = false;
-  const early = () => { if (!ready) fallBack(); };
-  window.addEventListener('error', early);
-  const slow = window.setTimeout(early, BOOT_MS);
-
+  if (plain) return () => noteRenderer(game);
+  let ready = false, drew = false;
   const lost = () => {
     const gl = (game.renderer as Phaser.Renderer.WebGL.WebGLRenderer | undefined)?.gl;
     return !!gl && gl.isContextLost();
   };
+  game.events.once(Phaser.Core.Events.POST_RENDER, () => { drew = true; });
+  const downloading = () => !!game.scene?.getScene('Boot')?.load?.isLoading();
+
+  const early = () => { if (!ready) fallBack(); };
+  window.addEventListener('error', early);
+  let slow = 0;
+  const wait = () => {
+    slow = window.setTimeout(() => {
+      // A slow connection is not a fault in the drawing: while frames are drawn and files are on their way, wait.
+      if (drew && !lost() && downloading()) wait();
+      else early();
+    }, BOOT_MS);
+  };
+  wait();
+
   /** A hidden tab may lose its context and be given it back; only a loss in view counts. */
   const check = () => {
     if (document.hidden) return;
@@ -63,6 +83,7 @@ export function watchDrawing(game: Phaser.Game): () => void {
     ready = true;
     window.clearTimeout(slow);
     window.removeEventListener('error', early);
+    noteRenderer(game);
     if (lost()) check();
   };
 }

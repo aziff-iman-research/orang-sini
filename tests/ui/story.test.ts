@@ -6,11 +6,11 @@ import { setLang } from '../../src/i18n/i18n.ts';
 import { newSave } from '../../src/state/save.ts';
 import { current, replace, update } from '../../src/state/store.ts';
 import { mountChatter } from '../../src/ui/chatter.ts';
-import { mountStory } from '../../src/ui/story/mount.ts';
+import { mountStory, nextHint } from '../../src/ui/story/mount.ts';
 import { showPrologue } from '../../src/ui/story/prologue.ts';
-import { $, choose, flush, text } from './dom.ts';
+import { $, calm, choose, flush, tap, text } from './dom.ts';
 import { extras } from './extrasFixture.ts';
-import { voices } from './fixtures.ts';
+import { scripts, voices } from './fixtures.ts';
 import { l, screen, story } from './storyFixture.ts';
 
 const briefing: Briefing = { pages: [{ id: 'a', title: l('brief'), body: [l('rules')], sources: [] }] };
@@ -170,4 +170,82 @@ test('the report folds translations away but keeps quote, name and source', asyn
   expect($(root, '.field-report .card .reveal .framing').closest('.source')).not.toBeNull();
   const body = $(root, '.field-report .briefing-body');
   expect([...body.children].indexOf($(root, '.field-report .ending'))).toBeLessThan([...body.children].indexOf($(root, '.field-report .entries')));
+});
+
+test('a voice heard after the report can still be filed, alone', () => {
+  const six = ['solo', 'first', 'second', 'd', 'e', 'f'];
+  const many = [...voices, ...['d', 'e', 'f'].map((id) => ({ ...voices[0]!, id, character: { ...voices[0]!.character, name: `Name ${id}` } }))];
+  stops.push(mountStory(root, { story, voices: many, extras, toTitle: () => {} }));
+  const meet = () => window.dispatchEvent(new CustomEvent('os:look', { detail: { kind: 'person', id: 'p-contact' } }));
+  const filed = Object.fromEntries(six.slice(0, 5).map((id) => [id, ['work']]));
+  update({ met: true, held: six, read: 6, finished: true, themes: filed });
+  meet();
+  expect(root.querySelector('.read-report')).not.toBeNull();
+  choose(root, '.contact .write-now');
+  choose(root, '.writeup .next');
+  expect(text(root, '.writeup h2')).toBe('Name f · 1/1');
+  choose(root, '[data-theme-id="home"]');
+  choose(root, '.writeup .next');
+  expect(current().themes).toEqual({ ...filed, f: ['home'] });
+  expect(text(root, '.field-report .apart')).toContain('home: Name f');
+  choose(root, '.field-report .keep');
+  meet();
+  expect(root.querySelector('.write-now')).toBeNull();
+});
+
+test('a hard voice filed late still stands beside its pair', () => {
+  const held = ['solo', 'first', 'second'];
+  stops.push(mountStory(root, { story, voices, extras, toTitle: () => {} }));
+  update({ met: true, held, read: 3, finished: true, themes: { solo: ['work'], first: ['work'] } });
+  window.dispatchEvent(new CustomEvent('os:look', { detail: { kind: 'person', id: 'p-contact' } }));
+  choose(root, '.contact .write-now');
+  choose(root, '.writeup .next');
+  expect([...root.querySelectorAll('.writeup .stacked .card')].map((c) => c.getAttribute('data-voice-id'))).toEqual(['first', 'second']);
+});
+
+describe('a second tap in the same place', () => {
+  test('does not close the report it has just opened', async () => {
+    const { openReport } = await import('../../src/ui/story/report.ts');
+    let ended = 0;
+    openReport(root, story, [voices[0]!], voices, { town: () => {}, finish: () => { ended++; } });
+    tap(root, '.field-report .finish-story');
+    expect(ended).toBe(0);
+    await calm();
+    tap(root, '.field-report .finish-story');
+    expect(ended).toBe(1);
+  });
+
+  test('answers one hiring question, not two', async () => {
+    showPrologue(root, story, briefing, () => {});
+    await calm();
+    tap(root, '.story .next');
+    await calm();
+    tap(root, '.story .reply');
+    const asked = text(root, '.story .chat');
+    tap(root, '.story .reply');
+    expect(text(root, '.story .chat')).toBe(asked);
+  });
+
+  test('does not turn two pages of the briefing, or close a note unread', async () => {
+    const { showBriefing } = await import('../../src/ui/briefing.ts');
+    const two: Briefing = { pages: [...briefing.pages, { id: 'b', title: l('more'), body: [l('x')], sources: [] }] };
+    showBriefing(root, two, () => {}, false);
+    tap(root, '.briefing .next');
+    expect(text(root, '.briefing h2')).toBe('brief');
+    document.body.innerHTML = '<div id="overlay"></div>';
+    root = $(document, '#overlay');
+    stops.push(mountStory(root, { story, voices, extras, toTitle: () => {} }));
+    update({ held: ['solo'] });
+    window.dispatchEvent(new CustomEvent('os:interview-closed'));
+    tap(root, '.message .close');
+    expect(root.querySelector('.message')).not.toBeNull();
+  });
+});
+
+test('the way pointed is to someone who will talk', () => {
+  const order = { ...story, hints: { first: l('a'), solo: l('b'), second: l('c') } };
+  expect(nextHint(order, [])).toBe('first');
+  expect(nextHint(order, [], { first: 0 }, scripts)).toBe('solo');
+  // nobody else can be won: send them back
+  expect(nextHint({ ...story, hints: { second: l('c'), first: l('a') } }, [], { first: 0 }, [scripts[1]!, scripts[2]!])).toBe('first');
 });

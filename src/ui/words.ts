@@ -4,6 +4,8 @@ import strings from '../../content/strings.json';
 import { t } from '../i18n/i18n.ts';
 
 const EXTRA = {
+  'load.failed': { en: 'The town did not finish loading.', ms: 'Pekan ini tidak habis dimuatkan.' },
+  'load.retry': { en: 'Try again', ms: 'Cuba lagi' },
   'ui.close': { en: 'Close', ms: 'Tutup' },
   'ui.back': { en: 'Back', ms: 'Kembali' },
   'ui.toTown': { en: 'Back to town', ms: 'Kembali ke pekan' },

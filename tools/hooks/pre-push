@@ -1,0 +1,5 @@
+#!/bin/sh
+# Runs before every push once enabled with: git config core.hooksPath tools/hooks
+# git tells a hook where the repository is; the checks and their tests must find that for themselves.
+unset $(git rev-parse --local-env-vars)
+exec npm run check:publish

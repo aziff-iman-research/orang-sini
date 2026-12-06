@@ -1,10 +1,16 @@
 // Schema and rule checks for the game's content files. `npm run validate` runs this file.
 import {
   COACH_KEYS, CONTACT_ID, type Screen, type Story, type Extras, type BibleEntry, type Briefing, type Citation, type Coach, type InterviewScript, type L10n,
-  type Move, type Said, type TownData, type Townsfolk, type Voice, type World,
+  type Move, type ReportId, type Said, type Source, type TownData, type Townsfolk, type Voice, type World,
 } from './types.ts';
+import { MAPS, isMap } from '../game/places.ts';
+import { canWin } from '../interview/engine.ts';
 
 const MOVES: Move[] = ['listen', 'probe', 'share', 'reassure', 'voice'];
+const REPORTS: ReportId[] = ['orang-kita', 'kosj-chinese', 'kosj-indian'];
+const FACINGS = ['up', 'down', 'left', 'right'];
+
+type Drawn = Record<'sprites' | 'portraits' | 'animals', Record<string, unknown>>;
 
 export interface Content {
   voices: Voice[];
@@ -18,12 +24,30 @@ export interface Content {
   citations?: Citation[];
   story?: Story;
   extras?: Extras;
+  /** The pictures that have been drawn, from public/assets/atlas.json. */
+  atlas?: Drawn;
 }
 
 const blank = (s: unknown) => typeof s !== 'string' || s.trim() === '';
 
+/** Interviews that stay unwinnable however many of the others are won first. */
+function neverWon(interviews: InterviewScript[]): string[] {
+  // A script too broken to play is already reported field by field.
+  const playable = interviews.filter((s) => s.patience > 0 && s.patience <= 20 && s.beats?.length
+    && s.beats.every((b) => b.replies && Array.isArray(b.opensWith)));
+  const held: string[] = [];
+  let grew = true;
+  while (grew) {
+    grew = false;
+    for (const s of playable) {
+      if (!held.includes(s.voiceId) && canWin(s, held)) { held.push(s.voiceId); grew = true; }
+    }
+  }
+  return playable.filter((s) => !held.includes(s.voiceId)).map((s) => s.voiceId);
+}
+
 /** Returns one message per problem; empty when the content is valid. */
-export function validateContent({ voices, interviews, town, bible, briefing, coach, world, townsfolk, story, extras, citations = [] }: Content): string[] {
+export function validateContent({ voices, interviews, town, bible, briefing, coach, world, townsfolk, story, extras, atlas, citations = [] }: Content): string[] {
   const problems: string[] = [];
   const byId = new Map(voices.map((v) => [v.id, v]));
   const text = (where: string, field: string, value: L10n | undefined) => {
@@ -32,11 +56,35 @@ export function validateContent({ voices, interviews, town, bible, briefing, coa
     }
   };
 
+  const unique = (kind: string, ids: string[]) => {
+    for (const id of new Set(ids.filter((id, i) => ids.indexOf(id) !== i))) problems.push(`${kind}: id ${id} is used twice`);
+  };
+  unique('voices', voices.map((v) => v.id));
+  unique('interviews', interviews.map((s) => s.voiceId));
+  unique('bible', bible.map((b) => b.id));
+  unique('citations', citations.map((c) => c.id));
+  unique('story themes', (story?.themes ?? []).map((th) => th.id));
+  const drawn = (where: string, kind: 'sprite' | 'portrait' | 'animal', name: string | undefined) => {
+    if (atlas && !(name !== undefined && Object.hasOwn(atlas[`${kind}s`], name))) problems.push(`${where}: there is no ${kind} ${name}`);
+  };
+  const sources = (where: string, list: Source[] | undefined) => (list ?? []).forEach((src, i) => {
+    const page = (n: number) => Number.isInteger(n) && n > 0;
+    if (!REPORTS.includes(src.report) || !page(src.printedPage) || !page(src.pdfPage)) {
+      problems.push(`${where}: sources[${i}] does not name a report and a page`);
+    }
+  });
+
   for (const v of voices) {
     const where = `voice ${v.id}`;
     const entry = bible.find((b) => b.id === v.bibleId);
     if (!entry) problems.push(`${where}: bible entry ${v.bibleId} does not exist`);
-    else if (entry.quote !== v.quote) problems.push(`${where}: quote differs from bible entry ${v.bibleId}`);
+    else {
+      for (const key of ['quote', 'report', 'section', 'printedPage', 'pdfPage', 'hard'] as const) {
+        if (entry[key] !== v[key]) problems.push(`${where}: ${key} differs from bible entry ${v.bibleId}`);
+      }
+    }
+    drawn(where, 'sprite', v.character?.sprite);
+    drawn(where, 'portrait', v.character?.portrait);
 
     if (blank(v.quote)) problems.push(`${where}: quote is empty`);
     if (v.quoteLang !== 'en' && v.quoteLang !== 'ms') problems.push(`${where}: quoteLang must be 'en' or 'ms'`);
@@ -59,6 +107,7 @@ export function validateContent({ voices, interviews, town, bible, briefing, coa
 
   for (const s of interviews) {
     const where = `interview ${s.voiceId}`;
+    if (!byId.has(s.voiceId)) problems.push(`${where}: names no voice`);
     const beats = s.beats ?? [];
     if (beats.length < 3) problems.push(`${where}: needs at least 3 beats`);
     if (!(s.guard >= 4 && s.guard <= 7)) problems.push(`${where}: guard must be 4 to 7`);
@@ -99,6 +148,8 @@ export function validateContent({ voices, interviews, town, bible, briefing, coa
     });
   }
 
+  for (const id of neverWon(interviews)) problems.push(`interview ${id}: can never be won`);
+
   if (briefing) {
     if (!briefing.pages?.length) problems.push('briefing: has no pages');
     for (const page of briefing.pages ?? []) {
@@ -107,6 +158,7 @@ export function validateContent({ voices, interviews, town, bible, briefing, coa
       if (!page.body?.length) problems.push(`${where}: has no body`);
       (page.body ?? []).forEach((para, i) => text(where, `body[${i}]`, para));
       (page.detail ?? []).forEach((para, i) => text(where, `detail[${i}]`, para));
+      sources(where, page.sources);
     }
   }
   if (coach) for (const key of COACH_KEYS) text('coach', key, coach[key]);
@@ -114,7 +166,15 @@ export function validateContent({ voices, interviews, town, bible, briefing, coa
   text('town', 'name', town.name);
   for (const npc of town.npcs ?? []) {
     if (!byId.has(npc.voiceId)) problems.push(`town: npc names unknown voice ${npc.voiceId}`);
+    if (!isMap(npc.map)) problems.push(`town: npc ${npc.voiceId} is on unknown map ${npc.map} (maps: ${MAPS.join(', ')})`);
+    if (!FACINGS.includes(npc.facing)) problems.push(`town: npc ${npc.voiceId} is facing ${npc.facing}`);
   }
+  for (const v of voices) {
+    const times = (town.npcs ?? []).filter((n) => n.voiceId === v.id).length;
+    if (times !== 1) problems.push(`voice ${v.id}: is placed ${times} times in town, not once`);
+  }
+  for (const p of world?.people ?? []) drawn(`person ${p.id}`, 'sprite', p.sprite);
+  for (const a of world?.animals ?? []) drawn(`animal ${a.id}`, 'animal', a.sprite);
 
   if (world && townsfolk) {
     const said = (where: string, field: string, lines: Said[] | undefined) => {
@@ -160,6 +220,7 @@ export function validateContent({ voices, interviews, town, bible, briefing, coa
   if (story) {
     const screen = (where: string, s: Screen | undefined) => {
       text(where, 'title', s?.title);
+      sources(where, s?.sources);
       if (!s?.body?.length) problems.push(`${where}: has no body`);
       (s?.body ?? []).forEach((para, i) => text(where, `body[${i}]`, para));
     };
@@ -183,6 +244,8 @@ export function validateContent({ voices, interviews, town, bible, briefing, coa
     screen('story bus', story.bus);
     text('story lead', 'name', story.lead?.name);
     text('story contact', 'name', story.contact?.name);
+    drawn('story lead', 'portrait', story.lead?.portrait);
+    drawn('story contact', 'portrait', story.contact?.portrait);
     lines('story contact', 'arrival', story.contact?.arrival);
     for (const key of ['waiting', 'ready', 'after'] as const) text('story contact', key, story.contact?.[key]);
     for (const v of voices) text('story hints', v.id, story.hints?.[v.id]);
@@ -191,6 +254,10 @@ export function validateContent({ voices, interviews, town, bible, briefing, coa
     }
     (story.messages ?? []).forEach((m, i) => {
       lines('story messages', `[${i}].body`, m.body);
+      if (!(Number.isInteger(m.after) && m.after >= 1 && (voices.length === 0 || m.after <= voices.length))) {
+        problems.push(`story messages: [${i}].after is never reached with ${voices.length} voices`);
+      }
+      sources(`story messages[${i}]`, m.sources);
       (m.detail ?? []).forEach((d, j) => text('story messages', `[${i}].detail[${j}]`, d));
     });
     if (!(story.themes?.length >= 4)) problems.push('story themes: needs at least 4');
@@ -280,7 +347,8 @@ export async function validateRoot(root: string): Promise<string[]> {
   const citations = read<Citation[]>('content/citations.json', []);
   const extras = existsSync(join(root, 'content/extras.json')) ? read<Extras>('content/extras.json', {} as Extras) : undefined;
   const story = existsSync(join(root, 'content/story.json')) ? read<Story>('content/story.json', {} as Story) : undefined;
-  return [...problems, ...validateContent({ voices, interviews, town, bible, briefing, coach, world, townsfolk, citations, story, extras })];
+  const atlas = existsSync(join(root, 'public/assets/atlas.json')) ? read<Drawn>('public/assets/atlas.json', {} as Drawn) : undefined;
+  return [...problems, ...validateContent({ voices, interviews, town, bible, briefing, coach, world, townsfolk, citations, story, extras, atlas })];
 }
 
 async function main(): Promise<void> {
