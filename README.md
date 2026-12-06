@@ -1,6 +1,6 @@
 # Orang Sini
 
-Orang Sini is a small browser role-playing game from IMAN Research. You are a newcomer doing fieldwork in a made-up Malaysian town, and you earn people's trust in short turn-based conversations. Each person who opens up gives you a voice card: a quote printed word for word in a published report, with its page. The characters are invented composites, and this is an early preview with three voices, playable in Bahasa Malaysia and English.
+Orang Sini is a small browser role-playing game from IMAN Research. You are a newcomer doing fieldwork in a made-up Malaysian town, and you earn people's trust in short turn-based conversations. Each person who opens up gives you a voice card: a quote printed word for word in a published report, with its page. The characters are invented composites, and this is an early preview with six voices, playable in Bahasa Malaysia and English.
 
 ## Running it
 
@@ -27,6 +27,5 @@ git config core.hooksPath tools/hooks
 - *Orang Kita: Politics of Acknowledgement and Resentment*, IMAN Research.
 - *Kami Orang Sini Juga: Chinese Youths and Democratic Belonging*, IMAN Research.
 - *Kami Orang Sini Juga: Indian Youths and Democratic Belonging*, IMAN Research.
-- IMAN Brief 6, *What Malaysian Youths Ask of the Country*.
 
 Art and code library notes are in `public/assets/LICENSES.md`.
