@@ -1,9 +1,22 @@
 // A sheet over the town keeps the keyboard to itself, and gives it back to where it came from.
 const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/**
+ * Whether the keyboard put the focus on `el`. A button clicked with a mouse is focused too, but must not get
+ * the focus back: Space would then press it again instead of talking to the town.
+ */
+function byKeyboard(el: Element): boolean {
+  try {
+    return el.matches(':focus-visible');
+  } catch {
+    return true; // a browser that cannot tell: the safer thing for a keyboard user
+  }
+}
+
 /** Tab goes round `el` instead of out of it. Returns what to call when `el` is put away. */
 export function holdFocus(el: HTMLElement): () => void {
-  const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  const was = document.activeElement;
+  const opener = was instanceof HTMLElement && byKeyboard(was) ? was : null;
   const onKey = (e: KeyboardEvent) => {
     if (e.key !== 'Tab') return;
     const items = [...el.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((item) => !item.closest('[hidden]'));

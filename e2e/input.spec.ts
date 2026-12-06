@@ -53,3 +53,26 @@ test('a page that says what it may load', async ({ page }) => {
   expect(policy).toContain("default-src 'none'");
   expect(policy).not.toContain('unsafe');
 });
+
+test('after a sheet opened by a click is put away, Space talks to the town, not the button that was clicked', async ({ page }) => {
+  await carryOn(page);
+  await page.click('.notebook-button');
+  await expect(page.locator('.notebook')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.dialog')).toHaveCount(0);
+  expect(await page.evaluate(() => document.activeElement?.tagName)).toBe('BODY');
+  await page.keyboard.press('Space');
+  await expect(page.locator('.dialog')).toHaveCount(0);
+});
+
+test('a sheet opened from the keyboard gives the keyboard back to the button it came from', async ({ page }) => {
+  await carryOn(page);
+  await page.focus('.notebook-button');
+  await page.keyboard.press('Tab'); // out of the page's own first stop and back, so the focus is the keyboard's
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('.notebook')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.dialog')).toHaveCount(0);
+  expect(await page.evaluate(() => document.activeElement?.className)).toContain('notebook-button');
+});

@@ -25,6 +25,9 @@ const tab = (el: Element, shiftKey = false) => {
   el.dispatchEvent(e);
   return e.defaultPrevented;
 };
+/** Focus as the keyboard puts it (jsdom, like a browser, calls focus after a key press keyboard focus). */
+const focusByKey = (el: HTMLElement) => { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' })); el.focus(); };
+const focusByMouse = (el: HTMLElement) => { window.dispatchEvent(new MouseEvent('mousedown')); el.focus(); };
 const space = () => window.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true, cancelable: true }));
 
 describe('Space', () => {
@@ -54,15 +57,22 @@ describe('focus inside a sheet', () => {
   });
 
   test('goes back to where it was when the sheet is put away', () => {
-    $<HTMLElement>(document, '#before').focus();
+    focusByKey($(document, '#before'));
     openDialog(root, { className: 'x', title: () => 'x', body: () => [] });
     expect(document.activeElement).not.toBe($(document, '#before'));
     choose(root, '.dialog button.close');
     expect(document.activeElement).toBe($(document, '#before'));
   });
 
+  test('is not given back to a button that was clicked with a mouse: Space would press it again', () => {
+    focusByMouse($(document, '#before'));
+    openDialog(root, { className: 'x', title: () => 'x', body: () => [] });
+    choose(root, '.dialog button.close');
+    expect(document.activeElement).not.toBe($(document, '#before'));
+  });
+
   test('is held on a story sheet too, and given back on closing it', () => {
-    $<HTMLElement>(document, '#before').focus();
+    focusByKey($(document, '#before'));
     const sheet = openSheet(root, 'x', () => ({ title: 't', body: [], buttons: [button('a', 'a', () => {}), button('b', 'b', () => {})] }));
     const last = $<HTMLElement>(root, 'footer button:last-child');
     last.focus();
@@ -72,7 +82,7 @@ describe('focus inside a sheet', () => {
   });
 
   test('is held on the interview, and given back when it ends', async () => {
-    $<HTMLElement>(document, '#before').focus();
+    focusByKey($(document, '#before'));
     const done = openInterview(root, solo, script('solo'), [], voices);
     const panel = $(root, '.interview');
     const last = [...panel.querySelectorAll<HTMLElement>('button:not([disabled])')].at(-1)!;
