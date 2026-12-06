@@ -101,6 +101,7 @@ export function mountHud(root: HTMLElement, { voices, touch, brief, story, end, 
     sound.setAttribute('aria-label', say('hud.sound'));
     sound.title = say('hud.sound');
     markLang(lang);
+    bar.setAttribute('aria-label', say('hud.label'));
     hint.textContent = goal(story, voices, farewell, scripts);
     keys.textContent = say('hud.controls');
     keys.hidden = current().coached === true || current().held.length > 0;

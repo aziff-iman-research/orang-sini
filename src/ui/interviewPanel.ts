@@ -3,6 +3,7 @@ import type { Coach, InterviewScript, L10n, Move, Voice } from '../content/types
 import { onLangChange, t } from '../i18n/i18n.ts';
 import { applyMove, BAR_MAX, isRepeat, replyTo, startInterview } from '../interview/engine.ts';
 import { addVoice, isResting } from '../state/progress.ts';
+import { holdFocus } from './focus.ts';
 import { settler } from './settle.ts';
 import { current, update } from '../state/store.ts';
 import { withPortrait } from './art.ts';
@@ -74,7 +75,8 @@ export function openInterview(
     return { id: b.id, word: b.label, el, text, fill, value };
   });
   const portrait = withPortrait(h('div', { class: 'portrait', role: 'img', 'aria-label': voice.character.name }), voice.character.portrait);
-  const chat = h('div', { class: 'chat frame', tabindex: '0' });
+  // The talk is read as it comes, through the live region below, so the log itself does not announce.
+  const chat = h('div', { class: 'chat frame', tabindex: '0', role: 'log', 'aria-live': 'off', 'aria-label': voice.character.name });
   // What is not speech sits apart from it: the team lead's note, then what the player notices.
   const guide = h('div', { class: 'guide' });
   // Typing would be read out in fragments, so screen readers get each new line here, whole.
@@ -95,6 +97,7 @@ export function openInterview(
       stopSpace();
       finishTyping();
       panel.remove();
+      release();
       if (state.outcome === 'story') resolve('story');
       // Leaving before a word has been tried costs nothing.
       else resolve(early === true && state.patience === script.patience ? 'left' : 'polite');
@@ -240,6 +243,7 @@ export function openInterview(
     });
     // Where there is only one way on, Space takes it.
     const stopSpace = onSpace(panel, () => null, () => menu.querySelector<HTMLButtonElement>('.consent, .tip, .finish')?.click());
+    const release = holdFocus(panel);
     root.append(panel);
     draw(0, true);
     panel.focus();

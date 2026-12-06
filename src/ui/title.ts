@@ -11,9 +11,23 @@ import { say } from './words.ts';
 const LOOKS = [0, 1, 2, 4, 3, 5, 6, 7];
 const LANGUAGES: [Lang, string][] = [['ms', 'Bahasa Malaysia'], ['en', 'English']];
 
-export interface TitleOptions { storage: Storage; begin: (data: SaveData) => void }
+export interface TitleOptions {
+  storage: Storage; begin: (data: SaveData) => void;
+  /** False when the browser is known to keep nothing; otherwise the storage is tried. */
+  kept?: boolean;
+}
 
-export function showTitle(root: HTMLElement, { storage, begin }: TitleOptions): void {
+function canKeep(storage: Storage): boolean {
+  try {
+    storage.setItem('orang-sini-probe', '1');
+    storage.removeItem('orang-sini-probe');
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function showTitle(root: HTMLElement, { storage, begin, kept = canKeep(storage) }: TitleOptions): void {
   let saved = load(storage);
   if (saved) setLang(saved.lang);
   let typed = '';
@@ -79,7 +93,8 @@ export function showTitle(root: HTMLElement, { storage, begin }: TitleOptions): 
 
   const comingBack = (data: SaveData): Node[] => [
     h('p', { class: 'name-preview' }, sanitiseName(data.name, getLang())),
-    button(say('title.continue'), 'continue primary', () => leave({ ...data, lang: getLang() })),
+    // Another tab may have played on since this page was opened.
+    button(say('title.continue'), 'continue primary', () => leave({ ...(load(storage) ?? data), lang: getLang() })),
     ...(confirming
       ? [
         h('p', { class: 'warning', role: 'alert' }, say('ui.erase')),
@@ -95,6 +110,7 @@ export function showTitle(root: HTMLElement, { storage, begin }: TitleOptions): 
       h('h1', {}, 'Orang Sini'),
       h('p', { class: 'tagline' }, say('ui.tagline')),
       languages(),
+      ...(kept ? [] : [h('p', { class: 'warning unsaved', role: 'status' }, say('title.unsaved'))]),
       ...(saved ? comingBack(saved) : newGame()),
       h('footer', {},
         h('p', {}, say('ui.credit')),

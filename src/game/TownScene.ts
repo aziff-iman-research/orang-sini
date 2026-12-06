@@ -389,7 +389,8 @@ export class TownScene extends Phaser.Scene {
     this.follow(this.pos, dir);
     this.shoo(this.pos, next);
     this.pos = next;
-    this.remember();
+    // A doorway is only passed through: a page closed in the doorway comes back on the street outside.
+    if (!doorAt(this.doors, next)) this.remember();
     this.shade();
     this.foot = this.foot === 1 ? 2 : 1;
     this.pose(this.player, dir, this.foot);

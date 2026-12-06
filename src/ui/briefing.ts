@@ -4,6 +4,7 @@ import type { Briefing } from '../content/types.ts';
 import { onLangChange, t } from '../i18n/i18n.ts';
 import { langToggle, markLang, onSpace } from './dialog.ts';
 import { button, h } from './dom.ts';
+import { holdFocus } from './focus.ts';
 import { settler } from './settle.ts';
 import { reveal, sourceList } from './source.ts';
 import { say } from './words.ts';
@@ -26,6 +27,7 @@ export function showBriefing(
     stop();
     stopSpace();
     el.remove();
+    release();
     onDone();
   };
   const turn = (by: number) => {
@@ -40,6 +42,7 @@ export function showBriefing(
     count.textContent = `${at + 1} / ${briefing.pages.length}`;
     title.textContent = t(page.title);
     el.setAttribute('aria-label', title.textContent);
+    body.setAttribute('aria-label', title.textContent);
     body.replaceChildren(...page.body.map((p) => h('p', {}, t(p))));
     if (page.sources.length) body.append(reveal([...(page.detail ?? []).map((p) => h('p', {}, t(p))), sourceList(page.sources)]));
     const hadFocus = nav.contains(document.activeElement);
@@ -58,6 +61,7 @@ export function showBriefing(
   const stopSpace = onSpace(el, () => body, () => nav.querySelector<HTMLButtonElement>('.next, .begin')?.click());
   settler(el, 'footer button')();
   draw();
+  const release = holdFocus(el);
   root.append(el);
   el.focus();
 }

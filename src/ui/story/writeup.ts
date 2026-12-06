@@ -62,7 +62,8 @@ export function openWriteup(root: HTMLElement, story: Story, held: Voice[], done
         buttons: [later(), button(say('briefing.next'), 'next primary', () => go(0), { 'data-key': 'next' })],
       };
     }
-    const mine = themesOf(voice.id);
+    // Themes the game does not know are not picks.
+    const mine = themesOf(voice.id).filter((id) => story.themes.some((th) => th.id === id));
     const last = at === held.length - 1;
     const next = button(say(last ? 'story.finish' : 'briefing.next'), 'next primary', () => {
       if (!last) return go(at + 1);
@@ -72,8 +73,8 @@ export function openWriteup(root: HTMLElement, story: Story, held: Voice[], done
     }, { 'data-key': 'next' });
     next.disabled = mine.length === 0;
     const filing = [
-      h('p', { class: 'pick-prompt' }, t(story.writeup.pick)),
-      h('div', { class: 'themes', role: 'group' }, ...story.themes.map((th) =>
+      h('p', { class: 'pick-prompt', id: 'pick-prompt' }, t(story.writeup.pick)),
+      h('div', { class: 'themes', role: 'group', 'aria-labelledby': 'pick-prompt' }, ...story.themes.map((th) =>
         button(t(th.label), 'theme', () => toggle(voice.id, th.id),
           { 'data-theme-id': th.id, 'data-key': `theme-${th.id}`, 'aria-pressed': String(mine.includes(th.id)) }))),
       ...(mine.length

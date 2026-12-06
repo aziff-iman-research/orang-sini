@@ -1,5 +1,5 @@
 // The one save in play, and where it is kept.
-import { load, newSave, save, type SaveData } from './save.ts';
+import { load, newSave, save, SAVE_KEY, type SaveData } from './save.ts';
 
 function memoryStorage(): Storage {
   const items = new Map<string, string>();
@@ -14,15 +14,29 @@ function memoryStorage(): Storage {
 }
 
 /** The browser's storage, or a stand-in that lasts as long as the page when storage is blocked. */
+let blocked = false;
 function browserStorage(): Storage {
   try {
-    return window.localStorage;
+    if (window.localStorage) return window.localStorage;
   } catch {
-    return memoryStorage();
+    // blocked: fall through
   }
+  blocked = true;
+  return memoryStorage();
 }
 
 export const storage: Storage = browserStorage();
+/** False when saves last only as long as the page does. */
+export const storageKept = !blocked;
+
+// Another tab of the game saves over the same entry: carry on from what it wrote, not over it.
+if (typeof window !== 'undefined') {
+  window.addEventListener('storage', (e) => {
+    if (e.key !== SAVE_KEY || e.storageArea !== storage) return;
+    const next = load(storage);
+    if (next) data = next;
+  });
+}
 
 let data: SaveData | null = null;
 

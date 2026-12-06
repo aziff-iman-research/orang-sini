@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 import '../ui/styles.css';
 import { getLang, onLangChange, setLang } from '../i18n/i18n.ts';
 import type { SaveData } from '../state/save.ts';
-import { current, replace, storage, update } from '../state/store.ts';
+import { current, replace, storage, storageKept, update } from '../state/store.ts';
 import { cutArt, PICTURES, type Atlas, type Sheets } from '../ui/art.ts';
 import { mountChatter } from '../ui/chatter.ts';
 import { showBriefing } from '../ui/briefing.ts';
@@ -16,7 +16,7 @@ import { mountHud } from '../ui/hud.ts';
 import { mountInterviews } from '../ui/interviewPanel.ts';
 import { publishStage, stageView } from '../ui/layout.ts';
 import { loaded, showLoadFailure } from '../ui/loading.ts';
-import { play } from '../ui/sound.ts';
+import { armSound, play } from '../ui/sound.ts';
 import { showTitle } from '../ui/title.ts';
 import { BootScene } from './BootScene.ts';
 import { BRIEFING, CITATIONS, COACH, EXTRAS, SCRIPTS, STORY, TOWNSFOLK, VOICES, WORLD } from './content.ts';
@@ -65,6 +65,7 @@ function begin(boot: Phaser.Scene, data: SaveData): void {
     window.dispatchEvent(new CustomEvent('os:look', { detail: { kind: 'person', id: CONTACT_ID } }));
   };
   mountHud(overlay, { voices: VOICES, touch: hasTouch(), brief: () => brief('how'), story: STORY, end, farewell: EXTRAS.farewell, scripts: SCRIPTS });
+  armSound();
   window.addEventListener('os:meet', () => play('meet'));
   window.addEventListener('os:voice', () => play('voice'));
   boot.scene.start('Town');
@@ -90,7 +91,7 @@ function ready(boot: Phaser.Scene): void {
   const sheet = (key: string) => boot.textures.get(key).getSourceImage() as HTMLImageElement;
   const names = ['ui', 'portraits', 'people', ...PICTURES] as const;
   cutArt(Object.fromEntries(names.map((n) => [n, sheet(n)])) as Sheets, boot.cache.json.get('atlas') as Atlas);
-  showTitle(overlay, { storage, begin: (data) => begin(boot, data) });
+  showTitle(overlay, { storage, kept: storageKept, begin: (data) => begin(boot, data) });
 }
 
 function startGame(): Phaser.Game {

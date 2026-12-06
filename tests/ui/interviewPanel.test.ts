@@ -68,7 +68,8 @@ describe('what the panel shows', () => {
 
   test('a screen reader hears what is new, whole, not letter by letter', () => {
     void open();
-    expect($(root, '.chat').hasAttribute('aria-live')).toBe(false);
+    // The talk is a log that stays quiet: the line below says each new thing whole.
+    expect($(root, '.chat').getAttribute('aria-live')).toBe('off');
     press(root, 'listen');
     expect(text(root, '[aria-live="polite"]')).toContain('a listen en line b en');
     expect(text(root, '[aria-live="polite"]')).toContain('note b en');

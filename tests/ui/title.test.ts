@@ -127,3 +127,29 @@ describe('coming back', () => {
     expect(root.querySelector('img')).toBeNull();
   });
 });
+
+describe('a browser that cannot keep a save', () => {
+  const broken = (): Storage => ({ ...localStorage, getItem: () => null, setItem: () => { throw new Error('full'); }, removeItem: () => {} }) as Storage;
+  test('says so, before anything is played', () => {
+    showTitle(root, { storage: broken(), begin: () => {} });
+    expect(text(root, '.warning.unsaved')).toContain('cannot be kept');
+    setLang('ms');
+    expect(text(root, '.warning.unsaved')).toContain('tidak dapat disimpan');
+  });
+  test('says so when the page itself knows storage is blocked', () => {
+    showTitle(root, { storage: localStorage, kept: false, begin: () => {} });
+    expect(root.querySelector('.warning.unsaved')).not.toBeNull();
+  });
+  test('says nothing when the save can be kept', () => {
+    open();
+    expect(root.querySelector('.warning.unsaved')).toBeNull();
+  });
+});
+
+test('Continue carries on from the save as it now is, not as this page first read it', () => {
+  saved();
+  open();
+  saved({ held: ['ch-wrong-logo', 'ok-ptptn-debt'] });
+  choose(root, 'button.continue');
+  expect(began[0]!.held).toEqual(['ch-wrong-logo', 'ok-ptptn-debt']);
+});

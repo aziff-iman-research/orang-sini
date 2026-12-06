@@ -50,7 +50,8 @@ function isSaveData(d: unknown): d is SaveData {
 export function load(storage: Storage): SaveData | null {
   try {
     const data: unknown = JSON.parse(storage.getItem(SAVE_KEY) ?? 'null');
-    return isSaveData(data) ? data : null;
+    // One voice once, and a name that can be shown, whatever was put in the file.
+    return isSaveData(data) ? { ...data, held: [...new Set(data.held)], name: sanitiseName(data.name, data.lang) } : null;
   } catch {
     return null;
   }

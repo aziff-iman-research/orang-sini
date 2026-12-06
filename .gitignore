@@ -8,6 +8,8 @@ playwright-report/
 *.local.json
 
 # Working documents, kept on disk only
+docs/
+.claude/
 docs/design.md
 docs/plan-stages-0-1.md
 docs/factcheck-slice.md

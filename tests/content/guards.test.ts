@@ -92,3 +92,8 @@ test('the sources shown to players name a real report and a page', () => {
   expect(problems((c) => { c.story.advert.sources = [{ report: 'orang-kita', printedPage: 1, pdfPage: 0 }]; })).toMatch(/story advert: sources\[0\]/);
   expect(problems((c) => { c.story.messages[0]!.sources = [{ report: 'orang-kita', printedPage: -1, pdfPage: 3 }]; })).toMatch(/messages\[0\]: sources\[0\]/);
 });
+
+test('the contact does not name how many voices were heard: five or six may be', () => {
+  const ready = shipped().story!.contact.ready;
+  for (const line of [ready.en, ready.ms]) expect(line).not.toMatch(/\b(five|six|lima|enam)\b/i);
+});

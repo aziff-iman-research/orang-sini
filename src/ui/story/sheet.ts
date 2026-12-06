@@ -2,6 +2,7 @@
 import { onLangChange } from '../../i18n/i18n.ts';
 import { langToggle, markLang, onSpace } from '../dialog.ts';
 import { h } from '../dom.ts';
+import { holdFocus } from '../focus.ts';
 import { settler } from '../settle.ts';
 
 export interface Page { title: string; body: Node[]; buttons: HTMLButtonElement[] }
@@ -28,6 +29,7 @@ export function openSheet(root: HTMLElement, className: string, page: () => Page
     const next = page();
     title.textContent = next.title;
     el.setAttribute('aria-label', next.title);
+    body.setAttribute('aria-label', next.title);
     body.replaceChildren(...next.body);
     nav.replaceChildren(...next.buttons);
     markLang(lang);
@@ -37,10 +39,12 @@ export function openSheet(root: HTMLElement, className: string, page: () => Page
   };
   const stopLang = onLangChange(() => redraw());
   const stopSpace = onSpace(el, () => body, () => nav.querySelector<HTMLButtonElement>('.primary:not([disabled])')?.click());
+  const release = holdFocus(el);
   const close = () => {
     stopLang();
     stopSpace();
     el.remove();
+    release();
   };
   root.append(el);
   settle();

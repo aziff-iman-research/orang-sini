@@ -61,7 +61,9 @@ export const isLocked = (): boolean => locks.size > 0;
 export function listenToKeyboard(target: Window = window): void {
   const keyName = (e: KeyboardEvent) => (e.key.length === 1 ? e.key.toLowerCase() : e.key);
   target.addEventListener('keydown', (e) => {
-    if (isLocked() || e.metaKey || e.ctrlKey || e.altKey) return;
+    // macOS sends no key-up for a key let go while Cmd is down, so a modifier lets go of everything.
+    if (e.metaKey || e.ctrlKey || e.altKey) return forget();
+    if (isLocked()) return;
     const el = e.target as Element | null;
     if (el?.closest?.('input, textarea, select')) return;
     const key = keyName(e);
@@ -77,6 +79,7 @@ export function listenToKeyboard(target: Window = window): void {
   target.addEventListener('keyup', (e) => {
     const dir = KEYS[keyName(e)];
     if (dir) release(dir);
+    if (e.metaKey) forget();
   });
   target.addEventListener('blur', forget);
 }

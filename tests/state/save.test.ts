@@ -121,3 +121,12 @@ describe('story fields', () => {
   });
   it('rejects broken themes', () => expect(kept({ themes: { a: 'work' } })).toBeNull());
 });
+
+test('a save loaded for play has no voice twice and a name that can be shown', () => {
+  storage.setItem(SAVE_KEY, JSON.stringify({ ...good(), held: ['a', 'b', 'a', 'a'], name: `<b>${'x'.repeat(5000)}` }));
+  const loaded = load(storage)!;
+  expect(loaded.held).toEqual(['a', 'b']);
+  expect(loaded.name).toBe('bxxxxxxxxxxx');
+  storage.setItem(SAVE_KEY, JSON.stringify({ ...good(), lang: 'ms', name: '<>' }));
+  expect(load(storage)!.name).toBe('Penyelidik');
+});

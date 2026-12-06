@@ -6,6 +6,8 @@ import { t } from '../i18n/i18n.ts';
 const EXTRA = {
   'load.failed': { en: 'The town did not finish loading.', ms: 'Pekan ini tidak habis dimuatkan.' },
   'load.retry': { en: 'Try again', ms: 'Cuba lagi' },
+  'title.unsaved': { en: 'Progress cannot be kept in this browser (a private window?). It will be lost when you close this page.', ms: 'Kemajuan tidak dapat disimpan dalam pelayar ini (tetingkap peribadi?). Ia akan hilang apabila halaman ini ditutup.' },
+  'hud.label': { en: 'Controls', ms: 'Kawalan' },
   'ui.close': { en: 'Close', ms: 'Tutup' },
   'ui.back': { en: 'Back', ms: 'Kembali' },
   'ui.toTown': { en: 'Back to town', ms: 'Kembali ke pekan' },
@@ -56,7 +58,7 @@ const EXTRA = {
   'errand.item': { en: 'Satay order', ms: 'Pesanan satay' },
   'chat.again': { en: '(You try the same approach again.)', ms: '(Anda cuba cara yang sama sekali lagi.)' },
   'chat.leave': { en: 'Leave', ms: 'Beredar' },
-  'chat.leaveLong': { en: 'Thank them and go', ms: 'Ucap terima kasih dan beredar' },
+  'chat.leaveLong': { en: 'Leave: thank them and go', ms: 'Beredar: ucap terima kasih dan beredar' },
   'writeup.tagging': { en: 'You are filing this voice', ms: 'Anda sedang memfailkan suara ini' },
   'writeup.beside': { en: 'Heard beside it', ms: 'Didengar bersamanya' },
   'report.more': { en: 'Translation and background', ms: 'Terjemahan dan latar belakang' },

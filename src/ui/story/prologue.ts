@@ -37,7 +37,7 @@ export function showPrologue(root: HTMLElement, story: Story, briefing: Briefing
       showFrom(chat, chat.children[from] as HTMLElement);
       sheet.body.parentElement!.querySelector<HTMLElement>('footer button')?.focus();
     };
-    const chat = h('div', { class: 'chat frame', tabindex: '0' });
+    const chat = h('div', { class: 'chat frame', tabindex: '0', role: 'log', 'aria-live': 'off', 'aria-label': t(story.lead.name) });
     const sheet = openSheet(root, 'hiring', () => {
       renderEntries(chat, entries, t(story.lead.name));
       const replies = questions[at]?.replies.map((r, i) =>

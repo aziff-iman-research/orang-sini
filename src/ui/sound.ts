@@ -29,3 +29,22 @@ export function play(tune: keyof typeof TUNES): void {
     // no sound, no harm
   }
 }
+
+/**
+ * A phone lets sound start only from a tap or key press. Sound left on from last time would otherwise start
+ * from the game's own clock and stay silent, so the first tap or key wakes it.
+ */
+export function armSound(target: Window = window): () => void {
+  const wake = () => {
+    if (!current().sound || typeof AudioContext === 'undefined') return;
+    try {
+      audio ??= new AudioContext();
+      if (audio.state !== 'running') void audio.resume();
+    } catch {
+      // no sound, no harm
+    }
+  };
+  const events = ['pointerdown', 'keydown'];
+  for (const name of events) target.addEventListener(name, wake, { capture: true, passive: true });
+  return () => { for (const name of events) target.removeEventListener(name, wake, { capture: true }); };
+}
